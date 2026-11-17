@@ -8,13 +8,13 @@ import java.util.Locale;
 import javax.xml.transform.stream.StreamSource;
 
 import org.conformatron.api.model.detection.CTDetection;
+import org.kosit.conformatron.pipeline.ConformanceValidationResult;
 import org.kosit.schematron.ContentRepository;
 import org.kosit.schematron.XsltRuleSet;
 import org.kosit.schematron.resolve.ResolvingMode;
 import org.kosit.validator.TestHelper;
 import org.kosit.validator.impl.ConformanceValidation;
-import org.kosit.validator.impl.conformatron.ConformanceValidationResult;
-import org.kost.validator.api.saxon.ProcessorProvider;
+import org.kosit.xml.saxon.ProcessorProvider;
 
 import net.sf.saxon.s9api.Processor;
 import net.sf.saxon.s9api.XdmDestination;

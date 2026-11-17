@@ -17,11 +17,11 @@ import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.kosit.conformatron.action.ApplyRulesAction;
+import org.kosit.conformatron.action.PrepareRulesAction;
 import org.kosit.schematron.compiler.IsoSchematronCompiler;
 import org.kosit.schematron.compiler.SchXslt2Compiler;
 import org.kosit.schematron.compiler.SchXsltCompiler;
-import org.kosit.validator.impl.conformatron.action.ApplyRulesAction;
-import org.kosit.validator.impl.conformatron.action.PrepareRulesAction;
 
 /**
  * #236: a DOCTYPE in a rule file - a Schematron, a Schematron it includes, an XSLT - is rejected, so an external entity

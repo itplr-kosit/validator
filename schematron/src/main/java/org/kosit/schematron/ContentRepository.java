@@ -26,7 +26,7 @@ import org.kosit.schematron.resolve.RemoteResolvingStrategy;
 import org.kosit.schematron.resolve.ResolvingConfigurationStrategy;
 import org.kosit.schematron.resolve.StrictLocalResolvingStrategy;
 import org.kosit.schematron.resolve.StrictRelativeResolvingStrategy;
-import org.kost.validator.api.xml.CollectingErrorEventHandler;
+import org.kosit.xml.CollectingErrorEventHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xml.sax.SAXException;

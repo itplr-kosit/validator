@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- (BUILD) Modules cut by responsibility (validator#233): `validator-conformatron-model` holds the data types of the Conformatron API, `validator-conformatron-impl` the pipeline steps, the result of a run and the writer of the report, and `validator-core` only configuration and engine - loading a scenario configuration, the steps `detect-scenarios` and `select-scenario`, and `ConformanceValidation`. `validator-cvr` is the report format and nothing else. The former `validator-conformatron-impl` is now `validator-conformatron-model`, the former `validator-api` is `validator-xml`; a project that depends on `validator-core` gets all of them as before. See [modules](docs/modules.md)
+
+- (API) Packages moved with the module cut; reports change only where a stack trace names a moved class. Replace in imports:
+
+  | Before | Now |
+  |--------|-----|
+  | `org.kosit.validator.impl.conformatron.action` | `org.kosit.conformatron.action`, except `SelectScenarioAction` and `DetectScenariosAction`: `org.kosit.validator.impl.action` |
+  | `org.kosit.validator.impl.conformatron.action.detectscen.DetectScenariosResult` | `org.kosit.conformatron.action.DetectScenariosResult` |
+  | `org.kosit.validator.impl.conformatron.action.parsedoc` | `org.kosit.conformatron.action.parsedoc` |
+  | `org.kosit.validator.impl.conformatron.PipelineResults`, `ConformanceValidationResult` | `org.kosit.conformatron.pipeline` |
+  | `org.kosit.validator.impl.conformatron.report.CvrWriter` | `org.kosit.conformatron.report.CvrWriter` |
+  | `org.kosit.validator.impl.conformatron.model.ComputeConformanceResult`, `ConformanceStatement`, `ConformanceTarget` | `org.kosit.conformatron.conformance` |
+  | `org.kosit.validator.impl.conformatron.model.ScenarioRuleSetReference` | `org.kosit.conformatron.validation.ScenarioRuleSetReference` |
+  | `org.kosit.validator.impl.conformatron.model.ScenarioMatch`, `ScenarioSeverityOverrides` | `org.kosit.validator.impl.model` |
+  | `org.kosit.validator.impl.conformatron.util.ScenarioXml` | `org.kosit.validator.impl.util.ScenarioXml` |
+  | `org.kosit.cvr.model.SeverityOverrides` | `org.kosit.conformatron.rule.SeverityOverrides` |
+  | `org.kosit.cvr.util.ArtifactResolver` | `org.kosit.conformatron.validation.ArtifactResolver` |
+  | `org.kost.validator.api.xml` | `org.kosit.xml` |
+  | `org.kost.validator.api.saxon` | `org.kosit.xml.saxon` |
+  | `org.kost.validator.api.error` | `org.kosit.xml.error` |
+
 - (API) The engine states its own identity in the report: `ConformanceValidation` implements `EngineInformation` and answers with the name and version of this validator, so no caller passes one in any more. Every constructor and both `adHoc(…)` factories lost their first parameter — `new ConformanceValidation(processor, config)` instead of `new ConformanceValidation(engineInformation, processor, config)`. An application that embeds the engine and wants the report to name itself says so with `withEngineInformation(…)`. The report of a CLI run therefore no longer says `validator-cli`, nor a server run `validator-server`: both name the engine that validated
 
 - (API) `SchematronCompiler` has a second `compileToXslt` that takes the resolver of the repository. Its default compiles as before without a resolver and fails with one, so a compiler that cannot confine what a Schematron references is not used in `STRICT_RELATIVE`. `AbstractSchXsltCompiler` takes the SchXslt `Adapter` instead of a `Compiler`, and its field `compiler` is private
@@ -25,11 +46,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- (API) `SchemaProvider`, whose only method `getXvrlSchema()` is `XvrlConverter.getXvrlSchema()` in `validator-xvrl`, and `SaxonHelper`. Nothing used either of them
+
 - (API) `EngineInformation.getFrameworkVersion()` and `getBuild()`, which no caller ever read. With them go `CliEngineInformation`, `ServerEngineInformation`, the resource `cli-info.properties` and the server configuration property `validator.framework-version`
 
 ### Added
 
-- (API) `HardenedXmlReader` in `validator-base`: an `XMLReader` from the parser of the JDK that rejects every DOCTYPE, loads nothing external and does not let these settings or its reader be changed; `HardenedXmlReader.harden(Source)` hands a source to Saxon with it. With it come `XmlHelper.XINCLUDE_FEATURE` in `validator-base`, `ProcessorProvider.useHardenedParsers(Configuration)` in `validator-api`, which makes a Saxon configuration parse with it, and `HardeningResourceResolver` in `validator-schematron`, which wraps a resolver so that what it or, where it has no answer, the resolution of the Saxon configuration resolves is parsed with it
+- (API) `HardenedXmlReader` in `validator-base`: an `XMLReader` from the parser of the JDK that rejects every DOCTYPE, loads nothing external and does not let these settings or its reader be changed; `HardenedXmlReader.harden(Source)` hands a source to Saxon with it. With it come `XmlHelper.XINCLUDE_FEATURE` in `validator-base`, `ProcessorProvider.useHardenedParsers(Configuration)` in `validator-xml`, which makes a Saxon configuration parse with it, and `HardeningResourceResolver` in `validator-schematron`, which wraps a resolver so that what it or, where it has no answer, the resolution of the Saxon configuration resolves is parsed with it
 
 - (CLI) The subcommand `convert` writes a scenario configuration of version 2 as one of version 3: `validator convert -s scenarios.xml -o scenarios-v3.xml`. Version 3 requires a DVR coordinate for every scenario and every artifact, which version 2 was allowed to leave off, so the command proposes the missing ones and stops; `--group-id` says under which group id they are published and `--accept-proposals` writes them in. A coordinate becomes the identity a report names the scenario and its artifacts by, so the conversion does not settle on one by itself. An artifact several scenarios validate with gets one coordinate, not one per scenario. The migration itself is `ScenarioMigration` in the module `validator-scenario`, so it is available without the command line
 
