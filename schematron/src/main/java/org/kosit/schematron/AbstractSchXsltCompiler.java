@@ -47,7 +47,7 @@ public abstract class AbstractSchXsltCompiler implements SchematronCompiler {
             final Document stylesheetDoc = compiler.compile(schSource, Map.of());
             return new DOMSource(stylesheetDoc, stylesheetDoc.getDocumentURI());
         } catch (final SchematronException e) {
-            throw new IllegalStateException("Error compiling '" + schematronUri + "' unsing " + compilerName, e);
+            throw new IllegalStateException("Error compiling '" + schematronUri + "' using " + compilerName, e);
         }
     }
 }
