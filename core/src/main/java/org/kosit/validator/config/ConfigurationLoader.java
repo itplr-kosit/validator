@@ -7,8 +7,11 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import org.conformatron.api.model.detection.CTDetection;
 import org.jspecify.annotations.Nullable;
 import org.kosit.base.uri.UriHelper;
 import org.kosit.conformatron.source.ReadResource;
@@ -73,19 +76,40 @@ public class ConfigurationLoader {
 
     protected ResolvingConfigurationStrategy resolvingConfigurationStrategy;
 
-    private static void checkVersion(final URI scenarioDefinition, final Processor processor) {
+    /**
+     * Parses the scenario configuration once and answers the namespace of its root element, after checking that this
+     * version supports it.
+     *
+     * @throws IllegalStateException if the file cannot be read, is not well-formed or is not a supported scenario
+     *             configuration
+     */
+    private static String supportedRootNamespace(final URI scenarioDefinition, final Processor processor) {
+        final ParseXmlResult result;
         try {
             // the same secured parse as step 2 of the pipeline; the scenario file is configuration, not input, but the
             // parser hardening applies to it just the same
-            final ParseXmlResult result = new ParseXmlAction().execute(ReadResource.inMemory(Resource.of(scenarioDefinition.toURL())));
-            if (result.isSuccess()
-                    && !isSupportedDocument(processor.newDocumentBuilder().wrap(result.getParsedSource().getParsedContent()))) {
-                throw new IllegalStateException("Specified scenario configuration " + scenarioDefinition
-                        + " is not supported.\nThis version supports definitions of " + SUPPORTED_SCHEMAS);
-            }
+            result = new ParseXmlAction().execute(ReadResource.inMemory(Resource.of(scenarioDefinition.toURL())));
         } catch (final IOException e) {
             throw new IllegalStateException("Error reading definition file", e);
         }
+        if (!result.isSuccess() || result.getParsedSource() == null) {
+            // without this check a parse error surfaced as a NullPointerException when the document was wrapped
+            throw new IllegalStateException("Scenario configuration " + scenarioDefinition + " is not well-formed: " + result
+                    .getDetectionList().getAll().stream().map(ConfigurationLoader::positionAndText).collect(Collectors.joining("; ")));
+        }
+        final String namespace = findRoot(processor.newDocumentBuilder().wrap(result.getParsedSource().getParsedContent())).getNodeName()
+                .getNamespace();
+        if (!SUPPORTED_SCHEMAS.contains(namespace)) {
+            throw new IllegalStateException("Specified scenario configuration " + scenarioDefinition
+                    + " is not supported.\nThis version supports definitions of " + SUPPORTED_SCHEMAS);
+        }
+        return namespace;
+    }
+
+    /** Where a parse error is and what it says - without the time and severity a detection also carries. */
+    private static String positionAndText(final CTDetection detection) {
+        final String text = detection.hasText() ? detection.getText().getDisplayTextOrFallback(Locale.ROOT) : detection.getCode();
+        return detection.getLocation().hasAnyInformation() ? detection.getLocation().getAsString() + " " + text : text;
     }
 
     private static XdmNode findRoot(final XdmNode doc) {
@@ -95,19 +119,6 @@ public class ConfigurationLoader {
             }
         }
         throw new IllegalArgumentException("No root element found");
-    }
-
-    private static boolean isSupportedDocument(final XdmNode doc) {
-        return SUPPORTED_SCHEMAS.contains(findRoot(doc).getNodeName().getNamespace());
-    }
-
-    private String rootNamespace(final Processor processor) {
-        try {
-            final ParseXmlResult result = new ParseXmlAction().execute(ReadResource.inMemory(Resource.of(this.scenarioDefinition.toURL())));
-            return findRoot(processor.newDocumentBuilder().wrap(result.getParsedSource().getParsedContent())).getNodeName().getNamespace();
-        } catch (final IOException e) {
-            throw new IllegalStateException("Error reading definition file", e);
-        }
     }
 
     /**
@@ -189,11 +200,11 @@ public class ConfigurationLoader {
      * report, so it may not be a normalisation.
      */
     private LoadedConfiguration loadScenarios(final Processor processor) {
-        checkVersion(this.scenarioDefinition, processor);
+        final String rootNamespace = supportedRootNamespace(this.scenarioDefinition, processor);
         LOGGER.info("Loading scenarios from {}", this.scenarioDefinition);
         final CollectingErrorEventHandler handler = new CollectingErrorEventHandler();
         final LoadedConfiguration loaded;
-        if (Scenario3Converter.NS_URI.equals(rootNamespace(processor))) {
+        if (Scenario3Converter.NS_URI.equals(rootNamespace)) {
             final org.kosit.validator.scenario.v3.Scenarios document = new Scenario3Converter().withEventHandler(handler)
                     .readXml(this.scenarioDefinition);
             loaded = new LoadedConfiguration(Scenario3Mapper.toGeneric(document),
