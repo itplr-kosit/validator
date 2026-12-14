@@ -31,6 +31,14 @@ public class ConfigurationLoaderTest {
     }
 
     @Test
+    public void aScenarioConfigurationThatIsNotWellFormedIsRejectedWithItsParseError() {
+        final ConfigurationLoader loader = new ConfigurationLoader(TestResources.Invalid.SCENARIOS_ILLFORMED,
+                TestResources.Simple.REPOSITORY_URI);
+        assertThatThrownBy(() -> loader.build(TestHelper.getTestProcessor())).isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("scenarios-illformed.xml(36:");
+    }
+
+    @Test
     public void testAScenarioWrittenFor20Loads() {
         final ScenarioSet config = ScenarioSet.load(TestResources.Simple.SCENARIOS_WRITTEN_FOR_2_0, TestResources.Simple.REPOSITORY_URI)
                 .setResolvingStrategy(TestHelper.getTestResolvingStrategy()).build(TestHelper.getTestProcessor());
