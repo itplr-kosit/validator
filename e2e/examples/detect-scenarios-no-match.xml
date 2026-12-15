@@ -11,7 +11,7 @@
             <creator name="parse-document"/>
         </metadata>
         <detection>
-            <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <existiertNicht xmlns="http://validator.kosit.de/unbekannt">
     <inner>asldkfj</inner>
 </existiertNicht>

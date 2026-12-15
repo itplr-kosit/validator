@@ -131,7 +131,8 @@ public class CvrWriterTest {
         final NodeList messages = parseReport.getElementsByTagNameNS(NS, "message");
         assertThat(messages.getLength()).isEqualTo(1);
         final Element payloadMessage = (Element) messages.item(0);
-        assertThat(payloadMessage.getAttributeNS(XMLConstants.XML_NS_URI, "id")).isEqualTo(CvrWriter.ID_DOCUMENT_CONTENT);
+        // D14: the payload is found by cvr:encoding in the report of its step, not by an identifier
+        assertThat(payloadMessage.hasAttributeNS(XMLConstants.XML_NS_URI, "id")).isFalse();
         assertThat(payloadMessage.getAttributeNS(NS_CVR, "mime-type")).isEqualTo("application/xml");
         // UTF-8 XML goes in as a DOM fragment, and then the source encoding says nothing worth writing
         assertThat(payloadMessage.getAttributeNS(NS_CVR, "encoding")).isEqualTo(CvrWriter.ENCODING_DOM);
@@ -197,7 +198,7 @@ public class CvrWriterTest {
         final NodeList messages = selectReport.getElementsByTagNameNS(NS, "message");
         assertThat(messages.getLength()).isEqualTo(2);
         final Element scenarioMessage = (Element) messages.item(1);
-        assertThat(scenarioMessage.getAttributeNS(XMLConstants.XML_NS_URI, "id")).isEqualTo(CvrWriter.ID_SCENARIO_CONTENT);
+        assertThat(scenarioMessage.hasAttributeNS(XMLConstants.XML_NS_URI, "id")).isFalse();
         // scenario configurations are UTF-8 by definition, so the scenario is always embedded as a DOM fragment
         assertThat(scenarioMessage.getAttributeNS(NS_CVR, "encoding")).isEqualTo(CvrWriter.ENCODING_DOM);
         final Element scenario = (Element) scenarioMessage.getElementsByTagName("*").item(0);

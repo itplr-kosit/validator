@@ -11,7 +11,7 @@
             <creator name="parse-document"/>
         </metadata>
         <detection>
-            <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <simple xmlns="http://validator.kosit.de/test-sample">
     <inner>asldkfj</inner>
     <content>
@@ -52,7 +52,7 @@
         </metadata>
         <detection cvr:scenario-id="Simple">
             <message>Scenario 'Simple' selected</message>
-            <message xml:id="select-scenario-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <scenario xmlns="http://www.xoev.de/de/validator/framework/2/scenarios">
                     <name>Simple</name>
                     <description>

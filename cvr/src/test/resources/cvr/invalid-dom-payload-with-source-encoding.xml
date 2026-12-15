@@ -11,7 +11,7 @@
       <timestamp>2026-09-06T00:00:00+02:00</timestamp>
     </metadata>
     <detection>
-      <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom" cvr:source-encoding="ISO-8859-1"><simple xmlns="urn:example"/></message>
+      <message cvr:mime-type="application/xml" cvr:encoding="dom" cvr:source-encoding="ISO-8859-1"><simple xmlns="urn:example"/></message>
     </detection>
     <digest valid="true"/>
   </report>

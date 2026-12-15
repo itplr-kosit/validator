@@ -11,7 +11,7 @@
             <creator name="parse-document"/>
         </metadata>
         <detection>
-            <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <simple xmlns="http://validator.kosit.de/test-sample">
     <inner>asldkfj</inner>
     <content>
@@ -52,7 +52,7 @@
         </metadata>
         <detection cvr:scenario-id="org.kosit.validator.test:simple:1.0.0">
             <message>Scenario 'Simple' selected</message>
-            <message xml:id="select-scenario-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <scenarioXml xmlns="urn:kosit:validator:scenario:3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ScenarioXmlType">
                     <groupId>org.kosit.validator.test</groupId>
                     <artifactId>simple</artifactId>

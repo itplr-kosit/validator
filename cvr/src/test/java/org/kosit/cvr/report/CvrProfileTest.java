@@ -60,6 +60,8 @@ public class CvrProfileTest {
             "invalid-steps-out-of-order.xml, steps-in-pipeline-order", "invalid-digest-count-mismatch.xml, digest-error-count-matches",
             "invalid-unknown-cvr-attribute.xml, known-cvr-attribute",
             "invalid-dom-payload-with-source-encoding.xml, payload-source-encoding",
+            "invalid-two-payloads-in-one-detection.xml, payload-one-per-detection",
+            "invalid-payload-outside-embedding-step.xml, payload-in-embedding-step",
             "invalid-schema-outside-apply-rules.xml, schema-only-on-apply-rules", "invalid-hash-outside-context.xml, hash-in-context" })
     public void testAProfileViolationIsCaughtByItsOwnRule(final String filename, final String assertionId) {
         final DetailedValidationResult result = validate(filename);

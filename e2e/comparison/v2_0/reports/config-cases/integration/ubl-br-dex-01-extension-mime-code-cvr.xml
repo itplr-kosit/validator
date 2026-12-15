@@ -11,7 +11,7 @@
             <creator name="parse-document"/>
         </metadata>
         <detection>
-            <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
   <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0</cbc:CustomizationID>
   <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
@@ -151,7 +151,7 @@
         </metadata>
         <detection cvr:scenario-id="EN16931 XRechnung Extension (UBL Invoice)">
             <message>Scenario 'EN16931 XRechnung Extension (UBL Invoice)' selected</message>
-            <message xml:id="select-scenario-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <scenario xmlns="http://www.xoev.de/de/validator/framework/2/scenarios">
                     <name>EN16931 XRechnung Extension (UBL Invoice)</name>
                     <description>

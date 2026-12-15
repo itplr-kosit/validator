@@ -108,8 +108,9 @@ import org.xml.sax.SAXException;
  * {@code cvr:scenario-id} / {@code cvr:artifact-id} / {@code cvr:target-id}, adds what is known about it
  * ({@code cvr:artifact-type}, {@code cvr:conformance}) as attributes, and locates it. The selected scenario is
  * additionally embedded in full as a second message</li>
- * <li><b>D14</b> messages that belong to the same detection are identified by {@code xml:id}
- * ({@code parse-document-content}, {@code select-scenario-content}) so consumers never depend on their order</li>
+ * <li><b>D14</b> the payload of a detection is its message with {@code cvr:encoding} - at most one per detection, and
+ * only in the reports of {@code parse-document} and {@code select-scenario}. What it holds follows from the creator of
+ * its report, so consumers depend neither on the order of the messages nor on an identifier</li>
  * <li><b>D15</b> the engine that transpiled/compiled the rules is reported on PREPARE_RULES as the XVRL standard
  * element {@code <validator name version/>} — it is a property of that step, not of rule application</li>
  * <li><b>D16</b> what a detection is about goes into {@code context}: {@code location} plus {@code cvr:hash}, the
@@ -129,12 +130,6 @@ public final class CvrWriter {
 
     /** D1: draft namespace for the CVR extension attributes, as the profile defines it. */
     public static final String NS_CVR = CvrProfile.NS_CVR;
-
-    /** {@code xml:id} of the message carrying the source document. */
-    public static final String ID_DOCUMENT_CONTENT = "parse-document-content";
-
-    /** {@code xml:id} of the message carrying the selected scenario. */
-    public static final String ID_SCENARIO_CONTENT = "select-scenario-content";
 
     /** {@code cvr:encoding}: embedded as an XML fragment, readable and processable. */
     public static final String ENCODING_DOM = "dom";
@@ -495,15 +490,14 @@ public final class CvrWriter {
      * configurations are UTF-8 by definition, so no base64 detour is needed here.
      */
     private XvrlMessage.Builder subjectEvidence(final SubjectDetection subject) throws IOException {
-        return XvrlMessage.builder().id(ID_SCENARIO_CONTENT).otherAttribute(ATTR_MIME_TYPE, MIME_TYPE_XML)
-                .otherAttribute(ATTR_ENCODING, ENCODING_DOM)
+        return XvrlMessage.builder().otherAttribute(ATTR_MIME_TYPE, MIME_TYPE_XML).otherAttribute(ATTR_ENCODING, ENCODING_DOM)
                 .addContent(parse(new ByteArrayInputStream(subject.getEmbeddedXml())).getDocumentElement());
     }
 
     /**
-     * The {@code document-parsed} detection embeds the source document as a message identified by its own
-     * {@code xml:id}; the document hash sits in the detection's context. The payload is only ever written for a
-     * successfully parsed document — failed content is not echoed (injection safety).
+     * The {@code document-parsed} detection embeds the source document as its payload message (D14); the document hash
+     * sits in the detection's context. The payload is only ever written for a successfully parsed document — failed
+     * content is not echoed (injection safety).
      * <p>
      * <b>Embedding rule</b> ({@code cvr:encoding}): an XML document declared as UTF-8 is embedded as a DOM fragment —
      * readable, and in the report's own encoding. Any other encoding is embedded as {@code base64}, because serializing
@@ -517,7 +511,7 @@ public final class CvrWriter {
         final Document dom = domOf(source);
         final String sourceEncoding = sourceEncodingOf(dom);
         final boolean asDom = dom != null && StandardCharsets.UTF_8.name().equalsIgnoreCase(sourceEncoding);
-        final XvrlMessage.Builder message = XvrlMessage.builder().id(ID_DOCUMENT_CONTENT)
+        final XvrlMessage.Builder message = XvrlMessage.builder()
                 .otherAttribute(ATTR_MIME_TYPE, dom != null ? MIME_TYPE_XML : MIME_TYPE_OCTET_STREAM)
                 .otherAttribute(ATTR_ENCODING, asDom ? ENCODING_DOM : ENCODING_BASE64);
         if (asDom) {
