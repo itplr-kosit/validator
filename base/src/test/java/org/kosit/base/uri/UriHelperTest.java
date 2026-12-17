@@ -166,6 +166,103 @@ public class UriHelperTest {
     }
 
     @Test
+    public void isInside() {
+        final URI repo = URI.create("file:/path/to/files/repo/");
+
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub/a.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub/../a.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/./a%20b.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(repo, repo, false)).isTrue();
+
+        // #237: an absolute URI is not normalised by URI#resolve, so its dot segments have to be applied here
+        assertThat(UriHelper.isInside(repo, URI.create("file:///path/to/files/repo/../outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub/../../outside.xsl"), false)).isFalse();
+        // percent encoded dot segments, which URI#normalize does not know
+        assertThat(UriHelper.isInside(repo, URI.create("file:///path/to/files/repo/%2e%2e/outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:///path/to/files/repo/%2E%2e/outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:///path/to/files/repo/.%2e/outside.xsl"), false)).isFalse();
+        // a segment is decoded once, so a double encoded %252e%252e is the name %2e%2e and stays inside
+        assertThat(UriHelper.isInside(repo, URI.create("file:///path/to/files/repo/%252e%252e/a.xsl"), false)).isTrue();
+        // a segment that a file system would split or read as a dot segment
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub%2F..%2F..%2Foutside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub%5C..%5C..%5Coutside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub/..%20/../outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/.../outside.xsl"), false)).isFalse();
+        // a sibling folder whose name starts like the repository
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo-other/a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(URI.create("file:/path/to/files/repo"), URI.create("file:/path/to/files/repo-other/a.xsl"), false))
+                .isFalse();
+        assertThat(UriHelper.isInside(URI.create("file:/path/to/files/repo"), URI.create("file:/path/to/files/repo/a.xsl"), false))
+                .isTrue();
+        // above the root
+        assertThat(UriHelper.isInside(URI.create("file:/"), URI.create("file:/../etc/passwd"), false)).isFalse();
+
+        // anything else
+        assertThat(UriHelper.isInside(repo, URI.create("http://path/to/files/repo/a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file://host/path/to/files/repo/a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(URI.create("repo/"), URI.create("repo/a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("mailto:someone@example.org"), false)).isFalse();
+    }
+
+    @Test
+    public void isInsideWithWindowsStyleFileUris() {
+        // URI#resolve drops an empty authority, so file:///C:/ and file:/C:/ are the same place
+        final URI repo = URI.create("file:///C:/files/repo/");
+        assertThat(UriHelper.isInside(repo, URI.create("file:/C:/files/repo/a.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(repo, repo.resolve("sub/a.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(URI.create("file:/C:/files/repo/"), URI.create("file:///C:/files/repo/a.xsl"), false)).isTrue();
+
+        assertThat(UriHelper.isInside(repo, URI.create("file:///C:/files/repo/../outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/C:/files/repo/../../D:/outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/D:/files/repo/a.xsl"), false)).isFalse();
+        // the comparison is case sensitive, also for the drive letter, which rejects more than Windows would
+        assertThat(UriHelper.isInside(repo, URI.create("file:/c:/files/repo/a.xsl"), false)).isFalse();
+    }
+
+    @Test
+    public void isInsideWithUncFileUris() {
+        // File#toURI writes the UNC path \\server\share\repo as file:////server/share/repo/, with an empty authority
+        final URI unc = URI.create("file:////server/share/repo/");
+        assertThat(UriHelper.isInside(unc, URI.create("file:////server/share/repo/a.xsl"), false)).isTrue();
+
+        // the same segments with one leading slash name a folder on the local drive - and that is what URI#resolve
+        // hands back for a UNC base, so it is outside as well
+        assertThat(UriHelper.isInside(unc, URI.create("file:/server/share/repo/a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(unc, unc.resolve("sub/a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(URI.create("file:/server/share/repo/"), URI.create("file:////server/share/repo/a.xsl"), false))
+                .isFalse();
+        assertThat(UriHelper.isInside(unc, URI.create("file:////server/share/repo/../other/a.xsl"), false)).isFalse();
+
+        // Path#toUri, which the CLI uses, writes the server as authority, and with that form URI#resolve keeps it
+        final URI withAuthority = URI.create("file://server/share/repo/");
+        assertThat(UriHelper.isInside(withAuthority, withAuthority.resolve("sub/a.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(withAuthority, UriHelper.resolve(withAuthority, "sub/a.xsl", false), false)).isTrue();
+        assertThat(UriHelper.isInside(withAuthority, withAuthority.resolve("../other/a.xsl"), false)).isFalse();
+    }
+
+    @Test
+    public void isInsideAnArchive() {
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/a.xsd"), true)).isTrue();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/sub/../a.xsd"), true)).isTrue();
+        assertThat(UriHelper.isInside(JAR_DIR, UriHelper.resolve(JAR_DIR, "sub/a.xsd", true), true)).isTrue();
+
+        // reaching into an archive is opt in, also for an absolute archive URI
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/a.xsd"), false)).isFalse();
+
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/%2e%2e/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir-other/a.xsd"), true)).isFalse();
+        // a dot segment of the entry path does not reach into the location of the archive
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/../some.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/other.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/sub/../some.jar!/dir/a.xsd"), true)).isTrue();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("file:/some.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(FILE_DIR, URI.create("jar:file:/tmp/dir/some.jar!/a.xsd"), true)).isFalse();
+    }
+
+    @Test
     public void nullParametersAreRejected() {
         assertThatThrownBy(() -> UriHelper.getHierarchicalUri(null)).isInstanceOf(NullPointerException.class);
         assertThatThrownBy(() -> UriHelper.getPath(null)).isInstanceOf(NullPointerException.class);
@@ -177,5 +274,7 @@ public class UriHelperTest {
         assertThatThrownBy(() -> UriHelper.resolve(JAR_DIR, (String) null, false)).isInstanceOf(NullPointerException.class);
         assertThatThrownBy(() -> UriHelper.resolve(null, URI.create("a.xsd"), true)).isInstanceOf(NullPointerException.class);
         assertThatThrownBy(() -> UriHelper.resolve(JAR_DIR, (URI) null, true)).isInstanceOf(NullPointerException.class);
+        assertThatThrownBy(() -> UriHelper.isInside(null, JAR_DIR, true)).isInstanceOf(NullPointerException.class);
+        assertThatThrownBy(() -> UriHelper.isInside(JAR_DIR, null, true)).isInstanceOf(NullPointerException.class);
     }
 }
