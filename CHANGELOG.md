@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - (CLI) The subcommand `convert` writes a scenario configuration of version 2 as one of version 3: `validator convert -s scenarios.xml -o scenarios-v3.xml`. Version 3 requires a DVR coordinate for every scenario and every artifact, which version 2 was allowed to leave off, so the command proposes the missing ones and stops; `--group-id` says under which group id they are published and `--accept-proposals` writes them in. A coordinate becomes the identity a report names the scenario and its artifacts by, so the conversion does not settle on one by itself. An artifact several scenarios validate with gets one coordinate, not one per scenario. The migration itself is `ScenarioMigration` in the module `validator-scenario`, so it is available without the command line
 
+### Security
+
+- (CORE) An `xsl:include` or `xsl:import` with an absolute URI can no longer leave the repository through dot segments, also not percent encoded ones like `%2e%2e`. The same check guards `unparsed-text()` and the artifact references of a scenario, which had the gap as well. It compares the decoded segments and rejects more than before, see `UriHelper.isInside`; among others the drive letter is case sensitive, and a repository on a UNC share is given as `file://server/share/` (`Path#toUri`), not as `file:////server/share/` (`File#toURI`)
+
 
 ## 2.0.0-tp2
 
