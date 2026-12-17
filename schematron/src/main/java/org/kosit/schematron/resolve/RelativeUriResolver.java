@@ -21,7 +21,8 @@ import net.sf.saxon.trans.XPathException;
 
 /**
  * {@link URIResolver} that resolves artifacts relative to a given base uri. The resolved URI must be resolving as child
- * e.g. the baseUri must be a parent of the resolved artifact.
+ * e.g. the baseUri must be a parent of the resolved artifact, see {@link UriHelper#isInside(URI, URI, boolean)}. It
+ * serves XSLT imports and includes and <code>unparsed-text()</code>.
  *
  * @author Andreas Penski
  */
@@ -62,15 +63,6 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
         return UriHelper.resolve(base, href, resolveInArchive);
     }
 
-    private static boolean isUnderBaseUri(final URI resolved, final URI baseUri) {
-        if (resolved == null || baseUri == null) {
-            return false;
-        }
-        final String base = baseUri.toASCIIString().replaceAll("file:/+", "");
-        final String r = resolved.toASCIIString().replaceAll("file:/+", "");
-        return r.startsWith(base);
-    }
-
     /**
      * Creates a new {@code RelativeUriResolver} instance that does not resolve within an archive base uri.
      *
@@ -94,10 +86,19 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
 
     @Override
     public Source resolve(final String href, final String base) throws TransformerException {
-        final URI resolved = resolve(URI.create(href), URI.create(base), this.resolveInArchive);
-        if (isUnderBaseUri(resolved, this.baseUri)) {
+        final URI resolved;
+        try {
+            // without a base the reference has to be absolute, otherwise it is not within the repository anyway
+            resolved = base == null ? URI.create(href) : resolve(URI.create(href), URI.create(base), this.resolveInArchive);
+        } catch (final IllegalArgumentException e) {
+            throw new TransformerException("Can not resolve '" + href + "' against '" + base + "'", e);
+        }
+        if (UriHelper.isInside(this.baseUri, resolved, this.resolveInArchive)) {
+            // open what was checked: without the dot segments, so a symbolic link in the repository can not take a
+            // following ".." somewhere else
+            final URI normalized = UriHelper.normalize(resolved);
             try {
-                return new StreamSource(resolved.toURL().openStream(), resolved.toASCIIString());
+                return new StreamSource(normalized.toURL().openStream(), normalized.toASCIIString());
             } catch (final IOException e) {
                 throw new TransformerException("Can not resolve required '" + href + "'", e);
             }
@@ -109,8 +110,8 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
     // from UnparsedTextURIResolver
     @Override
     public Reader resolve(final URI absoluteURI, final String encoding, final Configuration config) throws XPathException {
-        if (isUnderBaseUri(absoluteURI, this.baseUri)) {
-            return new StandardUnparsedTextResolver().resolve(absoluteURI, encoding, config);
+        if (UriHelper.isInside(this.baseUri, absoluteURI, this.resolveInArchive)) {
+            return new StandardUnparsedTextResolver().resolve(UriHelper.normalize(absoluteURI), encoding, config);
         }
         throw new XPathException(
                 "The resolved transformation artifact " + absoluteURI + " is not within the configured repository " + this.baseUri);
@@ -119,7 +120,8 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
     @Override
     public Source resolve(final @NonNull ResourceRequest request) throws XPathException {
         try {
-            return resolve(request.relativeUri, request.baseUri);
+            // a request may come with the absolute URI only
+            return resolve(request.relativeUri != null ? request.relativeUri : request.uri, request.baseUri);
         } catch (final TransformerException e) {
             throw new XPathException(e);
         }

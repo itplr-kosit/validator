@@ -6,7 +6,6 @@ import java.net.URI;
 import java.util.Objects;
 
 import org.conformatron.api.model.validation.CTValidationArtifactReference;
-import org.kosit.base.string.StringHelper;
 import org.kosit.base.uri.UriHelper;
 
 /**
@@ -22,8 +21,8 @@ import org.kosit.base.uri.UriHelper;
  * The repository may live inside an archive ({@code jar:file:/some.jar!/repository/}), which is the case whenever the
  * artifacts are shipped as a jar on the class path. That has to be enabled explicitly, see
  * {@link #ArtifactResolver(URI, boolean)}. It is then handled through {@link UriHelper}, because such URIs are opaque,
- * and the confinement compares the URL the archive URI wraps ({@code file:/some.jar!/repository/}), whose path carries
- * the entry path — it therefore covers the archive and the entry path within it in one go.
+ * and the confinement ({@link UriHelper#isInside(URI, URI, boolean)}) requires the same archive and compares the entry
+ * paths.
  * </p>
  *
  * @author Andreas Schmitz
@@ -41,9 +40,6 @@ public final class ArtifactResolver {
     private final URI repository;
 
     private final boolean resolveInArchive;
-
-    /** The base of the containment check: for an archive that is the URL of the archive plus the entry path. */
-    private final URI containmentBase;
 
     private static URI normalizeBase(final URI repository) {
         final URI normalized = UriHelper.normalize(repository);
@@ -74,7 +70,6 @@ public final class ArtifactResolver {
         }
         this.repository = normalizeBase(repository);
         this.resolveInArchive = resolveInArchive;
-        this.containmentBase = resolveInArchive ? UriHelper.getHierarchicalUri(this.repository) : this.repository;
     }
 
     /**
@@ -96,25 +91,11 @@ public final class ArtifactResolver {
 
         final URI resolved = UriHelper
                 .normalize(UriHelper.resolve(this.repository, reference.getValidationArtifactReference(), this.resolveInArchive));
-        if (!isInsideRepository(resolved)) {
+        if (!UriHelper.isInside(this.repository, resolved, this.resolveInArchive)) {
             throw new AccessDeniedException("Artifact reference '" + reference.getValidationArtifactReference()
                     + "' resolves outside the repository '" + this.repository + "'");
         }
         return resolved;
-    }
-
-    private boolean isInsideRepository(final URI resolved) {
-        // an archive is only unwrapped when reaching into it is allowed - otherwise an absolute reference in archive
-        // form would be a way around that
-        final URI candidate = this.resolveInArchive ? UriHelper.getHierarchicalUri(resolved) : resolved;
-
-        // component-based containment check: java.net.URI#resolve drops an *empty* authority (file:///C:/... becomes
-        // file:/C:/...), so a plain string prefix comparison rejects valid references on Windows-style file URIs
-        return Objects.equals(candidate.getScheme(), this.containmentBase.getScheme())
-                && Objects.equals(StringHelper.emptyToNull(candidate.getAuthority()),
-                        StringHelper.emptyToNull(this.containmentBase.getAuthority()))
-                && this.containmentBase.getPath() != null && candidate.getPath() != null
-                && candidate.getPath().startsWith(this.containmentBase.getPath());
     }
 
     /**

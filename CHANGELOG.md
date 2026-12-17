@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - (CLI) Called without any parameter, the command line application prints its help once, on standard error together with the missing option, and no longer a second time on standard output. An error during a run is reported by its message alone, without the help (validator#248)
 
+### Security
+
+- (CORE) An `xsl:include` or `xsl:import` with an absolute URI can no longer leave the repository through dot segments, also not percent encoded ones like `%2e%2e`. The same check guards `unparsed-text()` and the artifact references of a scenario, which had the gap as well. It compares the decoded segments and rejects more than before, see `UriHelper.isInside`; among others the drive letter is case sensitive, and a repository on a UNC share is given as `file://server/share/` (`Path#toUri`), not as `file:////server/share/` (`File#toURI`)
+
 ## 2.0.0-tp2
 
 ### Changed 
