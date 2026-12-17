@@ -27,6 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - (CONFIG) A scenario configuration that is not well-formed is rejected with an `IllegalStateException` naming the file and the position of the parse error, instead of a `NullPointerException`. The file is parsed once to check and to read its version, instead of twice (validator#241)
 
+### Security
+
+- (CORE) An `xsl:include` or `xsl:import` with an absolute URI can no longer leave the repository through dot segments, also not percent encoded ones like `%2e%2e`. The same check guards `unparsed-text()` and the artifact references of a scenario, which had the gap as well. It compares the decoded segments and rejects more than before, see `UriHelper.isInside`; among others the drive letter is case sensitive, and a repository on a UNC share is given as `file://server/share/` (`Path#toUri`), not as `file:////server/share/` (`File#toURI`)
+
 
 ## 2.0.0-tp2
 
