@@ -33,6 +33,4 @@ public class StrictRelativeResolvingTest {
         final Schema schema = schemaFactory.newSchema(TestResources.Resolving.SCHEMA_WITH_REFERENCE.toURL());
         assertThat(schema).isNotNull();
     }
-
-    // TODO loading schema from location outside of the repository - this is still possible yet
 }
