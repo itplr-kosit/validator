@@ -5,6 +5,7 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 import org.jspecify.annotations.NonNull;
@@ -170,20 +171,19 @@ public final class UriHelper {
      * or not it ends with a slash, so that a sibling like <code>file:/repo-other/</code> is not within
      * <code>file:/repo</code>.
      * <p>
-     * The check works on the path segments and never decodes the URI as a whole: the archive separator
-     * {@value #ARCHIVE_SEPARATOR} is located on the raw form, then every segment is decoded on its own, the {@code .}
-     * and {@code ..} segments are applied, and the result is compared segment by segment with the base. This way
-     * percent encoded dot segments like <code>%2e%2e</code> are treated like the plain ones, and an absolute URI
-     * containing dot segments, which {@link URI#resolve(URI)} hands back unchanged, is judged by where it really
-     * points.
+     * The check works on the path segments: the archive separator {@value #ARCHIVE_SEPARATOR} is located on the raw
+     * form, then the path is decoded and split into its segments, the {@code .} and {@code ..} segments are applied,
+     * and the result is compared segment by segment with the base. This way percent encoded dot segments like
+     * <code>%2e%2e</code> are treated like the plain ones, and an absolute URI containing dot segments, which
+     * {@link URI#resolve(URI)} hands back unchanged, is judged by where it really points.
      * </p>
      * <p>
      * The scheme and the authority have to be the same; an empty authority, as in <code>file:///C:/repo/</code>, counts
      * as no authority, as in <code>file:/C:/repo/</code>. A path that starts with two slashes, as the UNC path
-     * <code>file:////server/share/</code> does, is never within a base whose path starts with one, and vice versa. A
-     * segment that decodes to something containing a slash, a backslash or a NUL character, or that consists only of
-     * dots and spaces without being {@code .} or {@code ..}, makes the URI count as outside, because a file system may
-     * read it as more than one segment or as a dot segment. A {@code ..} above the root counts as outside as well.
+     * <code>file:////server/share/</code> does, is never within a base whose path starts with one, and vice versa. An
+     * encoded slash, a backslash or a NUL character in the path, or a segment that consists only of dots and spaces
+     * without being {@code .} or {@code ..}, makes the URI count as outside, because a file system may read it as more
+     * than one segment or as a dot segment. A {@code ..} above the root counts as outside as well.
      * </p>
      *
      * @param base the base, e.g. the location of a repository. May not be <code>null</code>.
@@ -203,7 +203,7 @@ public final class UriHelper {
             return false;
         }
         final boolean archive = isArchiveUri(base);
-        if (archive != isArchiveUri(uri) || archive && !resolveInArchive) {
+        if ((archive && !resolveInArchive) || archive != isArchiveUri(uri)) {
             return false;
         }
         return archive ? isInsideArchive(base, uri) : isInsideHierarchical(base, uri);
@@ -222,6 +222,8 @@ public final class UriHelper {
         final int uriSeparator = rawUri.indexOf(ARCHIVE_SEPARATOR);
         final URI baseArchive;
         final URI uriArchive;
+        // both separators exist, see isArchiveUri, but the part before one is not necessarily a URI of its own, as
+        // in "jar:%41:/some.jar!/dir/"
         try {
             baseArchive = URI.create(rawBase.substring(0, baseSeparator));
             uriArchive = URI.create(rawUri.substring(0, uriSeparator));
@@ -230,7 +232,7 @@ public final class UriHelper {
         }
         // the same archive, not just one in a folder below it
         final List<String> baseArchiveSegments = safeSegments(baseArchive);
-        if (!isSameOrigin(baseArchive, uriArchive) || baseArchiveSegments == null
+        if (baseArchiveSegments == null || !isSameOrigin(baseArchive, uriArchive)
                 || !baseArchiveSegments.equals(safeSegments(uriArchive))) {
             return false;
         }
@@ -268,28 +270,40 @@ public final class UriHelper {
      * Splits a raw path into its decoded segments, with the dot segments applied.
      *
      * @param rawPath the raw, still percent encoded path
-     * @return the segments, or <code>null</code> if the path leaves its root or contains a segment that is not safe to
-     *         compare, see {@link #isInside(URI, URI, boolean)}
+     * @return the segments, or <code>null</code> if the path is not correctly percent encoded, leaves its root or
+     *         contains something that is not safe to compare, see {@link #isInside(URI, URI, boolean)}
      */
     private static @Nullable List<String> safeSegments(final @NonNull String rawPath) {
+        if (rawPath.toUpperCase(Locale.ROOT).contains("%2F")) {
+            // an encoded slash would be a segment containing a slash, which a file system may split
+            return null;
+        }
+        // without an encoded slash every slash of the decoded path is a separator, so the path can be decoded as a
+        // whole before splitting it
+        final String path = decode(rawPath);
+        if (path == null) {
+            // may happen if the path is incorrectly percent encoded
+            return null;
+        }
+        if (path.indexOf('\\') >= 0 || path.indexOf('\0') >= 0) {
+            // a file system may read a backslash as a separator, and a NUL character may cut off the rest of the path
+            return null;
+        }
         final List<String> ret = new ArrayList<>();
-        for (final String rawSegment : rawPath.split("/", -1)) {
-            final String segment = decode(rawSegment);
-            if (segment == null) {
-                return null;
-            }
+        // empty segments, also the trailing ones split drops, are skipped like the "." segments
+        for (final String segment : path.split("/")) {
             if (segment.isEmpty() || ".".equals(segment)) {
                 continue;
             }
             if ("..".equals(segment)) {
                 if (ret.isEmpty()) {
+                    // the path wants to escape its root, and with that the base directory
                     return null;
                 }
                 ret.remove(ret.size() - 1);
                 continue;
             }
-            if (segment.indexOf('/') >= 0 || segment.indexOf('\\') >= 0 || segment.indexOf('\0') >= 0
-                    || segment.chars().allMatch(c -> c == '.' || c == ' ')) {
+            if (segment.chars().allMatch(c -> c == '.' || c == ' ')) {
                 // Windows strips trailing dots and spaces, so "..." or ".. " may end up as a dot segment there
                 return null;
             }
@@ -298,13 +312,13 @@ public final class UriHelper {
         return ret;
     }
 
-    private static @Nullable String decode(final @NonNull String rawSegment) {
-        if (rawSegment.indexOf('%') < 0) {
-            return rawSegment;
+    private static @Nullable String decode(final @NonNull String rawPath) {
+        if (rawPath.indexOf('%') < 0) {
+            return rawPath;
         }
         try {
             // URLDecoder would turn a '+' into a space, which is not what a URI means by it
-            return URLDecoder.decode(rawSegment.replace("+", "%2B"), StandardCharsets.UTF_8);
+            return URLDecoder.decode(rawPath.replace("+", "%2B"), StandardCharsets.UTF_8);
         } catch (final IllegalArgumentException e) {
             return null;
         }

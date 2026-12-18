@@ -186,7 +186,13 @@ public class UriHelperTest {
         assertThat(UriHelper.isInside(repo, URI.create("file:///path/to/files/repo/%252e%252e/a.xsl"), false)).isTrue();
         // a segment that a file system would split or read as a dot segment
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub%2F..%2F..%2Foutside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub%2f..%2f..%2foutside.xsl"), false)).isFalse();
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub%5C..%5C..%5Coutside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a%00.xsl"), false)).isFalse();
+        // an encoded slash counts as outside, even where it would point inside if taken as a separator
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub%2Fa.xsl"), false)).isFalse();
+        // a double encoded slash is the name a%2Fb
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a%252Fb.xsl"), false)).isTrue();
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub/..%20/../outside.xsl"), false)).isFalse();
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/.../outside.xsl"), false)).isFalse();
         // a sibling folder whose name starts like the repository
@@ -260,6 +266,55 @@ public class UriHelperTest {
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/sub/../some.jar!/dir/a.xsd"), true)).isTrue();
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("file:/some.jar!/dir/a.xsd"), true)).isFalse();
         assertThat(UriHelper.isInside(FILE_DIR, URI.create("jar:file:/tmp/dir/some.jar!/a.xsd"), true)).isFalse();
+    }
+
+    @Test
+    public void isInsideAnArchiveAppliesTheSameRulesToTheEntryPath() {
+        assertThat(UriHelper.isInside(JAR_DIR, JAR_DIR, true)).isTrue();
+        assertThat(UriHelper.isInside(URI.create("jar:file:/some.jar!/dir"), URI.create("jar:file:/some.jar!/dir/a.xsd"), true)).isTrue();
+        assertThat(UriHelper.isInside(URI.create("jar:file:/some.jar!/dir"), URI.create("jar:file:/some.jar!/dir-other/a.xsd"), true))
+                .isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/./a%20b.xsd"), true)).isTrue();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/%252e%252e/a.xsd"), true)).isTrue();
+
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/%2E%2e/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/sub/../../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/sub%2F..%2F..%2Fa.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/sub%5C..%5C..%5Ca.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/a%00.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/sub%2Fa.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/sub/..%20/../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/.../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(URI.create("jar:file:/some.jar!/"), URI.create("jar:file:/some.jar!/../a.xsd"), true)).isFalse();
+    }
+
+    @Test
+    public void isInsideAnArchiveRequiresTheSameArchive() {
+        // the location of the archive is compared like a hierarchical URI, with its percent encoding resolved
+        final URI encoded = URI.create("jar:file:/a%20b.jar!/dir/");
+        assertThat(UriHelper.isInside(encoded, URI.create("jar:file:/a%20b.jar!/dir/a.xsd"), true)).isTrue();
+        assertThat(UriHelper.isInside(encoded, URI.create("jar:file:/a%20b.jar!/dir/../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(encoded, URI.create("jar:file:/a%20c.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar.other!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/../some.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file://host/some.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("zip:file:/some.jar!/dir/a.xsd"), true)).isFalse();
+        // the part before the separator is a valid scheme specific part, but no URI of its own
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:%41:/some.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(URI.create("jar:%41:/some.jar!/dir/"), URI.create("jar:%41:/some.jar!/dir/a.xsd"), true)).isFalse();
+    }
+
+    @Test
+    public void isInsideANestedArchive() {
+        // the first separator splits off the archive, the inner archive is part of the entry path
+        final URI nested = URI.create("jar:file:/app.jar!/lib/inner.jar!/dir/");
+        assertThat(UriHelper.isInside(nested, URI.create("jar:file:/app.jar!/lib/inner.jar!/dir/a.xsd"), true)).isTrue();
+        assertThat(UriHelper.isInside(nested, UriHelper.resolve(nested, "sub/a.xsd", true), true)).isTrue();
+
+        assertThat(UriHelper.isInside(nested, URI.create("jar:file:/app.jar!/lib/inner.jar!/dir/../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(nested, URI.create("jar:file:/app.jar!/lib/inner.jar!/../../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(nested, URI.create("jar:file:/app.jar!/lib/other.jar!/dir/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(nested, URI.create("jar:file:/app.jar!/lib/inner.jar!/dir/a.xsd"), false)).isFalse();
     }
 
     @Test
