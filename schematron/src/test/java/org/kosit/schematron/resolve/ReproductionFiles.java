@@ -55,6 +55,13 @@ final class ReproductionFiles {
     }
 
     /**
+     * @return the content of a file below the folder
+     */
+    String read(final String path) throws IOException {
+        return Files.readString(this.files.resolve(path), StandardCharsets.UTF_8);
+    }
+
+    /**
      * @return the absolute URI of a path below the folder, with its dot segments kept as they are
      */
     String absolute(final String path) {
@@ -85,10 +92,32 @@ final class ReproductionFiles {
                 .toAbsolutePath();
     }
 
+    /**
+     * @return the repository {@code repository/} inside the passed jar
+     */
+    static URI repositoryIn(final Path jar) {
+        return URI.create("jar:" + jar.toUri() + "!/repository/");
+    }
+
     static void entry(final JarOutputStream out, final String name, final String content) throws IOException {
         out.putNextEntry(new ZipEntry(name));
         out.write(content.getBytes(StandardCharsets.UTF_8));
         out.closeEntry();
+    }
+
+    /**
+     * @return an XML Schema with the passed content
+     */
+    static String xsd(final String content) {
+        return xsd("", content);
+    }
+
+    /**
+     * @param attributes further attributes of {@code xs:schema}, each with a leading space
+     * @return an XML Schema with the passed content
+     */
+    static String xsd(final String attributes, final String content) {
+        return "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"" + attributes + ">" + content + "</xs:schema>";
     }
 
     /**

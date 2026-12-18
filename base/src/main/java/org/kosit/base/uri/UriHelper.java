@@ -183,7 +183,8 @@ public final class UriHelper {
      * <code>file:////server/share/</code> does, is never within a base whose path starts with one, and vice versa. A
      * segment that decodes to something containing a slash, a backslash or a NUL character, or that consists only of
      * dots and spaces without being {@code .} or {@code ..}, makes the URI count as outside, because a file system may
-     * read it as more than one segment or as a dot segment. A {@code ..} above the root counts as outside as well.
+     * read it as more than one segment or as a dot segment. A {@code ..} above the root counts as outside as well, and
+     * so does a URI with a query or a fragment, see {@link #hasQueryOrFragment(URI)}.
      * </p>
      *
      * @param base the base, e.g. the location of a repository. May not be <code>null</code>.
@@ -199,7 +200,7 @@ public final class UriHelper {
         Objects.requireNonNull(base);
         Objects.requireNonNull(uri);
 
-        if (!base.isAbsolute() || !uri.isAbsolute()) {
+        if (!base.isAbsolute() || !uri.isAbsolute() || hasQueryOrFragment(base) || hasQueryOrFragment(uri)) {
             return false;
         }
         final boolean archive = isArchiveUri(base);
@@ -207,6 +208,15 @@ public final class UriHelper {
             return false;
         }
         return archive ? isInsideArchive(base, uri) : isInsideHierarchical(base, uri);
+    }
+
+    /**
+     * A <code>file:</code> URL opens path and query as one path, so the {@code ..} segments of
+     * <code>repo/x?/../../outside.xsl</code> count there although {@link URI#getRawPath()} ends before them. A URI with
+     * a query or a fragment is therefore never within a base.
+     */
+    private static boolean hasQueryOrFragment(final @NonNull URI uri) {
+        return uri.getRawFragment() != null || uri.getRawSchemeSpecificPart().indexOf('?') >= 0;
     }
 
     private static boolean isInsideArchive(final @NonNull URI base, final @NonNull URI uri) {

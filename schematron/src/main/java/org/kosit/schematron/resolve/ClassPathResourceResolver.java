@@ -2,7 +2,6 @@ package org.kosit.schematron.resolve;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.Reader;
 import java.net.URI;
 import java.net.URL;
 import java.util.Objects;
@@ -20,106 +19,6 @@ import org.w3c.dom.ls.LSResourceResolver;
 public class ClassPathResourceResolver implements LSResourceResolver {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ClassPathResourceResolver.class);
-
-    /**
-     * Simple {@link LSInput} implementation that can provide a stream.
-     */
-    private static class LSInputImpl implements LSInput {
-
-        private Reader characterStream;
-
-        private InputStream byteStream;
-
-        private String systemId;
-
-        private String publicId;
-
-        private String baseURI;
-
-        private String encoding;
-
-        private boolean certifiedText;
-
-        private String stringData;
-
-        /**
-         * Instantiates a new instance.
-         *
-         * @param publicId the publicId
-         * @param systemId the systemId
-         * @param baseURI the baseURI
-         */
-        public LSInputImpl(final String publicId, final String systemId, final String baseURI) {
-            this.publicId = publicId;
-            this.systemId = systemId;
-            this.baseURI = baseURI;
-        }
-
-        @Override
-        public boolean getCertifiedText() {
-            return this.certifiedText;
-        }
-
-        public Reader getCharacterStream() {
-            return this.characterStream;
-        }
-
-        public InputStream getByteStream() {
-            return this.byteStream;
-        }
-
-        public String getSystemId() {
-            return this.systemId;
-        }
-
-        public String getPublicId() {
-            return this.publicId;
-        }
-
-        public String getBaseURI() {
-            return this.baseURI;
-        }
-
-        public String getEncoding() {
-            return this.encoding;
-        }
-
-        public String getStringData() {
-            return this.stringData;
-        }
-
-        public void setCharacterStream(final Reader characterStream) {
-            this.characterStream = characterStream;
-        }
-
-        public void setByteStream(final InputStream byteStream) {
-            this.byteStream = byteStream;
-        }
-
-        public void setSystemId(final String systemId) {
-            this.systemId = systemId;
-        }
-
-        public void setPublicId(final String publicId) {
-            this.publicId = publicId;
-        }
-
-        public void setBaseURI(final String baseURI) {
-            this.baseURI = baseURI;
-        }
-
-        public void setEncoding(final String encoding) {
-            this.encoding = encoding;
-        }
-
-        public void setCertifiedText(final boolean certifiedText) {
-            this.certifiedText = certifiedText;
-        }
-
-        public void setStringData(final String stringData) {
-            this.stringData = stringData;
-        }
-    }
 
     private final URI base;
 
