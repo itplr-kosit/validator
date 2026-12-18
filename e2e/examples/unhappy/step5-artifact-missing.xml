@@ -98,14 +98,10 @@
             </context>
         </detection>
         <detection severity="error" code="artifact-missing" cvr:artifact-id="does-not-exist.sch">
-            <message>Artifact could not be read: C:\Users\49157\grendor\KoSIT\KoSIT_Architecture\validator_architecture\validator-i238\test-data\target\classes\examples\simple\repository\does-not-exist.sch (Das System kann die angegebene Datei nicht finden)</message>
-            <supplemental role="java-trace">java.io.FileNotFoundException: C:\Users\49157\grendor\KoSIT\KoSIT_Architecture\validator_architecture\validator-i238\test-data\target\classes\examples\simple\repository\does-not-exist.sch (Das System kann die angegebene Datei nicht finden)&#13;
-	at java.base/java.io.FileInputStream.open0(Native Method)&#13;
-	at java.base/java.io.FileInputStream.open(FileInputStream.java)&#13;
-	at java.base/java.io.FileInputStream.&lt;init&gt;(FileInputStream.java)&#13;
-	at java.base/java.io.FileInputStream.&lt;init&gt;(FileInputStream.java)&#13;
-	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java)&#13;
-	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java)&#13;
+            <message>Artifact could not be read: JAR entry not found in jar file</message>
+            <supplemental role="java-trace">java.io.FileNotFoundException: JAR entry not found in jar file&#13;
+	at java.base/sun.net.www.protocol.jar.JarURLConnection.connect(JarURLConnection.java)&#13;
+	at java.base/sun.net.www.protocol.jar.JarURLConnection.getInputStream(JarURLConnection.java)&#13;
 	at java.base/java.net.URL.openStream(URL.java)&#13;
 	at org.kosit.cvr.util.ArtifactResolver.read(ArtifactResolver.java)&#13;
 	at org.kosit.validator.impl.conformatron.action.RetrieveArtifactsAction.retrieve(RetrieveArtifactsAction.java)&#13;
