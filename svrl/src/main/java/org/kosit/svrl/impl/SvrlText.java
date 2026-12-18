@@ -1,5 +1,7 @@
 package org.kosit.svrl.impl;
 
+import java.util.Objects;
+
 import org.jspecify.annotations.Nullable;
 import org.oclc.purl.dsdl.svrl.Dir;
 import org.oclc.purl.dsdl.svrl.Emph;
@@ -23,6 +25,8 @@ public final class SvrlText {
     }
 
     /**
+     * Returns the text with all mixed content markup removed.
+     *
      * @param text the text of a failed assertion or successful report, may be {@code null}
      * @return the plain text, trimmed; empty for {@code null}
      */
@@ -38,26 +42,15 @@ public final class SvrlText {
     }
 
     private static String textOf(final @Nullable Object o) {
-        if (o instanceof final String s) {
-            return s;
-        }
-        if (o instanceof final Emph emph) {
-            return nonNull(emph.getContent());
-        }
-        if (o instanceof final Span span) {
-            return nonNull(span.getContent());
-        }
-        if (o instanceof final Dir dir) {
-            return nonNull(dir.getContent());
-        }
-        if (o instanceof final Node node) {
+        return switch (o) {
+            case null -> "";
+            case final String s -> s;
+            case final Emph emph -> Objects.requireNonNullElse(emph.getContent(), "");
+            case final Span span -> Objects.requireNonNullElse(span.getContent(), "");
+            case final Dir dir -> Objects.requireNonNullElse(dir.getContent(), "");
             // a foreign element, kept as DOM by the binding
-            return nonNull(node.getTextContent());
-        }
-        return o == null ? "" : o.toString();
-    }
-
-    private static String nonNull(final @Nullable String s) {
-        return s == null ? "" : s;
+            case final Node node -> Objects.requireNonNullElse(node.getTextContent(), "");
+            default -> o.toString();
+        };
     }
 }
