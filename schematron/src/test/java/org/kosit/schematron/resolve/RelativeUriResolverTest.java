@@ -71,6 +71,24 @@ public class RelativeUriResolverTest {
     }
 
     @Test
+    public void testUnparsedTextInAnArchiveIsConfined() throws IOException, XPathException {
+        final URI jarBase = TestResources.getJarRepository();
+        final RelativeUriResolver relative = new RelativeUriResolver(jarBase, true);
+        final Configuration config = new Configuration();
+
+        try ( final Reader reader = relative.resolve(UriHelper.resolve(jarBase, "some.txt", true), "UTF-8", config) ) {
+            assertThat(reader.read()).isNotEqualTo(-1);
+        }
+        // the scenarios exist in the archive, one level above the repository
+        for (final String outside : new String[] { "../scenarios.xml", "%2e%2e/scenarios.xml", "sub/../../scenarios.xml" }) {
+            assertThrows(XPathException.class, () -> relative.resolve(URI.create(jarBase + outside), "UTF-8", config), outside);
+        }
+        // without reaching into archives the repository is a single opaque resource, so nothing is within it
+        assertThrows(XPathException.class,
+                () -> new RelativeUriResolver(jarBase).resolve(URI.create(jarBase + "some.txt"), "UTF-8", config));
+    }
+
+    @Test
     public void testWithoutBase() throws TransformerException {
         final RelativeUriResolver relative = new RelativeUriResolver(BASE, true);
         final String inside = UriHelper.resolve(BASE, "scenarios.xml", true).toString();
