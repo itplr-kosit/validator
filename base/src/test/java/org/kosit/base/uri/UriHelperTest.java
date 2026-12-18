@@ -195,6 +195,10 @@ public class UriHelperTest {
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a%252Fb.xsl"), false)).isTrue();
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub/..%20/../outside.xsl"), false)).isFalse();
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/.../outside.xsl"), false)).isFalse();
+        // a file: URL opens path and query together, so "x?/../../outside.xsl" would leave the base - also a fragment
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/x?/../../outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl?x"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl#x"), false)).isFalse();
         // a sibling folder whose name starts like the repository
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo-other/a.xsl"), false)).isFalse();
         assertThat(UriHelper.isInside(URI.create("file:/path/to/files/repo"), URI.create("file:/path/to/files/repo-other/a.xsl"), false))
@@ -259,6 +263,8 @@ public class UriHelperTest {
 
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/../a.xsd"), true)).isFalse();
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/%2e%2e/a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/x?/../../a.xsd"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/a.xsd#x"), true)).isFalse();
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir-other/a.xsd"), true)).isFalse();
         // a dot segment of the entry path does not reach into the location of the archive
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/../some.jar!/dir/a.xsd"), true)).isFalse();

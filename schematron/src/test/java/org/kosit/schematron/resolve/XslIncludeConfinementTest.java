@@ -40,6 +40,7 @@ public class XslIncludeConfinementTest {
         this.files = new ReproductionFiles(this.folder);
         this.files.write("outside.xsl", variable("OUTSIDE-IMPORT"));
         this.files.write("repo/include-rel.xsl", xslWith("<xsl:include href=\"../outside.xsl\"/>"));
+        this.files.write("repo/include-query.xsl", xslWith("<xsl:include href=\"nothere?/../../outside.xsl\"/>"));
         this.files.write("repo/include-dots.xsl", xslWith("<xsl:include href=\"" + this.files.absolute("repo/../outside.xsl") + "\"/>"));
         this.files.write("repo/import-dots.xsl", xslWith("<xsl:import href=\"" + this.files.absolute("repo/../outside.xsl") + "\"/>"));
         this.files.write("repo/include-pct.xsl", xslWith("<xsl:include href=\"" + this.files.absolute("repo/%2e%2e/outside.xsl") + "\"/>"));
@@ -55,7 +56,8 @@ public class XslIncludeConfinementTest {
     public void testXslIncludesAndImportsOutsideTheRepositoryAreRejected() {
         final ContentRepository repository = this.files.strictRelative();
 
-        for (final String artifact : new String[] { "include-rel.xsl", "include-dots.xsl", "import-dots.xsl", "include-pct.xsl" }) {
+        for (final String artifact : new String[] { "include-rel.xsl", "include-query.xsl", "include-dots.xsl", "import-dots.xsl",
+                "include-pct.xsl" }) {
             assertThatThrownBy(() -> repository.loadXsltScript(URI.create(artifact))).as(artifact)
                     .isInstanceOf(IllegalStateException.class);
         }
@@ -85,7 +87,7 @@ public class XslIncludeConfinementTest {
             entry(out, "repository/include-pct.xsl",
                     xslWith("<xsl:include href=\"jar:" + jar.toUri() + "!/repository/%2e%2e/outside.xsl\"/>"));
         }
-        final URI base = URI.create("jar:" + jar.toUri() + "!/repository/");
+        final URI base = ReproductionFiles.repositoryIn(jar);
 
         final ContentRepository inArchive = repository(new StrictRelativeResolvingStrategy(true), base);
         assertThat(this.files.run(inArchive.loadXsltScript(URI.create("include-in.xsl")))).contains("LEAK:INSIDE-IMPORT");

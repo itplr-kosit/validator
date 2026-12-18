@@ -19,7 +19,10 @@ import org.jspecify.annotations.Nullable;
 import org.kosit.base.string.StringHelper;
 import org.kosit.schematron.compiler.SchematronCompiler;
 import org.kosit.schematron.resolve.RelativeUriResolver;
+import org.kosit.schematron.resolve.RemoteResolvingStrategy;
 import org.kosit.schematron.resolve.ResolvingConfigurationStrategy;
+import org.kosit.schematron.resolve.StrictLocalResolvingStrategy;
+import org.kosit.schematron.resolve.StrictRelativeResolvingStrategy;
 import org.kost.validator.api.xml.CollectingErrorEventHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -57,6 +60,12 @@ public class ContentRepository {
 
     private final ResolvingConfigurationStrategy resolvingConfigurationStrategy;
 
+    /**
+     * The resolver that confines the includes and imports of the XML Schemas of this repository to the repository, or
+     * <code>null</code> when they are not confined.
+     */
+    private final @Nullable RelativeUriResolver confiningResolver;
+
     private final Map<CacheKey, Source> schematronXsltCache = new ConcurrentHashMap<>();
 
     /**
@@ -93,6 +102,22 @@ public class ContentRepository {
         this.unparsedTextURIResolver = unparsedTextURIResolver;
         this.resolvingConfigurationStrategy = resolvingConfigurationStrategy;
         this.compilerRegistry = compilerRegistry;
+        this.confiningResolver = confiningResolverOf(resolvingConfigurationStrategy, resolver);
+    }
+
+    /**
+     * Only {@link org.kosit.schematron.resolve.ResolvingMode#STRICT_RELATIVE} confines the artifacts to the repository:
+     * its strategy and a custom strategy derived from it. {@link StrictLocalResolvingStrategy} and
+     * {@link RemoteResolvingStrategy} derive from it as well, but loosen it on purpose. A strategy whose resolver is not
+     * a {@link RelativeUriResolver} decides on its own.
+     */
+    private static @Nullable RelativeUriResolver confiningResolverOf(final @NonNull ResolvingConfigurationStrategy strategy,
+            final @Nullable ResourceResolver resolver) {
+        if (strategy instanceof StrictRelativeResolvingStrategy && !(strategy instanceof StrictLocalResolvingStrategy)
+                && !(strategy instanceof RemoteResolvingStrategy) && resolver instanceof final RelativeUriResolver relativeUriResolver) {
+            return relativeUriResolver;
+        }
+        return null;
     }
 
     public final Processor getProcessor() {
@@ -135,10 +160,15 @@ public class ContentRepository {
         // a SchemaFactory is not thread-safe by its own contract, and one repository serves every request thread of a
         // server, so each compilation gets its own. The strategy hands out a fresh, hardened factory per call
         final SchemaFactory factory = this.resolvingConfigurationStrategy.createSchemaFactory();
+        if (this.confiningResolver != null) {
+            // xs:include, xs:import and xs:redefine stay within the repository; the factory alone allows any file
+            factory.setResourceResolver(this.confiningResolver);
+        }
         try {
             return factory.newSchema(schemaSources);
-        } catch (final SAXException e) {
-            throw new IllegalArgumentException("Can not load schema from sources " + schemaSources[0].getSystemId(), e);
+        } catch (final SAXException | IllegalStateException e) {
+            throw new IllegalArgumentException("Can not load schema from sources " + schemaSources[0].getSystemId() + ": " + e.getMessage(),
+                    e);
         }
     }
 
