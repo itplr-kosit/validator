@@ -38,7 +38,8 @@ The `validator-api` module includes several model classes that are automatically
 The schematron module is the technical validation engine. It validates a document against XML Schema and Schematron and
 reports the findings as detections. It knows nothing about scenarios and produces no XVRL - Schematron results are bound
 via SVRL only, so the module depends on `validator-svrl` (and through it on `validator-jaxb`, `validator-base` and
-`validator-conformatron`), Saxon and SchXslt, and on nothing else.
+`validator-conformatron`), Saxon and SchXslt - with the XML resolver SchXslt brings along, which loads the
+transpiler stylesheets from the class path - and on nothing else.
 
 It carries the canonical pipeline steps that need no scenario configuration:
 

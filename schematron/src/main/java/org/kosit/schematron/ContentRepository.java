@@ -61,8 +61,9 @@ public class ContentRepository {
     private final ResolvingConfigurationStrategy resolvingConfigurationStrategy;
 
     /**
-     * The resolver that confines the includes and imports of the XML Schemas of this repository to the repository, or
-     * <code>null</code> when they are not confined.
+     * The resolver that confines the includes and imports of the XML Schemas and Schematrons of this repository to the
+     * repository - also those of the XSLT generated from a Schematron - or <code>null</code> when they are not
+     * confined.
      */
     private final @Nullable RelativeUriResolver confiningResolver;
 
@@ -208,8 +209,14 @@ public class ContentRepository {
             throw new IllegalStateException("Failed to resolve Schematron compiler with ID '" + compilerId + "'");
 
         final CacheKey key = new CacheKey(compilerId, schUri);
-        final Source xsltSource = schematronXsltCache.computeIfAbsent(key, _ -> compiler.compileToXslt(schUri, this::resolveInRepository));
+        final Source xsltSource = schematronXsltCache.computeIfAbsent(key,
+                _ -> compiler.compileToXslt(schUri, this::resolveInRepository, this.confiningResolver));
         final XsltCompiler xsltCompiler = processor.newXsltCompiler();
+        if (this.confiningResolver != null) {
+            // the generated XSLT carries the URI of the Schematron, so its xsl:include and xsl:import are resolved
+            // against the Schematron and checked like those of any other XSLT of the repository
+            xsltCompiler.setResourceResolver(this.confiningResolver);
+        }
         try {
             return xsltCompiler.compile(xsltSource);
         } catch (final SaxonApiException e) {

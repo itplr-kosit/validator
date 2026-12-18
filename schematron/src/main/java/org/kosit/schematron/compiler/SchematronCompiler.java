@@ -5,6 +5,10 @@ import java.util.function.Function;
 
 import javax.xml.transform.Source;
 
+import org.jspecify.annotations.Nullable;
+
+import net.sf.saxon.lib.ResourceResolver;
+
 /**
  * Strategy interface for compiling Schematron schemas into executable XSLT stylesheets.
  * <p>
@@ -59,4 +63,36 @@ public interface SchematronCompiler {
      *             reason
      */
     Source compileToXslt(URI schematronUri, Function<URI, Source> rawResolver);
+
+    /**
+     * Compiles the given Schematron schema into an XSLT stylesheet, with every file the Schematron references confined
+     * to the repository, see {@link #compileToXslt(URI, Function)}.
+     * <p>
+     * A compiler that cannot confine those references does not have to implement this method: without repository
+     * resolver it compiles as before, with one it fails, because its references might leave the repository.
+     * </p>
+     *
+     * @param schematronUri logical or physical URI of the Schematron schema to compile
+     * @param rawResolver function that resolves the given {@link URI} to the raw Schematron schema
+     * @param repositoryResolver the resolver of the repository, which every file the Schematron references during the
+     *            transpilation is resolved with - <code>sch:include</code>, <code>sch:extends</code> and
+     *            <code>document()</code> - and which rejects anything outside of the repository. The modules of the
+     *            transpiler itself are resolved as usual. May be {@code null} to resolve everything as usual, as for
+     *            every resolving mode other than {@link org.kosit.schematron.resolve.ResolvingMode#STRICT_RELATIVE}.
+     *
+     * @return a {@link Source} containing the compiled XSLT stylesheet, with the URI of the Schematron as system id, so
+     *         that the relative references it keeps are resolved against the Schematron
+     *
+     * @throws IllegalStateException if the Schematron resource cannot be resolved or if compilation fails for any
+     *             reason, also if it references something outside of the repository, or if this compiler cannot confine
+     *             its references
+     */
+    default Source compileToXslt(final URI schematronUri, final Function<URI, Source> rawResolver,
+            final @Nullable ResourceResolver repositoryResolver) {
+        if (repositoryResolver != null) {
+            throw new IllegalStateException(
+                    "The Schematron compiler '" + getId() + "' cannot confine the files a Schematron references to the repository");
+        }
+        return compileToXslt(schematronUri, rawResolver);
+    }
 }

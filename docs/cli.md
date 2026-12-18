@@ -93,8 +93,8 @@ java -jar validator-cli-<version>.jar -S xsd/UBL-Invoice-2.1.xsd -S rules/XRechn
 The repository of the ad hoc scenario is the directory given with `-r`, or without it the deepest directory that contains
 all artifacts. Relative `xs:import`, `sch:include` and `xsl:import` are resolved within that repository and nowhere else,
 so `-r` is the way to reach a module that lies above the artifacts. An artifact outside the repository is a configuration
-error. `xsl:include`, `xsl:import`, `xs:include`, `xs:import` and `xs:redefine` stay in the repository also with an
-absolute URI.
+error. `xsl:include`, `xsl:import`, `xs:include`, `xs:import`, `xs:redefine`, `sch:include` and `sch:extends` stay in
+the repository also with an absolute URI.
 RELAX NG (`.rnc`) is not supported yet.
 
 ## Output
