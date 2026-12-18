@@ -84,6 +84,21 @@ public class SchemaBuilderTest {
     }
 
     @Test
+    public void testIncludeOutsideTheRepositoryIsAnError(@TempDir final Path tempDir) throws IOException {
+        final Path repositoryPath = Files.createDirectory(tempDir.resolve("repository"));
+        Files.writeString(tempDir.resolve("outside.xsd"),
+                "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"foo\"/></xs:schema>");
+        Files.writeString(repositoryPath.resolve("main.xsd"),
+                "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:include schemaLocation=\"../outside.xsd\"/></xs:schema>");
+        final ContentRepository repository = new ContentRepository(TestHelper.getTestProcessor(),
+                ResolvingMode.STRICT_RELATIVE.getStrategy(), repositoryPath.toUri());
+
+        final var result = schema("myname").schemaLocation("main.xsd").build(repository);
+        assertThat(result.isValid()).isFalse();
+        assertThat(result.getErrors()).anyMatch(e -> e.contains("is not within the repository"));
+    }
+
+    @Test
     public void testStringLocation() {
         final SchemaBuilder builder = schema("myname").schemaLocation("simple.xsd");
         final var result = builder.build(TestHelper.createContentRepository());

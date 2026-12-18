@@ -72,7 +72,8 @@ public class SchemaBuilder implements SingleProcessingResultBuilder<SchemaParseR
             // checked here, compiled by the pipeline from the repository - the cache makes that a lookup
             repository.createSchema(this.schemaLocation);
             return new SingleProcessingResult<>(new SchemaParseResult(createObject(), null));
-        } catch (final IllegalStateException e) {
+        } catch (final IllegalStateException | IllegalArgumentException e) {
+            // IllegalArgumentException: the schema itself can not be loaded, e.g. an include outside the repository
             LOGGER.error(e.getMessage(), e);
             return createError("Can not create schema based " + this.schemaLocation + ". Exception is " + e.getMessage());
         }
