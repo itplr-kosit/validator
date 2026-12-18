@@ -94,7 +94,8 @@ The repository of the ad hoc scenario is the directory given with `-r`, or witho
 all artifacts. Relative `xs:import`, `sch:include` and `xsl:import` are resolved within that repository and nowhere else,
 so `-r` is the way to reach a module that lies above the artifacts. An artifact outside the repository is a configuration
 error. `xsl:include`, `xsl:import`, `xs:include`, `xs:import`, `xs:redefine`, `sch:include` and `sch:extends` stay in
-the repository also with an absolute URI.
+the repository also with an absolute URI, and `document()` in a rule set reads only files of the repository while it
+runs.
 RELAX NG (`.rnc`) is not supported yet.
 
 ## Output

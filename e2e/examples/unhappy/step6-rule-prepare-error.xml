@@ -108,6 +108,7 @@
             <message>Artifact could not be prepared: Can not compile xslt executable for uri does-not-compile.sch</message>
             <supplemental role="java-trace">java.lang.IllegalStateException: Can not compile xslt executable for uri does-not-compile.sch&#13;
 	at org.kosit.schematron.ContentRepository.loadSchematronXslt(ContentRepository.java)&#13;
+	at org.kosit.schematron.ContentRepository.loadSchematronRuleSet(ContentRepository.java)&#13;
 	at org.kosit.validator.impl.conformatron.action.PrepareRulesAction.prepare(PrepareRulesAction.java)&#13;
 	at org.kosit.validator.impl.conformatron.action.PrepareRulesAction.execute(PrepareRulesAction.java)&#13;
 	at org.kosit.validator.impl.conformatron.report.CvrUnhappyPathTest.runWithReferences(CvrUnhappyPathTest.java)&#13;
@@ -196,13 +197,13 @@
 Caused by: net.sf.saxon.s9api.SaxonApiException: No stylesheet element found at examples/simple/repository/does-not-compile.sch&#13;
 	at net.sf.saxon.s9api.XsltCompiler.compile(XsltCompiler.java)&#13;
 	at org.kosit.schematron.ContentRepository.loadSchematronXslt(ContentRepository.java)&#13;
-	... 85 more&#13;
+	... 86 more&#13;
 Caused by: net.sf.saxon.trans.XPathException: No stylesheet element found at examples/simple/repository/does-not-compile.sch&#13;
 	at net.sf.saxon.style.Compilation.compilePackage(Compilation.java)&#13;
 	at net.sf.saxon.style.StylesheetModule.loadStylesheet(StylesheetModule.java)&#13;
 	at net.sf.saxon.style.Compilation.compileSingletonPackage(Compilation.java)&#13;
 	at net.sf.saxon.s9api.XsltCompiler.compile(XsltCompiler.java)&#13;
-	... 86 more&#13;
+	... 87 more&#13;
 </supplemental>
             <context>
                 <location href="does-not-compile.sch"/>

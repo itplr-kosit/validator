@@ -219,6 +219,8 @@ which opens the first strategy to load resources from local locations
 1. `RemoteResolvingStrategy`
 which further opens the second to load resources also from remote locations via http and https
 
+The mode also decides what a rule set may read while it runs, through `document()`, `unparsed-text()` or `json-doc()`: with `STRICT_RELATIVE` only files of the repository, with `STRICT_LOCAL` any local file but nothing over the network, with `ALLOW_REMOTE` whatever Saxon resolves. On top of that the `Processor` keeps its own rules: the one of `ProcessorProvider` refuses `unparsed-text()` altogether. This holds for rule sets the validator loads from a repository. A rule set handed over compiled, for example through `SchematronBuilder.executable(XsltExecutable)`, runs with the resolution of the `Processor` it was compiled with.
+
 You can configure usage of one of these implementations using the `ResolvingMode` via
 
 ```java
@@ -235,6 +237,6 @@ final ScenarioSet config = ScenarioSet.load(URI.create("myscenarios.xml"))
 
 ---
 
-:warning: **Attention:** If you decide to implement a custom strategy you need to handle XML security risks on your own. Please make sure, that you prevent XXE and other kind of attacks. Consider using `BaseResolvingStrategy` and the protected methods within to disable certain features.
+:warning: **Attention:** If you decide to implement a custom strategy you need to handle XML security risks on your own. A custom strategy derived from `StrictRelativeResolvingStrategy` (and keeping its `RelativeUriResolver`) or from `StrictLocalResolvingStrategy` keeps their confinement of what a rule set reads while it runs; any other strategy is not confined there. Please make sure, that you prevent XXE and other kind of attacks. Consider using `BaseResolvingStrategy` and the protected methods within to disable certain features.
 
 ---

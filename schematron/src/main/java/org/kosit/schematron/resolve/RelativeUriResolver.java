@@ -27,7 +27,8 @@ import net.sf.saxon.trans.XPathException;
 /**
  * {@link URIResolver} that resolves artifacts relative to a given base uri. The resolved URI must be resolving as child
  * e.g. the baseUri must be a parent of the resolved artifact, see {@link UriHelper#isInside(URI, URI, boolean)}. It
- * serves XSLT imports and includes, <code>unparsed-text()</code> and the includes and imports of XML Schemas.
+ * serves XSLT imports and includes, <code>document()</code>, <code>unparsed-text()</code> and the includes and imports
+ * of XML Schemas.
  *
  * @author Andreas Penski
  */
@@ -122,7 +123,9 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
     @Override
     public Reader resolve(final URI absoluteURI, final String encoding, final Configuration config) throws XPathException {
         if (UriHelper.isInside(this.baseUri, absoluteURI, this.resolveInArchive)) {
-            return new StandardUnparsedTextResolver().resolve(UriHelper.normalize(absoluteURI), encoding, config);
+            // what is inside is read the way the configuration reads text, so a configuration that refuses all text
+            // still does
+            return ConfiguredTextResolver.of(config, this).resolve(UriHelper.normalize(absoluteURI), encoding, config);
         }
         throw new XPathException("The resolved artifact " + absoluteURI + " is not within the repository " + this.baseUri);
     }
@@ -192,4 +195,5 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
         }
         return ret.toString();
     }
+
 }

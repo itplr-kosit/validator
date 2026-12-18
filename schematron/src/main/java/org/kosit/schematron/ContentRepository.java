@@ -18,6 +18,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.kosit.base.string.StringHelper;
 import org.kosit.schematron.compiler.SchematronCompiler;
+import org.kosit.schematron.resolve.LocalResourceResolver;
 import org.kosit.schematron.resolve.RelativeUriResolver;
 import org.kosit.schematron.resolve.RemoteResolvingStrategy;
 import org.kosit.schematron.resolve.ResolvingConfigurationStrategy;
@@ -61,11 +62,13 @@ public class ContentRepository {
     private final ResolvingConfigurationStrategy resolvingConfigurationStrategy;
 
     /**
-     * The resolver that confines the includes and imports of the XML Schemas and Schematrons of this repository to the
-     * repository - also those of the XSLT generated from a Schematron - or <code>null</code> when they are not
-     * confined.
+     * The resolver that confines every access of the rule sets of this repository to the repository - their includes
+     * and imports, <code>sch:include</code>, <code>document()</code> - or <code>null</code> when they are not confined.
      */
     private final @Nullable RelativeUriResolver confiningResolver;
+
+    /** The resolver a rule set of this repository runs with, see {@link #runtimeResolverOf}. */
+    private final @Nullable ResourceResolver runtimeResolver;
 
     private final Map<CacheKey, Source> schematronXsltCache = new ConcurrentHashMap<>();
 
@@ -104,6 +107,7 @@ public class ContentRepository {
         this.resolvingConfigurationStrategy = resolvingConfigurationStrategy;
         this.compilerRegistry = compilerRegistry;
         this.confiningResolver = confiningResolverOf(resolvingConfigurationStrategy, resolver);
+        this.runtimeResolver = runtimeResolverOf(resolvingConfigurationStrategy, this.confiningResolver);
     }
 
     /**
@@ -117,6 +121,23 @@ public class ContentRepository {
         if (strategy instanceof StrictRelativeResolvingStrategy && !(strategy instanceof StrictLocalResolvingStrategy)
                 && !(strategy instanceof RemoteResolvingStrategy) && resolver instanceof final RelativeUriResolver relativeUriResolver) {
             return relativeUriResolver;
+        }
+        return null;
+    }
+
+    /**
+     * The resolver a rule set runs with: the confining one for
+     * {@link org.kosit.schematron.resolve.ResolvingMode#STRICT_RELATIVE}, one for local files only for
+     * {@link org.kosit.schematron.resolve.ResolvingMode#STRICT_LOCAL} - {@link RemoteResolvingStrategy} derives from
+     * its strategy, but keeps the resolution of Saxon.
+     */
+    private static @Nullable ResourceResolver runtimeResolverOf(final @NonNull ResolvingConfigurationStrategy strategy,
+            final @Nullable RelativeUriResolver confiningResolver) {
+        if (confiningResolver != null) {
+            return confiningResolver;
+        }
+        if (strategy instanceof StrictLocalResolvingStrategy && !(strategy instanceof RemoteResolvingStrategy)) {
+            return new LocalResourceResolver();
         }
         return null;
     }
@@ -147,6 +168,29 @@ public class ContentRepository {
 
     public final ResolvingConfigurationStrategy getResolvingConfigurationStrategy() {
         return this.resolvingConfigurationStrategy;
+    }
+
+    /**
+     * Loads an XSLT rule set of this repository - one transpiled ahead of time - for a run: with the resolver that
+     * confines what it reads while it runs, see {@link XsltRuleSet}.
+     *
+     * @param uri the location of the XSLT, relative to this repository
+     * @return the rule set. Never {@code null}.
+     */
+    public @NonNull XsltRuleSet loadXsltRuleSet(final @NonNull URI uri) {
+        return new XsltRuleSet(loadXsltScript(uri), this.runtimeResolver);
+    }
+
+    /**
+     * Loads a Schematron of this repository for a run, transpiled with the given compiler and with the resolver that
+     * confines what it reads while it runs, see {@link XsltRuleSet}.
+     *
+     * @param compilerId the id of the Schematron compiler
+     * @param schUri the location of the Schematron, relative to this repository
+     * @return the rule set. Never {@code null}.
+     */
+    public @NonNull XsltRuleSet loadSchematronRuleSet(final @NonNull String compilerId, final @NonNull URI schUri) {
+        return new XsltRuleSet(loadSchematronXslt(compilerId, schUri), this.runtimeResolver);
     }
 
     /**
