@@ -13,6 +13,7 @@ import org.conformatron.api.model.action.CTStepResult;
 import org.conformatron.api.model.detection.CTDetection;
 import org.conformatron.api.model.detection.CTDetectionList;
 import org.conformatron.api.model.rule.CTPreparedRuleSet;
+import org.conformatron.api.model.validation.CTCompiledValidationArtifact;
 import org.conformatron.api.model.validation.CTResolvedValidationArtifact;
 import org.conformatron.api.model.validation.CTStandardValidationType;
 import org.conformatron.api.model.validation.CTValidationArtifactReference;
@@ -24,6 +25,7 @@ import org.kosit.conformatron.rule.PreparedRuleSet;
 import org.kosit.conformatron.validation.CompiledValidationArtifact;
 import org.kosit.schematron.ContentRepository;
 import org.kosit.schematron.SchematronCompilerRegistry;
+import org.kosit.schematron.XsltRuleSet;
 import org.kosit.validator.impl.conformatron.model.ScenarioRuleSetReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -39,6 +41,10 @@ import net.sf.saxon.s9api.XsltExecutable;
  * ({@code rule-precompiled}); a {@code .sch} is transpiled and compiled ({@code rule-compiled}); a {@code .xsl} was
  * transpiled ahead of time (e.g. by the Maven plugin) and only needs compilation, which the spec also counts as
  * pass-through ({@code rule-precompiled}). XSD artifacts become a JAXP {@code Schema}.
+ * </p>
+ * <p>
+ * A compiled XSLT rule set is handed on as {@link XsltRuleSet}, together with the resolver of its repository, which
+ * confines what it reads while it runs ({@code document()}). An artifact that arrives compiled is passed on as it is.
  * </p>
  * <p>
  * Facade strategy: compilation itself is done by the legacy {@link ContentRepository}, which owns the compiler
@@ -142,14 +148,31 @@ public class PrepareRulesAction implements CTAction {
         return new PrepareRulesResult(CTStepResult.SUCCESS, List.copyOf(ruleSets), new DetectionList(detections));
     }
 
+    private PreparedRuleSet schematronRuleSet(final CTValidationArtifactReference reference, final CTResolvedValidationArtifact artifact,
+            final XsltRuleSet rules) {
+        return PreparedRuleSet.schematron(reference, new CompiledValidationArtifact<>(artifact.getValidationType(), rules),
+                engineVersion());
+    }
+
+    /**
+     * A rule set handed over compiled may still be a bare {@link XsltExecutable}; it becomes an {@link XsltRuleSet}
+     * without resolver, so that the rules are applied the same way whatever they came from.
+     */
+    private static CTCompiledValidationArtifact<?> asRuleSet(final CTCompiledValidationArtifact<?> compiled) {
+        return compiled.getCompilation() instanceof final XsltExecutable executable
+                ? new CompiledValidationArtifact<>(compiled.getValidationType(), new XsltRuleSet(executable, null))
+                : compiled;
+    }
+
     private boolean prepare(final CTResolvedValidationArtifact artifact, final String resourceId, final List<CTPreparedRuleSet> ruleSets,
             final List<CTDetection> detections) {
         final CTValidationArtifactReference reference = artifact.getReference();
         final String href = reference.getValidationArtifactReference().toString();
         try {
             if (artifact.isPrecompiled()) {
-                // nothing to report: an artifact that arrives prepared needed no preparation here
-                ruleSets.add(PreparedRuleSet.schematron(reference, artifact.getCompiledArtifact(), engineVersion()));
+                // nothing to report: an artifact that arrives prepared needed no preparation here. It runs as it is,
+                // without a resolver, since no repository loaded it
+                ruleSets.add(PreparedRuleSet.schematron(reference, asRuleSet(artifact.getCompiledArtifact()), engineVersion()));
                 return true;
             }
             final URI uri = reference.getValidationArtifactReference();
@@ -163,20 +186,15 @@ public class PrepareRulesAction implements CTAction {
                     // the processor the scenario names for this rule set wins over the default of this action
                     final String compiler = StringHelper.blankToDefault(ScenarioRuleSetReference.declaredCompiler(reference),
                             this.compilerId);
-                    final XsltExecutable executable = this.repository.loadSchematronXslt(compiler, uri);
-                    ruleSets.add(PreparedRuleSet.schematron(reference,
-                            new CompiledValidationArtifact<>(artifact.getValidationType(), executable), engineVersion())
+                    ruleSets.add(schematronRuleSet(reference, artifact, this.repository.loadSchematronRuleSet(compiler, uri))
                             .withTranspilerId(compiler));
                     detections.add(compiled(reference, resourceId, "Schematron via " + compiler));
                 }
                 case CTStandardValidationType.SCHEMATRON_XSLT2 -> {
-                    final XsltExecutable executable = this.repository.loadXsltScript(uri);
                     // nothing to report: an artifact that was transpiled ahead of time needed no preparation here - but
-                    // the
-                    // scenario may name the processor that produced it, so the report can state how the rule set was
-                    // built
-                    ruleSets.add(PreparedRuleSet.schematron(reference,
-                            new CompiledValidationArtifact<>(artifact.getValidationType(), executable), engineVersion())
+                    // the scenario may name the processor that produced it, so the report can state how the rule set
+                    // was built
+                    ruleSets.add(schematronRuleSet(reference, artifact, this.repository.loadXsltRuleSet(uri))
                             .withTranspilerId(ScenarioRuleSetReference.declaredCompiler(reference)));
                 }
                 default -> {

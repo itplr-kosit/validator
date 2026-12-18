@@ -24,6 +24,7 @@ import org.kosit.conformatron.detection.DetectionList;
 import org.kosit.conformatron.detection.DetectionLocation;
 import org.kosit.conformatron.rule.ApplyRulesResult;
 import org.kosit.cvr.model.SeverityOverrides;
+import org.kosit.schematron.XsltRuleSet;
 import org.kosit.schematron.util.SvrlDetections;
 import org.kosit.svrl.impl.SvrlConverter;
 import org.oclc.purl.dsdl.svrl.SchematronOutputType;
@@ -36,7 +37,6 @@ import org.xml.sax.SAXParseException;
 import net.sf.saxon.dom.NodeOverNodeInfo;
 import net.sf.saxon.s9api.SaxonApiException;
 import net.sf.saxon.s9api.XdmDestination;
-import net.sf.saxon.s9api.XsltExecutable;
 import net.sf.saxon.s9api.XsltTransformer;
 
 /**
@@ -190,8 +190,9 @@ public class ApplyRulesAction implements CTAction {
 
     private CTDetectionList applySchematron(final CTParsedValidationSource parsedSource, final CTPreparedRuleSet ruleSet,
             final String documentName) throws SaxonApiException, IOException {
-        final XsltExecutable executable = (XsltExecutable) ruleSet.getCompiledArtifact().getCompilation();
-        final XsltTransformer transformer = executable.load();
+        final Object compilation = ruleSet.getCompiledArtifact().getCompilation();
+        // a rule set carries the resolver that confines what it reads while it runs, see PrepareRulesAction
+        final XsltTransformer transformer = XsltRuleSet.of(compilation).load();
         final XdmDestination destination = new XdmDestination();
         transformer.setDestination(destination);
         // apply on the retained immutable byte array — no re-read of the original source

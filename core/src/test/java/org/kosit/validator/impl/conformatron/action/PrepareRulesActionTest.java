@@ -15,13 +15,12 @@ import org.kosit.conformatron.rule.PreparedRuleSet;
 import org.kosit.conformatron.validation.ResolvedValidationArtifact;
 import org.kosit.validator.impl.conformatron.model.ScenarioRuleSetReference;
 import org.kosit.schematron.ContentRepository;
+import org.kosit.schematron.XsltRuleSet;
 import org.kosit.schematron.compiler.IsoSchematronCompiler;
 import org.kosit.validator.TestHelper;
 import org.kosit.validator.impl.conformatron.action.PrepareRulesAction.PrepareRulesResult;
 import org.kosit.validator.impl.conformatron.action.RetrieveArtifactsAction.RetrieveArtifactsResult;
 import org.kosit.validator.testdata.TestResources;
-
-import net.sf.saxon.s9api.XsltExecutable;
 
 /**
  * Tests {@link PrepareRulesAction} (step 6) on the artifacts produced by {@link RetrieveArtifactsAction} (step 5).
@@ -57,7 +56,7 @@ public class PrepareRulesActionTest {
 
         final var schematron = result.ruleSets().get(1);
         assertThat(schematron.getEngineType()).isEqualTo(CTStandardValidationType.SCHEMATRON_SCHXSLT2_XSLT3);
-        assertThat(schematron.getCompiledArtifact().getCompilation()).isInstanceOf(XsltExecutable.class);
+        assertThat(schematron.getCompiledArtifact().getCompilation()).isInstanceOf(XsltRuleSet.class);
         assertThat(schematron.getOutputFormatName()).isEqualTo(PreparedRuleSet.OUTPUT_FORMAT_SVRL);
         assertThat(schematron.getPhase()).isEqualTo(PreparedRuleSet.SCHEMATRON_PHASE_ALL);
         assertThat(schematron.getEngineVersion()).isNotBlank();

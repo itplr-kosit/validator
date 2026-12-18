@@ -12,6 +12,7 @@ import java.util.zip.ZipEntry;
 import javax.xml.transform.stream.StreamSource;
 
 import org.kosit.schematron.ContentRepository;
+import org.kosit.schematron.XsltRuleSet;
 import org.kosit.schematron.TestHelper;
 
 import net.sf.saxon.s9api.SaxonApiException;
@@ -146,7 +147,19 @@ final class ReproductionFiles {
      * @return the string value of the output
      */
     String run(final XsltExecutable executable) throws SaxonApiException {
-        final XsltTransformer transformer = executable.load();
+        return run(executable.load());
+    }
+
+    /**
+     * Runs a rule set loaded for a run, with its resolver, on {@code in.xml}.
+     *
+     * @return the string value of the output
+     */
+    String run(final XsltRuleSet rules) throws SaxonApiException {
+        return run(rules.load());
+    }
+
+    private String run(final XsltTransformer transformer) throws SaxonApiException {
         transformer.setSource(new StreamSource(this.files.resolve("in.xml").toFile()));
         final XdmDestination destination = new XdmDestination();
         transformer.setDestination(destination);
