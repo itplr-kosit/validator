@@ -30,6 +30,8 @@ final class ReproductionFiles {
 
     static final String XSL = "http://www.w3.org/1999/XSL/Transform";
 
+    static final String SCH = "http://purl.oclc.org/dsdl/schematron";
+
     private final Path files;
 
     private final Path repo;

@@ -2,6 +2,7 @@ package org.kosit.schematron.compiler;
 
 import java.io.InputStream;
 import java.net.URI;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -9,9 +10,11 @@ import javax.xml.transform.Source;
 import javax.xml.transform.stream.StreamSource;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.sf.saxon.lib.ResourceResolver;
 import net.sf.saxon.s9api.Processor;
 import net.sf.saxon.s9api.SaxonApiException;
 import net.sf.saxon.s9api.XdmDestination;
@@ -27,6 +30,9 @@ public final class IsoSchematronCompiler implements SchematronCompiler {
     private static final Logger LOGGER = LoggerFactory.getLogger(IsoSchematronCompiler.class);
 
     private static final String CP_BASE = "/schematron/iso-schematron-xslt2/";
+
+    /** The location of the skeleton stylesheets, as their system ids give it. */
+    private static final URI TRANSPILER_LOCATION = URI.create("classpath:" + CP_BASE);
 
     private final Processor processor;
 
@@ -65,6 +71,12 @@ public final class IsoSchematronCompiler implements SchematronCompiler {
 
     @Override
     public Source compileToXslt(final URI schematronUri, final Function<URI, Source> rawResolver) {
+        return compileToXslt(schematronUri, rawResolver, null);
+    }
+
+    @Override
+    public Source compileToXslt(final URI schematronUri, final Function<URI, Source> rawResolver,
+            final @Nullable ResourceResolver repositoryResolver) {
         Objects.requireNonNull(schematronUri, "schematronUri");
         Objects.requireNonNull(rawResolver, "rawResolver");
 
@@ -77,22 +89,47 @@ public final class IsoSchematronCompiler implements SchematronCompiler {
             if (schSource.getSystemId() == null) {
                 schSource.setSystemId(schematronUri.toString());
             }
+            // the includes are loaded by iso_dsdl_include.xsl while it runs, so the resolver goes on the transformers;
+            // anything the skeleton itself requests is handed back to the standard resolution
+            final ResourceResolver transpilationResolver = repositoryResolver == null ? null
+                    : new TranspilationResolver(repositoryResolver, null, List.of(TRANSPILER_LOCATION));
+            // the generated XSLT keeps the xsl:include of the Schematron, which is relative to it
+            final URI systemId = URI.create(schSource.getSystemId());
             final XdmNode schDoc = processor.newDocumentBuilder().build(schSource);
-            final XdmNode stage1 = transformToNode(dsdlInclude, schDoc);
-            final XdmNode stage2 = transformToNode(abstractExpand, stage1);
-            final XdmNode xsltStylesheet = transformToNode(svrlForXslt2, stage2);
+            final XdmNode stage1 = transformToNode(dsdlInclude, schDoc, transpilationResolver, systemId);
+            final XdmNode stage2 = transformToNode(abstractExpand, stage1, transpilationResolver, systemId);
+            final XdmNode xsltStylesheet = transformToNode(svrlForXslt2, stage2, transpilationResolver, systemId);
             return xsltStylesheet.asSource();
         } catch (final SaxonApiException e) {
-            throw new IllegalStateException("Error compiling ISO Schematron " + schematronUri, e);
+            throw new IllegalStateException("Error compiling ISO Schematron " + schematronUri + ": " + reasonOf(e), e);
         }
     }
 
-    private XdmNode transformToNode(final XsltExecutable exec, final XdmNode input) throws SaxonApiException {
+    private static XdmNode transformToNode(final XsltExecutable exec, final XdmNode input, final @Nullable ResourceResolver resolver,
+            final URI systemId) throws SaxonApiException {
         final XsltTransformer t = exec.load();
+        if (resolver != null) {
+            t.setResourceResolver(resolver);
+        }
         t.setInitialContextNode(input);
         final XdmDestination dest = new XdmDestination();
+        if (systemId.isAbsolute()) {
+            dest.setBaseURI(systemId);
+        }
         t.setDestination(dest);
         t.transform();
         return dest.getXdmNode();
+    }
+
+    /**
+     * @return the message of the innermost cause, which says why the compilation failed, e.g. that an include is not
+     *         within the repository
+     */
+    private static String reasonOf(final Throwable e) {
+        Throwable cause = e;
+        while (cause.getCause() != null && cause.getCause() != cause) {
+            cause = cause.getCause();
+        }
+        return cause.getMessage();
     }
 }

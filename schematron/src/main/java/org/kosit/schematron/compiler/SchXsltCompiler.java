@@ -4,7 +4,6 @@ import javax.xml.transform.dom.DOMSource;
 
 import org.kosit.schematron.AbstractSchXsltCompiler;
 
-import name.dmaus.schxslt.Compiler;
 import name.dmaus.schxslt.adapter.SchXslt;
 import net.sf.saxon.s9api.XsltExecutable;
 
@@ -20,8 +19,7 @@ import net.sf.saxon.s9api.XsltExecutable;
  * </p>
  *
  * <p>
- * The class is effectively thread-safe: it holds a single, immutable {@link Compiler} instance, which in turn is
- * designed to be used safely from multiple threads.
+ * The class is effectively thread-safe, see {@link AbstractSchXsltCompiler}.
  * </p>
  */
 public class SchXsltCompiler extends AbstractSchXsltCompiler {
@@ -29,7 +27,7 @@ public class SchXsltCompiler extends AbstractSchXsltCompiler {
     public static final String COMPILER_ID = "schxslt";
 
     public SchXsltCompiler() {
-        super(new Compiler(new SchXslt()), "SchXslt1");
+        super(new SchXslt(), "SchXslt1");
     }
 
     @Override

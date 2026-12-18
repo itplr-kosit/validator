@@ -25,6 +25,11 @@
             <artifactId>junit-jupiter-api</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <scope>test</scope>
+        </dependency>
 
         <dependency>
             <groupId>${project.parent.groupId}</groupId>
@@ -46,6 +51,11 @@
         <dependency>
             <groupId>name.dmaus.schxslt</groupId>
             <artifactId>schxslt2</artifactId>
+        </dependency>
+        <dependency>
+            <!-- the standard resolver of SchXslt, for the transpiler stylesheets -->
+            <groupId>org.xmlresolver</groupId>
+            <artifactId>xmlresolver</artifactId>
         </dependency>
 
         <dependency>

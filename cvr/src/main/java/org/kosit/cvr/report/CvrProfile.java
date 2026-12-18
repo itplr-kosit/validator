@@ -18,12 +18,14 @@ import javax.xml.validation.Validator;
 import org.conformatron.api.model.detection.CTDetection;
 import org.conformatron.api.model.detection.CTDetectionList;
 import org.jspecify.annotations.NonNull;
+import org.kosit.base.uri.UriHelper;
 import org.kosit.base.xml.SchemaResolver;
 import org.kosit.conformatron.detection.Detection;
 import org.kosit.conformatron.detection.DetectionList;
 import org.kosit.conformatron.source.ReadResource;
 import org.kosit.schematron.SchematronCompilerRegistry;
 import org.kosit.schematron.compiler.SchXslt2Compiler;
+import org.kosit.schematron.resolve.RelativeUriResolver;
 import org.kosit.schematron.util.SvrlDetections;
 import org.kosit.svrl.impl.SvrlConverter;
 import org.kosit.xvrl.impl.XvrlConverter;
@@ -130,8 +132,12 @@ public final class CvrProfile {
     private static @NonNull Source transpileCvrSchematron() {
         final var compilerRegistry = SchematronCompilerRegistry.defaultSchematronCompilerRegistry(ProcessorProvider.getProcessor());
         final var compiler = compilerRegistry.get(SchXslt2Compiler.COMPILER_ID);
-        // the profile Schematron is self contained, so the resolver only ever hands out the one resource
-        return compiler.compileToXslt(getCvrSchematronUri(), _ -> new StreamSource(CvrProfile.class.getResourceAsStream(CVR_SCH_PATH)));
+        // the profile Schematron is self contained, so the resolver only ever hands out the one resource; anything it
+        // might reference has to stay on the classpath, within the folder of the profile Schematron
+        final URI schematronUri = getCvrSchematronUri();
+        final RelativeUriResolver classpathOnly = new RelativeUriResolver(UriHelper.resolve(schematronUri, ".", true), true);
+        return compiler.compileToXslt(schematronUri, _ -> new StreamSource(CvrProfile.class.getResourceAsStream(CVR_SCH_PATH)),
+                classpathOnly);
     }
 
     /**
