@@ -5,12 +5,6 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
-
-### Fixed
-
-- (CORE) [GitHub #214] A schematron step that cannot run is reported as a failed assert with the processing error message instead of an empty, valid result
-
 ## 1.6.3 - 2026-08-20
 
 ### Fixed
