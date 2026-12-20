@@ -241,6 +241,7 @@ public class DefaultCheckTest {
         assertThat(result.isAcceptable()).isFalse();
         assertThat(result.getReport()).isNotNull();
         assertThat(result.getProcessingErrors()).hasSize(1);
+        assertThat(result.getFailedAsserts()).hasSize(1);
         assertThat(result.getCustomFailedAsserts()).isNotNull();
         assertThat(result.getCustomFailedAsserts()).hasSize(0);
     }

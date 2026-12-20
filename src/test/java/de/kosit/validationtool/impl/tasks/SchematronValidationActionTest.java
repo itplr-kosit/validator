@@ -37,6 +37,7 @@ import de.kosit.validationtool.model.scenarios.ResourceType;
 import net.sf.saxon.s9api.SaxonApiException;
 import net.sf.saxon.s9api.XsltExecutable;
 import net.sf.saxon.s9api.XsltTransformer;
+import org.oclc.purl.dsdl.svrl.SchematronOutput;
 
 /**
  * Tests {@link SchematronValidationAction}.
@@ -66,5 +67,8 @@ public class SchematronValidationActionTest {
         scenario.setSchematronValidations(Collections.singletonList(new Transformation(exec, resourceType)));
         this.action.check(bag);
         assertThat(bag.getReportInput().getProcessingError().getError()).isNotEmpty();
+        final SchematronOutput out = bag.getReportInput().getValidationResultsSchematron().get(0).getResults().getSchematronOutput();
+        assertThat(out.getFailedAsserts()).hasSize(1);
+        assertThat(out.getMessages()).anyMatch(m -> m.contains("invalid"));
     }
 }
