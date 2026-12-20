@@ -20,7 +20,9 @@ import java.util.stream.Collectors;
 
 import javax.xml.transform.dom.DOMSource;
 
+import org.oclc.purl.dsdl.svrl.FailedAssert;
 import org.oclc.purl.dsdl.svrl.SchematronOutput;
+import org.oclc.purl.dsdl.svrl.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,6 +47,8 @@ import net.sf.saxon.s9api.XsltTransformer;
 public class SchematronValidationAction implements CheckAction {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SchematronValidationAction.class);
+
+    private static final String PROCESSING_ERROR_ID = "schematron-processing-error";
 
     private final ConversionService conversionService;
 
@@ -80,14 +84,24 @@ public class SchematronValidationAction implements CheckAction {
                     + e.getMessage();
             LOGGER.error(msg, e);
             results.addProcessingError(msg);
-            s.setResults(createErrorResult());
+            s.setResults(createErrorResult(msg));
         }
         return s;
     }
 
-    private static Results createErrorResult() {
+    private static Results createErrorResult(final String message) {
+        final FailedAssert failedAssert = new FailedAssert();
+        failedAssert.setId(PROCESSING_ERROR_ID);
+        failedAssert.setLocation("/");
+        failedAssert.setTest("schematron-processing");
+        failedAssert.setFlag("fatal");
+        final Text text = new Text();
+        text.getContent().add(message);
+        failedAssert.setText(text);
+        final SchematronOutput output = new SchematronOutput();
+        output.getActivePatternAndFiredRuleAndFailedAssert().add(failedAssert);
         final Results r = new Results();
-        r.setSchematronOutput(new SchematronOutput());
+        r.setSchematronOutput(output);
         return r;
     }
 
