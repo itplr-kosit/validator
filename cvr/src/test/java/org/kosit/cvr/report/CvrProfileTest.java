@@ -60,6 +60,8 @@ public class CvrProfileTest {
             "invalid-steps-out-of-order.xml, steps-in-pipeline-order", "invalid-digest-count-mismatch.xml, digest-error-count-matches",
             "invalid-unknown-cvr-attribute.xml, known-cvr-attribute",
             "invalid-dom-payload-with-source-encoding.xml, payload-source-encoding",
+            "invalid-two-payloads-in-one-detection.xml, payload-one-per-detection",
+            "invalid-payload-outside-embedding-step.xml, payload-in-embedding-step",
             "invalid-schema-outside-apply-rules.xml, schema-only-on-apply-rules", "invalid-hash-outside-context.xml, hash-in-context" })
     public void testAProfileViolationIsCaughtByItsOwnRule(final String filename, final String assertionId) {
         final DetailedValidationResult result = validate(filename);
@@ -68,6 +70,14 @@ public class CvrProfileTest {
         assertThat(result.schemaDetections().isEmpty()).isTrue();
         assertThat(result.containsNoError()).isFalse();
         assertThat(result.schematronDetections().getAll()).extracting("code").contains(assertionId);
+    }
+
+    @Test
+    public void testTwoPayloadsInOneDetectionAreOneViolationOfTheDetection() {
+        final DetailedValidationResult result = validate("invalid-two-payloads-in-one-detection.xml");
+
+        // the rule is about the detection, so it fires once for it and not once for every payload
+        assertThat(result.schematronDetections().getAll()).extracting("code").containsOnlyOnce("payload-one-per-detection");
     }
 
     @Test

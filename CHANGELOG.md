@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - (CONFIG) Version 3: a `customLevel` can say why and since when it overrides the severity of its rules, in an optional element `description` (validator#207). To make room for it, the rule IDs move from the text of `customLevel` into an element `rules`: `<customLevel level="warning"><rules>BR-CL-23</rules><description>…</description></customLevel>`. The report carries the description with the scenario the step `select-scenario` embeds. Version 2 keeps its form and has no description; mapping version 3 to version 2 drops it with a warning
 
+- (REPORT) The messages carrying a payload no longer have an `xml:id` (`parse-document-content`, `select-scenario-content`). When several scenarios applied, each embedded its declaration under the same ID, which made the report invalid against the XVRL schema (`cvc-id.2`). A payload is the message with `cvr:encoding`; what it holds follows from the creator of its report. The CVR profile (rule D14 in `cvr.sch`) checks that a detection carries at most one payload and that only `parse-document` and `select-scenario` embed one. A consumer that looked a payload up by its `xml:id` selects it by `cvr:encoding` in the report of its step, for example `//report[metadata/creator/@name = 'parse-document']//message[@cvr:encoding]` (validator#240)
+
 ### Removed
 
 - (API) `EngineInformation.getFrameworkVersion()` and `getBuild()`, which no caller ever read. With them go `CliEngineInformation`, `ServerEngineInformation`, the resource `cli-info.properties` and the server configuration property `validator.framework-version`

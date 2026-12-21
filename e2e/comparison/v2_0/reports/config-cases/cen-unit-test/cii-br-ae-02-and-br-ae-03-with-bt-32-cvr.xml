@@ -11,7 +11,7 @@
             <creator name="parse-document"/>
         </metadata>
         <detection>
-            <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:a="urn:un:unece:uncefact:data:standard:QualifiedDataType:100" xmlns:qdt="urn:un:unece:uncefact:data:standard:QualifiedDataType:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100" xmlns:xs="http://www.w3.org/2001/XMLSchema">
     <rsm:ExchangedDocumentContext>
         <ram:BusinessProcessSpecifiedDocumentContextParameter>
@@ -201,7 +201,7 @@
         </metadata>
         <detection cvr:scenario-id="EN16931 XRechnung (CII)">
             <message>Scenario 'EN16931 XRechnung (CII)' selected</message>
-            <message xml:id="select-scenario-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+            <message cvr:mime-type="application/xml" cvr:encoding="dom">
                 <scenario xmlns="http://www.xoev.de/de/validator/framework/2/scenarios">
                     <name>EN16931 XRechnung (CII)</name>
                     <description>

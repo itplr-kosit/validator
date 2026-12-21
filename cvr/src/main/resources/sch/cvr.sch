@@ -245,17 +245,15 @@
                         test="(@cvr:encoding = 'base64') = exists(@cvr:source-encoding)">D6: only a base64 payload
                 needs the source encoding to be written back out - a dom fragment is by construction in the report's own
                 encoding.</sch:assert>
+            <sch:assert id="payload-in-embedding-step"
+                        test="ancestor::xvrl:report[1]/xvrl:metadata/xvrl:creator/@name = ('parse-document', 'select-scenario')">D14:
+                only parse-document and select-scenario embed a payload - what it holds follows from the creator of its
+                report, found in '<sch:value-of select="ancestor::xvrl:report[1]/xvrl:metadata/xvrl:creator/@name"/>'.</sch:assert>
         </sch:rule>
-    </sch:pattern>
-
-    <sch:pattern id="cvr-payload-identity">
-        <sch:rule context="xvrl:message[@xml:id]">
-            <sch:assert id="payload-known-id"
-                        test="@xml:id = ('parse-document-content', 'select-scenario-content')">D14: a message is
-                identified by xml:id so consumers never depend on its position; '<sch:value-of select="@xml:id"/>' is
-                not one of the identities the profile defines.</sch:assert>
-            <sch:assert id="payload-id-implies-payload" test="@cvr:encoding">D14: the identified messages are the ones
-                carrying a payload, so they state how it is encoded.</sch:assert>
+        <sch:rule context="*[xvrl:message[@cvr:encoding]]">
+            <sch:assert id="payload-one-per-detection" test="count(xvrl:message[@cvr:encoding]) = 1">D14: a detection
+                carries at most one payload, so a consumer finds it by cvr:encoding and never depends on the position of
+                the messages.</sch:assert>
         </sch:rule>
     </sch:pattern>
 

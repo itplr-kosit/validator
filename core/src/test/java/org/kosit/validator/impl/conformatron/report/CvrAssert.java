@@ -2,8 +2,14 @@ package org.kosit.validator.impl.conformatron.report;
 
 import static org.assertj.core.api.Assertions.fail;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Locale;
+
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.validation.Validator;
+
+import org.xml.sax.SAXException;
 
 import org.kosit.conformatron.source.ReadResource;
 import org.kosit.conformatron.source.Resource;
@@ -33,6 +39,7 @@ public final class CvrAssert {
      */
     public static void assertValidCvr(final String name, final byte[] cvr) {
         try {
+            assertSchemaValidAsStream(name, cvr);
             final var cvrRes = ReadResource.inMemory(Resource.of(name, cvr));
 
             final var valResult = CvrProfile.validate(cvrRes);
@@ -43,6 +50,20 @@ public final class CvrAssert {
                     + String.join("\n", valResult.getMergedDetections().stream().map(x -> x.getAsString(Locale.ROOT)).toList()));
         } catch (final IOException ex) {
             fail("IOException in reading resource", ex);
+        }
+    }
+
+    /**
+     * Validates the serialized report as a stream against the XVRL and CVR schemas. Only a parse of the bytes checks
+     * the identity constraints of {@code xs:ID} such as {@code xml:id} - the profile validates a DOM view of a Saxon
+     * tree, which does not.
+     */
+    private static void assertSchemaValidAsStream(final String name, final byte[] cvr) throws IOException {
+        final Validator validator = CvrProfile.createCvrSchema().newValidator();
+        try {
+            validator.validate(new StreamSource(new ByteArrayInputStream(cvr), name));
+        } catch (final SAXException e) {
+            fail("The report " + name + " is not valid against the XVRL schema: " + e.getMessage());
         }
     }
 }

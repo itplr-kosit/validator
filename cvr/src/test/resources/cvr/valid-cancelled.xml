@@ -14,7 +14,7 @@
       <context>
         <cvr:hash cvr:algorithm="SHA-512">3bc00fee739ab339</cvr:hash>
       </context>
-      <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom"><simple xmlns="urn:example"/></message>
+      <message cvr:mime-type="application/xml" cvr:encoding="dom"><simple xmlns="urn:example"/></message>
     </detection>
     <digest valid="true"/>
   </report>
