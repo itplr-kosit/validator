@@ -17,7 +17,9 @@ import javax.xml.validation.SchemaFactory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.kosit.base.string.StringHelper;
+import org.kosit.base.xml.HardenedXmlReader;
 import org.kosit.schematron.compiler.SchematronCompiler;
+import org.kosit.schematron.resolve.HardeningResourceResolver;
 import org.kosit.schematron.resolve.LocalResourceResolver;
 import org.kosit.schematron.resolve.RelativeUriResolver;
 import org.kosit.schematron.resolve.RemoteResolvingStrategy;
@@ -67,8 +69,11 @@ public class ContentRepository {
      */
     private final @Nullable RelativeUriResolver confiningResolver;
 
-    /** The resolver a rule set of this repository runs with, see {@link #runtimeResolverOf}. */
-    private final @Nullable ResourceResolver runtimeResolver;
+    /**
+     * The resolver a rule set of this repository runs with: the one of {@link #runtimeResolverOf}, which decides what
+     * it may read, wrapped so that what it reads is parsed with the hardened reader.
+     */
+    private final ResourceResolver runtimeResolver;
 
     private final Map<CacheKey, Source> schematronXsltCache = new ConcurrentHashMap<>();
 
@@ -107,7 +112,10 @@ public class ContentRepository {
         this.resolvingConfigurationStrategy = resolvingConfigurationStrategy;
         this.compilerRegistry = compilerRegistry;
         this.confiningResolver = confiningResolverOf(resolvingConfigurationStrategy, resolver);
-        this.runtimeResolver = runtimeResolverOf(resolvingConfigurationStrategy, this.confiningResolver);
+        // also without a confining resolver, as with ALLOW_REMOTE, what a rule set reads is parsed with the hardened
+        // reader
+        this.runtimeResolver = HardeningResourceResolver.of(runtimeResolverOf(resolvingConfigurationStrategy, this.confiningResolver),
+                processor);
     }
 
     /**
@@ -229,11 +237,10 @@ public class ContentRepository {
         final CollectingErrorEventHandler listener = new CollectingErrorEventHandler();
         try {
             xsltCompiler.setErrorListener(listener);
-            if (resolver != null) {
-                // otherwise use default resolver
-                xsltCompiler.setResourceResolver(resolver);
-            }
-            return xsltCompiler.compile(resolveInRepository(uri));
+            // the resolver of the strategy decides what an xsl:include or xsl:import may load, or the default
+            // resolution if there is none; either way the module is parsed with the hardened reader
+            xsltCompiler.setResourceResolver(HardeningResourceResolver.of(resolver, processor));
+            return xsltCompiler.compile(resolveRuleFile(uri));
         } catch (final SaxonApiException e) {
             listener.getErrors().forEach(event -> event.log(LOGGER));
             throw new IllegalStateException("Can not compile xslt executable for uri " + uri, e);
@@ -254,13 +261,11 @@ public class ContentRepository {
 
         final CacheKey key = new CacheKey(compilerId, schUri);
         final Source xsltSource = schematronXsltCache.computeIfAbsent(key,
-                _ -> compiler.compileToXslt(schUri, this::resolveInRepository, this.confiningResolver));
+                _ -> compiler.compileToXslt(schUri, this::resolveRuleFile, this.confiningResolver));
         final XsltCompiler xsltCompiler = processor.newXsltCompiler();
-        if (this.confiningResolver != null) {
-            // the generated XSLT carries the URI of the Schematron, so its xsl:include and xsl:import are resolved
-            // against the Schematron and checked like those of any other XSLT of the repository
-            xsltCompiler.setResourceResolver(this.confiningResolver);
-        }
+        // the generated XSLT carries the URI of the Schematron, so its xsl:include and xsl:import are resolved against
+        // the Schematron, checked like those of any other XSLT of the repository and parsed with the hardened reader
+        xsltCompiler.setResourceResolver(HardeningResourceResolver.of(this.confiningResolver, processor));
         try {
             return xsltCompiler.compile(xsltSource);
         } catch (final SaxonApiException e) {
@@ -301,6 +306,14 @@ public class ContentRepository {
             throw new IllegalStateException("Failed to resolve URI " + uri);
         }
         return resolved;
+    }
+
+    /**
+     * Resolves a rule file - a Schematron or an XSLT - for the hardened reader, see {@link HardenedXmlReader#harden}.
+     */
+    private Source resolveRuleFile(final URI source) {
+        final Source resolved = resolveInRepository(source);
+        return resolved != null ? HardenedXmlReader.harden(resolved) : null;
     }
 
     private Source resolveInRepository(final URI source) {

@@ -1,0 +1,1 @@
+<!DOCTYPE x [<!ENTITY s "INTERNAL-ENTITY">]><xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"><xsl:variable name="v">LEAK:&s;</xsl:variable></xsl:stylesheet>

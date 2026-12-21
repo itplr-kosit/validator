@@ -20,8 +20,7 @@ import net.sf.saxon.s9api.XsltTransformer;
  *
  * @param executable the compiled rule set. May not be <code>null</code>.
  * @param resourceResolver the resolver to set on every transformer running the rule set, or <code>null</code> to keep
- *            the default of Saxon, as for {@link org.kosit.schematron.resolve.ResolvingMode#ALLOW_REMOTE} and for a
- *            rule set handed over compiled
+ *            the default of Saxon, as for a rule set handed over compiled
  * @author Andreas Schmitz
  */
 public record XsltRuleSet(@NonNull XsltExecutable executable, @Nullable ResourceResolver resourceResolver) {

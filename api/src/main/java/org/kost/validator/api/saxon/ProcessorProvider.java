@@ -9,6 +9,7 @@ import javax.xml.XMLConstants;
 import javax.xml.transform.Result;
 import javax.xml.transform.TransformerException;
 
+import org.kosit.base.xml.HardenedXmlReader;
 import org.kosit.base.xml.XmlHelper;
 
 import net.sf.saxon.Configuration;
@@ -82,6 +83,18 @@ public class ProcessorProvider {
         return PROCESSOR;
     }
 
+    /**
+     * Makes a Saxon configuration parse every document and stylesheet it parses itself with a
+     * {@link HardenedXmlReader}.
+     *
+     * @param configuration the configuration, e.g. the one of a processor or of a
+     *            {@link net.sf.saxon.TransformerFactoryImpl}. May not be <code>null</code>.
+     */
+    public static void useHardenedParsers(final Configuration configuration) {
+        configuration.setConfigurationProperty(Feature.SOURCE_PARSER_CLASS, HardenedXmlReader.class.getName());
+        configuration.setConfigurationProperty(Feature.STYLE_PARSER_CLASS, HardenedXmlReader.class.getName());
+    }
+
     private static Processor createProcessor() {
         final Processor processor = new Processor(false);
 
@@ -98,6 +111,10 @@ public class ProcessorProvider {
         processor.setConfigurationProperty(Feature.ENTITY_RESOLVER_CLASS, "");
         processor.setConfigurationProperty(Feature.XINCLUDE, Boolean.FALSE);
         processor.setConfigurationProperty(Feature.ALLOW_EXTERNAL_FUNCTIONS, Boolean.FALSE);
+
+        // every document and stylesheet Saxon parses itself goes through a reader that rejects a DOCTYPE; the parser
+        // features below alone do not protect the rule files, see HardenedXmlReader
+        useHardenedParsers(processor.getUnderlyingConfiguration());
 
         // configuration of the parser to be used when Saxon itself has to create one, e.g. when parsing XSL
         processor.setConfigurationProperty(FeatureKeys.XML_PARSER_FEATURE + encode(XMLConstants.FEATURE_SECURE_PROCESSING), Boolean.TRUE);

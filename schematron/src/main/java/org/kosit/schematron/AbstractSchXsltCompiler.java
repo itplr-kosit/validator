@@ -8,6 +8,7 @@ import java.util.function.Function;
 
 import javax.xml.transform.Source;
 import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.URIResolver;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamSource;
 
@@ -15,6 +16,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.kosit.schematron.compiler.SchematronCompiler;
 import org.kosit.schematron.compiler.TranspilationResolver;
+import org.kost.validator.api.saxon.ProcessorProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
@@ -23,6 +25,7 @@ import org.xmlresolver.XMLResolver;
 import name.dmaus.schxslt.Compiler;
 import name.dmaus.schxslt.SchematronException;
 import name.dmaus.schxslt.adapter.Adapter;
+import net.sf.saxon.TransformerFactoryImpl;
 import net.sf.saxon.lib.ResourceResolver;
 
 /**
@@ -52,7 +55,8 @@ public abstract class AbstractSchXsltCompiler implements SchematronCompiler {
 
     protected AbstractSchXsltCompiler(@NonNull final Adapter adapter, @NonNull final String compilerName) {
         this.adapter = adapter;
-        this.compiler = new Compiler(adapter);
+        // as SchXslt does by default, but with a hardened factory
+        this.compiler = new Compiler(adapter, hardenedTransformerFactory(new XMLResolver().getURIResolver()));
         this.transpilerLocations = transpilerLocations(adapter);
         this.compilerName = compilerName;
     }
@@ -77,9 +81,20 @@ public abstract class AbstractSchXsltCompiler implements SchematronCompiler {
         if (repositoryResolver == null) {
             return this.compiler;
         }
-        final TransformerFactory factory = TransformerFactory.newInstance();
-        factory.setURIResolver(new TranspilationResolver(repositoryResolver, new XMLResolver().getURIResolver(), this.transpilerLocations));
-        return new Compiler(this.adapter, factory);
+        return new Compiler(this.adapter, hardenedTransformerFactory(
+                new TranspilationResolver(repositoryResolver, new XMLResolver().getURIResolver(), this.transpilerLocations)));
+    }
+
+    /**
+     * SchXslt parses the Schematron and its includes with the {@link TransformerFactory} it is given, which has a Saxon
+     * configuration of its own, so its parser has to be hardened here: a DOCTYPE in a rule file is rejected in every
+     * resolving mode.
+     */
+    private static @NonNull TransformerFactory hardenedTransformerFactory(final @NonNull URIResolver resolver) {
+        final TransformerFactoryImpl factory = new TransformerFactoryImpl();
+        ProcessorProvider.useHardenedParsers(factory.getConfiguration());
+        factory.setURIResolver(resolver);
+        return factory;
     }
 
     @Override
