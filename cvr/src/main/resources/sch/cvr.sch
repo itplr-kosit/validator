@@ -249,9 +249,11 @@
                         test="ancestor::xvrl:report[1]/xvrl:metadata/xvrl:creator/@name = ('parse-document', 'select-scenario')">D14:
                 only parse-document and select-scenario embed a payload - what it holds follows from the creator of its
                 report, found in '<sch:value-of select="ancestor::xvrl:report[1]/xvrl:metadata/xvrl:creator/@name"/>'.</sch:assert>
-            <sch:assert id="payload-one-per-detection" test="count(parent::*/xvrl:message[@cvr:encoding]) = 1">D14: a
-                detection carries at most one payload, so a consumer finds it by cvr:encoding and never depends on the
-                position of the messages.</sch:assert>
+        </sch:rule>
+        <sch:rule context="*[xvrl:message[@cvr:encoding]]">
+            <sch:assert id="payload-one-per-detection" test="count(xvrl:message[@cvr:encoding]) = 1">D14: a detection
+                carries at most one payload, so a consumer finds it by cvr:encoding and never depends on the position of
+                the messages.</sch:assert>
         </sch:rule>
     </sch:pattern>
 

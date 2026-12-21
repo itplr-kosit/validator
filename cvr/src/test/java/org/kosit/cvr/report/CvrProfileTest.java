@@ -73,6 +73,14 @@ public class CvrProfileTest {
     }
 
     @Test
+    public void testTwoPayloadsInOneDetectionAreOneViolationOfTheDetection() {
+        final DetailedValidationResult result = validate("invalid-two-payloads-in-one-detection.xml");
+
+        // the rule is about the detection, so it fires once for it and not once for every payload
+        assertThat(result.schematronDetections().getAll()).extracting("code").containsOnlyOnce("payload-one-per-detection");
+    }
+
+    @Test
     public void testAReportThatIsNotXvrlIsRejectedByTheSchema() {
         final String notXvrl = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><nonsense/>";
         final DetailedValidationResult result = CvrProfile.validate(ReadResource.inMemoryUnchecked(Resource.utf8("not-xvrl.xml", notXvrl)));
