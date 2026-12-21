@@ -27,9 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- (VALIDATION) A Schematron message with `emph`, `span`, `dir` or foreign markup is read as its text: `The <emph>root</emph> is bad` gives `The root is bad`, not the Java object names of the markup, and the blanks between the pieces are kept. Only the message as a whole is trimmed. `AbstractSvrlOutput.getMessages()` returns one entry per failed assertion instead of one per piece of its text
-### Fixed
-
 - (CONFIG) A scenario configuration that is not well-formed is rejected with an `IllegalStateException` naming the file and the position of the parse error, instead of a `NullPointerException`. The file is parsed once to check and to read its version, instead of twice (validator#241)
 
 - (VALIDATION) A Schematron message with `emph`, `span`, `dir` or foreign markup is read as its text: `The <emph>root</emph> is bad` gives `The root is bad`, not the Java object names of the markup, and the blanks between the pieces are kept. Only the message as a whole is trimmed. `AbstractSvrlOutput.getMessages()` returns one entry per failed assertion instead of one per piece of its text
