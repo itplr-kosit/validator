@@ -37,6 +37,9 @@ public final class XmlHelper {
 
     public static final String LOAD_EXTERNAL_DTD_FEATURE = "http://apache.org/xml/features/nonvalidating/load-external-dtd";
 
+    /** Xerces feature for XInclude processing. */
+    public static final String XINCLUDE_FEATURE = "http://apache.org/xml/features/xinclude";
+
     /** The character used to replace all characters that are not allowed in an {@code xs:NCName}. */
     public static final char NCNAME_REPLACEMENT_CHAR = '_';
 

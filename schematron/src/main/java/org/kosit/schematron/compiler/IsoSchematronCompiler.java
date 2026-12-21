@@ -11,6 +11,7 @@ import javax.xml.transform.stream.StreamSource;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import org.kosit.schematron.resolve.HardeningResourceResolver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -91,8 +92,9 @@ public final class IsoSchematronCompiler implements SchematronCompiler {
             }
             // the includes are loaded by iso_dsdl_include.xsl while it runs, so the resolver goes on the transformers;
             // anything the skeleton itself requests is handed back to the standard resolution
-            final ResourceResolver transpilationResolver = repositoryResolver == null ? null
-                    : new TranspilationResolver(repositoryResolver, null, List.of(TRANSPILER_LOCATION));
+            final ResourceResolver transpilationResolver = HardeningResourceResolver.of(
+                    repositoryResolver == null ? null : new TranspilationResolver(repositoryResolver, null, List.of(TRANSPILER_LOCATION)),
+                    this.processor);
             // the generated XSLT keeps the xsl:include of the Schematron, which is relative to it
             final URI systemId = URI.create(schSource.getSystemId());
             final XdmNode schDoc = processor.newDocumentBuilder().build(schSource);
@@ -105,12 +107,10 @@ public final class IsoSchematronCompiler implements SchematronCompiler {
         }
     }
 
-    private static XdmNode transformToNode(final XsltExecutable exec, final XdmNode input, final @Nullable ResourceResolver resolver,
+    private static XdmNode transformToNode(final XsltExecutable exec, final XdmNode input, final @NonNull ResourceResolver resolver,
             final URI systemId) throws SaxonApiException {
         final XsltTransformer t = exec.load();
-        if (resolver != null) {
-            t.setResourceResolver(resolver);
-        }
+        t.setResourceResolver(resolver);
         t.setInitialContextNode(input);
         final XdmDestination dest = new XdmDestination();
         if (systemId.isAbsolute()) {

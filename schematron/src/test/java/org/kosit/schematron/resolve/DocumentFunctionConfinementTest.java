@@ -93,9 +93,10 @@ public class DocumentFunctionConfinementTest {
     }
 
     @Test
-    public void testAllowRemoteKeepsTheResolutionOfSaxon() {
+    public void testAllowRemoteOnlyHardensWhatTheRuleSetReads() {
         final ContentRepository repository = ReproductionFiles.repository(new RemoteResolvingStrategy(), this.files.repo().toUri());
 
-        assertThat(repository.loadXsltRuleSet(URI.create("http.xsl")).resourceResolver()).isNull();
+        // nothing decides what may be read, the rule set only gets the hardened reader
+        assertThat(repository.loadXsltRuleSet(URI.create("http.xsl")).resourceResolver()).isInstanceOf(HardeningResourceResolver.class);
     }
 }
