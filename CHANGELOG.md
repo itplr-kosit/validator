@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- (CONFIG) A scenario configuration that is not well-formed is rejected with an `IllegalStateException` naming the file and the position of the parse error, instead of a `NullPointerException`. The file is parsed once to check and to read its version, instead of twice (validator#241)
+- (CONFIG) A scenario configuration that is not well-formed is rejected with an `IllegalStateException` naming the file and the position of the parse error, instead of a `NullPointerException`. To find its version only the file up to its root element is read, with StAX; the whole file is parsed once, by the converter, which no longer leaves the file open when parsing fails
 
 ### Security
 

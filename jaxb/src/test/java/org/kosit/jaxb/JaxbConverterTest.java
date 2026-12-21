@@ -151,6 +151,16 @@ public class JaxbConverterTest {
     }
 
     @Test
+    public void readUriClosesTheFileWhenParsingFails(@TempDir final Path tempDir) throws IOException {
+        final Path file = tempDir.resolve("person.xml");
+        Files.writeString(file, "<person><unclosed></person>");
+        assertThatThrownBy(() -> this.personConv.readXml(file.toUri())).isInstanceOf(JaxbConversionException.class);
+        // on Windows a file that is still open can not be deleted
+        Files.delete(file);
+        assertThat(file).doesNotExist();
+    }
+
+    @Test
     public void disablesExternalEntities() {
         final String evil = "" + "<?xml version=\"1.0\"?>" + "<!DOCTYPE person [" + "  <!ELEMENT person ANY>"
                 + "  <!ENTITY xxe SYSTEM \"file:///etc/passwd\">" + "]>" + "<person name=\"&xxe;\" age=\"0\"/>";
