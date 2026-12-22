@@ -94,8 +94,10 @@ public abstract class AbstractSvrlOutput {
         return filterStream(FailedAssert.class).filter(e -> e.getId().equals(name)).findAny();
     }
 
+    /**
+     * @return the text of every failed assertion as plain text, one entry per assertion
+     */
     public List<String> getMessages() {
-        return filterStream(FailedAssert.class).map(FailedAssert::getText).flatMap(e -> e.getContent().stream()).map(Object::toString)
-                .toList();
+        return filterStream(FailedAssert.class).map(FailedAssert::getText).map(SvrlText::plainText).toList();
     }
 }

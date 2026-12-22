@@ -12,6 +12,7 @@ import org.kosit.base.string.StringHelper;
 import org.kosit.conformatron.detection.Detection;
 import org.kosit.conformatron.detection.DetectionList;
 import org.kosit.conformatron.detection.DetectionLocation;
+import org.kosit.svrl.impl.SvrlText;
 import org.oclc.purl.dsdl.svrl.FailedAssert;
 import org.oclc.purl.dsdl.svrl.SchematronOutputType;
 import org.oclc.purl.dsdl.svrl.SuccessfulReport;
@@ -90,14 +91,7 @@ public final class SvrlDetections {
 
     @NonNull
     private static String textOf(final Text text) {
-        if (text == null) {
-            return "";
-        }
-
-        final StringBuilder builder = new StringBuilder();
-        for (final var o : text.getContent())
-            builder.append(String.valueOf(o).trim());
-        return builder.toString();
+        return SvrlText.plainText(text);
     }
 
 }

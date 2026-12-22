@@ -2,10 +2,13 @@ package org.kosit.schematron.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Locale;
+
 import org.conformatron.api.model.detection.CTDetectionList;
 import org.conformatron.api.model.detection.CTStandardSeverity;
 import org.junit.jupiter.api.Test;
 import org.oclc.purl.dsdl.svrl.FailedAssert;
+import org.kosit.svrl.impl.SvrlConverter;
 import org.oclc.purl.dsdl.svrl.SchematronOutputType;
 
 /**
@@ -44,5 +47,17 @@ public class SvrlDetectionsTest {
     @Test
     public void testUnclassifiedAssertDefaultsToError() {
         assertThat(severityOf(svrlWith("X", null, null))).isEqualTo(CTStandardSeverity.ERROR);
+    }
+
+    @Test
+    public void testMarkupInAMessageIsReadAsText() {
+        // emph, span and dir used to be printed with Object.toString and the blanks between them lost
+        final SchematronOutputType svrl = new SvrlConverter()
+                .readXml("<svrl:schematron-output xmlns:svrl=\"http://purl.oclc.org/dsdl/svrl\">"
+                        + "<svrl:failed-assert id=\"x\" test=\"false()\" location=\"/foo\"><svrl:text>The <svrl:emph>root</svrl:emph> is "
+                        + "<svrl:span class=\"x\">bad</svrl:span> <svrl:dir dir=\"ltr\">really</svrl:dir> end</svrl:text></svrl:failed-assert>"
+                        + "</svrl:schematron-output>");
+        final CTDetectionList detections = SvrlDetections.toDetections(svrl, "test.xml");
+        assertThat(detections.getAll().get(0).getText().getDisplayTextOrFallback(Locale.ROOT)).isEqualTo("The root is bad really end");
     }
 }
