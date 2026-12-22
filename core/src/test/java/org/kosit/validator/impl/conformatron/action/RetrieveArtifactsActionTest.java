@@ -115,6 +115,22 @@ public class RetrieveArtifactsActionTest {
     }
 
     @Test
+    public void testAbsoluteReferenceWithDotSegmentsIsRejected(@TempDir final Path tempDir) throws IOException {
+        // dot segments are applied segment by segment after decoding, so the percent encoded ones count as well
+        final Path repositoryPath = Files.createDirectory(tempDir.resolve("repository"));
+        Files.writeString(tempDir.resolve("scenarios.xml"), "<scenarios/>");
+        final URI repository = repositoryPath.toUri();
+
+        final RetrieveArtifactsResult result = new RetrieveArtifactsAction(repository).execute(
+                refs(repository + "../scenarios.xml", repository + "%2e%2e/scenarios.xml", repository + "%2E%2e/scenarios.xml"), DOCUMENT);
+
+        assertThat(result.isSuccess()).isFalse();
+        assertThat(result.artifacts()).isEmpty();
+        assertThat(result.detections().getAll()).extracting("code").containsExactly(RetrieveArtifactsAction.CODE_ARTIFACT_ACCESS_DENIED,
+                RetrieveArtifactsAction.CODE_ARTIFACT_ACCESS_DENIED, RetrieveArtifactsAction.CODE_ARTIFACT_ACCESS_DENIED);
+    }
+
+    @Test
     public void testRepositoryInsideAJarIsRejectedByDefault() {
         // reaching into an archive has to be enabled explicitly, so the reference does not resolve at all
         final RetrieveArtifactsAction packaged = new RetrieveArtifactsAction(TestResources.getJarRepository());

@@ -3,10 +3,14 @@ package org.kosit.validator.config;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.io.IOException;
 import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.conformatron.api.model.detection.CTStandardSeverity;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.kosit.schematron.resolve.RemoteResolvingStrategy;
 import org.kosit.schematron.resolve.ResolvingMode;
 import org.kosit.validator.TestHelper;
@@ -31,11 +35,51 @@ public class ConfigurationLoaderTest {
     }
 
     @Test
-    public void aScenarioConfigurationThatIsNotWellFormedIsRejectedWithItsParseError() {
+    public void aScenarioConfigurationThatIsNotWellFormedIsRejectedWithItsParseError(@TempDir final Path dir) throws IOException {
+        // the root element is read first and is fine, the parse error behind it is found by the converter
+        final Path file = dir.resolve("scenarios.xml");
+        Files.writeString(file, "<scenarios xmlns=\"urn:kosit:validator:scenario:3\">\n  <name>broken</name>\n  <unclosed>\n</scenarios>");
+        final ConfigurationLoader loader = new ConfigurationLoader(file.toUri(), TestResources.Simple.REPOSITORY_URI);
+        assertThatThrownBy(() -> loader.build(TestHelper.getTestProcessor())).isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("is not well-formed").hasMessageContaining("[4,3]");
+    }
+
+    @Test
+    public void aScenarioConfigurationOfVersion1IsNotSupported() {
+        // the fixture is not well-formed either, but its root element already rules it out
         final ConfigurationLoader loader = new ConfigurationLoader(TestResources.Invalid.SCENARIOS_ILLFORMED,
                 TestResources.Simple.REPOSITORY_URI);
         assertThatThrownBy(() -> loader.build(TestHelper.getTestProcessor())).isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("scenarios-illformed.xml(36:");
+                .hasMessageContaining("is not supported");
+    }
+
+    @Test
+    public void aScenarioConfigurationThatIsNotWellFormedBeforeItsRootElementIsRejectedWithItsPosition(@TempDir final Path dir)
+            throws IOException {
+        final Path file = dir.resolve("scenarios.xml");
+        Files.writeString(file, "<?xml version=\"1.0\"?>\n<!-- comment -->\n<<scenarios/>");
+        final ConfigurationLoader loader = new ConfigurationLoader(file.toUri(), TestResources.Simple.REPOSITORY_URI);
+        assertThatThrownBy(() -> loader.build(TestHelper.getTestProcessor())).isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("is not well-formed").hasMessageContaining("[3,2]");
+    }
+
+    @Test
+    public void onlyTheStartOfAScenarioConfigurationIsReadToFindItsVersion(@TempDir final Path dir) throws IOException {
+        // the root element decides, the broken rest of the file is never read
+        final Path file = dir.resolve("scenarios.xml");
+        Files.writeString(file, "<scenarios xmlns=\"urn:example:other\"><unclosed></scenarios>");
+        final ConfigurationLoader loader = new ConfigurationLoader(file.toUri(), TestResources.Simple.REPOSITORY_URI);
+        assertThatThrownBy(() -> loader.build(TestHelper.getTestProcessor())).isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("is not supported");
+    }
+
+    @Test
+    public void aScenarioConfigurationWithoutNamespaceIsNotSupported(@TempDir final Path dir) throws IOException {
+        final Path file = dir.resolve("scenarios.xml");
+        Files.writeString(file, "<scenarios/>");
+        final ConfigurationLoader loader = new ConfigurationLoader(file.toUri(), TestResources.Simple.REPOSITORY_URI);
+        assertThatThrownBy(() -> loader.build(TestHelper.getTestProcessor())).isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("is not supported");
     }
 
     @Test

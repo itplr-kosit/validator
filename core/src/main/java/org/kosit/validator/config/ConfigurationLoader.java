@@ -1,28 +1,29 @@
 package org.kosit.validator.config;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
-import java.util.Locale;
-import java.util.stream.Collectors;
+import java.util.Objects;
 import java.util.stream.IntStream;
 
-import org.conformatron.api.model.detection.CTDetection;
+import javax.xml.stream.XMLStreamConstants;
+import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamReader;
+
 import org.jspecify.annotations.Nullable;
 import org.kosit.base.uri.UriHelper;
-import org.kosit.conformatron.source.ReadResource;
-import org.kosit.conformatron.source.Resource;
+import org.kosit.base.xml.XmlHelper;
+import org.kosit.jaxb.JaxbConversionException;
 import org.kosit.schematron.ContentRepository;
 import org.kosit.schematron.resolve.ResolvingConfigurationStrategy;
 import org.kosit.schematron.resolve.ResolvingMode;
 import org.kosit.validator.api.ScenarioSet;
 import org.kosit.validator.impl.Scenario;
-import org.kosit.validator.impl.conformatron.action.parsedoc.xml.ParseXmlAction;
-import org.kosit.validator.impl.conformatron.action.parsedoc.xml.ParseXmlResult;
 import org.kosit.validator.impl.conformatron.util.ScenarioXml;
 import org.kosit.validator.scenario.generic.ScenarioRepository;
 import org.kosit.validator.scenario.generic.ScenarioResource;
@@ -36,11 +37,9 @@ import org.kosit.validator.scenario.v2.Scenarios;
 import org.kost.validator.api.xml.CollectingErrorEventHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.xml.sax.SAXParseException;
 
 import net.sf.saxon.s9api.Processor;
-import net.sf.saxon.s9api.QName;
-import net.sf.saxon.s9api.XdmNode;
-import net.sf.saxon.s9api.XdmNodeKind;
 
 /**
  * Loads a {@link ScenarioSet} from an existing scenario.xml specification. This is the recommended option when an
@@ -77,28 +76,28 @@ public class ConfigurationLoader {
     protected ResolvingConfigurationStrategy resolvingConfigurationStrategy;
 
     /**
-     * Parses the scenario configuration once and answers the namespace of its root element, after checking that this
-     * version supports it.
+     * Reads the scenario configuration up to its root element and answers the namespace of that element, after checking
+     * that this version supports it. The rest of the file is left to the converter, which parses all of it anyway.
      *
-     * @throws IllegalStateException if the file cannot be read, is not well-formed or is not a supported scenario
-     *             configuration
+     * @throws IllegalStateException if the file cannot be read, is not well-formed before its root element or is not a
+     *             supported scenario configuration
      */
-    private static String supportedRootNamespace(final URI scenarioDefinition, final Processor processor) {
-        final ParseXmlResult result;
-        try {
-            // the same secured parse as step 2 of the pipeline; the scenario file is configuration, not input, but the
-            // parser hardening applies to it just the same
-            result = new ParseXmlAction().execute(ReadResource.inMemory(Resource.of(scenarioDefinition.toURL())));
+    private static String supportedRootNamespace(final URI scenarioDefinition) {
+        final String namespace;
+        try ( final InputStream input = scenarioDefinition.toURL().openStream() ) {
+            // the same hardening as for every other XML the validator reads: no DTD, no external entities
+            final XMLStreamReader reader = XmlHelper.createSecureXmlInputFactory().createXMLStreamReader(scenarioDefinition.toString(),
+                    input);
+            try {
+                namespace = rootNamespace(reader);
+            } finally {
+                reader.close();
+            }
         } catch (final IOException e) {
             throw new IllegalStateException("Error reading definition file", e);
+        } catch (final XMLStreamException e) {
+            throw new IllegalStateException("Scenario configuration " + scenarioDefinition + " is not well-formed: " + e.getMessage(), e);
         }
-        if (!result.isSuccess() || result.getParsedSource() == null) {
-            // without this check a parse error surfaced as a NullPointerException when the document was wrapped
-            throw new IllegalStateException("Scenario configuration " + scenarioDefinition + " is not well-formed: " + result
-                    .getDetectionList().getAll().stream().map(ConfigurationLoader::positionAndText).collect(Collectors.joining("; ")));
-        }
-        final String namespace = findRoot(processor.newDocumentBuilder().wrap(result.getParsedSource().getParsedContent())).getNodeName()
-                .getNamespace();
         if (!SUPPORTED_SCHEMAS.contains(namespace)) {
             throw new IllegalStateException("Specified scenario configuration " + scenarioDefinition
                     + " is not supported.\nThis version supports definitions of " + SUPPORTED_SCHEMAS);
@@ -106,19 +105,25 @@ public class ConfigurationLoader {
         return namespace;
     }
 
-    /** Where a parse error is and what it says - without the time and severity a detection also carries. */
-    private static String positionAndText(final CTDetection detection) {
-        final String text = detection.hasText() ? detection.getText().getDisplayTextOrFallback(Locale.ROOT) : detection.getCode();
-        return detection.getLocation().hasAnyInformation() ? detection.getLocation().getAsString() + " " + text : text;
+    /** The parse error a conversion failed with, with its position like {@link XMLStreamException} gives it. */
+    private static String parseError(final JaxbConversionException e) {
+        Throwable cause = e;
+        while (cause.getCause() != null && cause.getCause() != cause) {
+            cause = cause.getCause();
+        }
+        return cause instanceof final SAXParseException parseException
+                ? "[" + parseException.getLineNumber() + "," + parseException.getColumnNumber() + "] " + parseException.getMessage()
+                : cause.getMessage();
     }
 
-    private static XdmNode findRoot(final XdmNode doc) {
-        for (final XdmNode node : doc.children()) {
-            if (node.getNodeKind() == XdmNodeKind.ELEMENT) {
-                return node;
+    /** The namespace of the first element, the empty string for none. */
+    private static String rootNamespace(final XMLStreamReader reader) throws XMLStreamException {
+        while (reader.hasNext()) {
+            if (reader.next() == XMLStreamConstants.START_ELEMENT) {
+                return Objects.requireNonNullElse(reader.getNamespaceURI(), "");
             }
         }
-        throw new IllegalArgumentException("No root element found");
+        throw new XMLStreamException("No root element found", reader.getLocation());
     }
 
     /**
@@ -200,19 +205,25 @@ public class ConfigurationLoader {
      * report, so it may not be a normalisation.
      */
     private LoadedConfiguration loadScenarios(final Processor processor) {
-        final String rootNamespace = supportedRootNamespace(this.scenarioDefinition, processor);
+        final String rootNamespace = supportedRootNamespace(this.scenarioDefinition);
         LOGGER.info("Loading scenarios from {}", this.scenarioDefinition);
         final CollectingErrorEventHandler handler = new CollectingErrorEventHandler();
         final LoadedConfiguration loaded;
-        if (Scenario3Converter.NS_URI.equals(rootNamespace)) {
-            final org.kosit.validator.scenario.v3.Scenarios document = new Scenario3Converter().withEventHandler(handler)
-                    .readXml(this.scenarioDefinition);
-            loaded = new LoadedConfiguration(Scenario3Mapper.toGeneric(document),
-                    document.getScenarioXmlOrScenarioPdf().stream().map(ScenarioXml::toXmlBytes).toList());
-        } else {
-            final Scenarios document = new Scenario2Converter().withEventHandler(handler).readXml(this.scenarioDefinition);
-            loaded = new LoadedConfiguration(Scenario2Mapper.toGeneric(document),
-                    document.getScenario().stream().map(ScenarioXml::toXmlBytes).toList());
+        try {
+            if (Scenario3Converter.NS_URI.equals(rootNamespace)) {
+                final org.kosit.validator.scenario.v3.Scenarios document = new Scenario3Converter().withEventHandler(handler)
+                        .readXml(this.scenarioDefinition);
+                loaded = new LoadedConfiguration(Scenario3Mapper.toGeneric(document),
+                        document.getScenarioXmlOrScenarioPdf().stream().map(ScenarioXml::toXmlBytes).toList());
+            } else {
+                final Scenarios document = new Scenario2Converter().withEventHandler(handler).readXml(this.scenarioDefinition);
+                loaded = new LoadedConfiguration(Scenario2Mapper.toGeneric(document),
+                        document.getScenario().stream().map(ScenarioXml::toXmlBytes).toList());
+            }
+        } catch (final JaxbConversionException e) {
+            // a parse error behind the root element, which the converter stops at
+            throw new IllegalStateException("Scenario configuration " + this.scenarioDefinition + " is not well-formed: " + parseError(e),
+                    e);
         }
         if (handler.hasErrors()) {
             throw new IllegalStateException(

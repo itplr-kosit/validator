@@ -27,11 +27,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- (CONFIG) A scenario configuration that is not well-formed is rejected with an `IllegalStateException` naming the file and the position of the parse error, instead of a `NullPointerException`. The file is parsed once to check and to read its version, instead of twice (validator#241)
+- (CONFIG) A scenario configuration that is not well-formed is rejected with an `IllegalStateException` naming the file and the position of the parse error, instead of a `NullPointerException`. To find its version only the file up to its root element is read, with StAX; the whole file is parsed once, by the converter, which no longer leaves the file open when parsing fails
 
 - (VALIDATION) A Schematron message with `emph`, `span`, `dir` or foreign markup is read as its text: `The <emph>root</emph> is bad` gives `The root is bad`, not the Java object names of the markup, and the blanks between the pieces are kept. Only the message as a whole is trimmed. `AbstractSvrlOutput.getMessages()` returns one entry per failed assertion instead of one per piece of its text
 
 - (CLI) Called without any parameter, the command line application prints its help once, on standard error together with the missing option, and no longer a second time on standard output. An error during a run is reported by its message alone, without the help (validator#248)
+
+### Security
+
+- (CORE) An `xsl:include` or `xsl:import` with an absolute URI can no longer leave the repository through dot segments, also not percent encoded ones like `%2e%2e`. The same check guards `unparsed-text()` and the artifact references of a scenario, which had the gap as well. It compares the decoded segments and rejects more than before, see `UriHelper.isInside`; among others the drive letter is case sensitive, and a repository on a UNC share is given as `file://server/share/` (`Path#toUri`), not as `file:////server/share/` (`File#toURI`)
 
 ## 2.0.0-tp2
 
