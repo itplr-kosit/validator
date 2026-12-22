@@ -189,7 +189,12 @@ public abstract class AbstractJaxbConverter<T> {
      */
     public T readXml(final URI uri) {
         ObjectHelper.requireNonNull(uri, "uri");
-        return readSecure(new StreamSource(uri.toASCIIString()), "URI " + uri);
+        // the stream is opened here and not by the parser, which would leave it open when parsing fails
+        try ( InputStream in = uri.toURL().openStream() ) {
+            return readSecure(new StreamSource(in, uri.toASCIIString()), "URI " + uri);
+        } catch (final IOException | IllegalArgumentException e) {
+            throw new JaxbConversionException("Can not read from URI " + uri, e);
+        }
     }
 
     /**
