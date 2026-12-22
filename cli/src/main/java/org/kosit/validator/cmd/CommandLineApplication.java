@@ -58,10 +58,9 @@ public class CommandLineApplication {
             if (executed.isUsageHelpRequested() || cmdlineRetVal == CommandLine.ExitCode.USAGE) {
                 resultStatus = ReturnValue.HELP_REQUEST;
             } else {
+                // the help belongs to a wrong invocation only, and picocli or the command has printed it already; an
+                // error during the run reports itself
                 resultStatus = Objects.requireNonNullElse(executed.getExecutionResult(), ReturnValue.PARSING_ERROR);
-                if (resultStatus.isError()) {
-                    executed.usage(System.out);
-                }
             }
 
             // the closing banner speaks of a validation, which a subcommand did not perform

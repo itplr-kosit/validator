@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - (VALIDATION) A Schematron message with `emph`, `span`, `dir` or foreign markup is read as its text: `The <emph>root</emph> is bad` gives `The root is bad`, not the Java object names of the markup, and the blanks between the pieces are kept. Only the message as a whole is trimmed. `AbstractSvrlOutput.getMessages()` returns one entry per failed assertion instead of one per piece of its text
 
+- (CLI) Called without any parameter, the command line application prints its help once, on standard error together with the missing option, and no longer a second time on standard output. An error during a run is reported by its message alone, without the help (validator#248)
+
 ## 2.0.0-tp2
 
 ### Changed 
