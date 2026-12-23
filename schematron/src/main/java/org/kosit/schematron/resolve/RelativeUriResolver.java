@@ -3,7 +3,9 @@ package org.kosit.schematron.resolve;
 import java.io.IOException;
 import java.io.Reader;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
 import javax.xml.XMLConstants;
 import javax.xml.transform.Source;
@@ -33,8 +35,8 @@ import net.sf.saxon.trans.XPathException;
  */
 public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver, ResourceResolver, LSResourceResolver {
 
-    /** The printable ASCII characters a URI does not allow, see RFC 3986. */
-    private static final String NOT_IN_URI = "\"<>\\^`{|}";
+    /** The characters a URI does not allow, see RFC 3986: everything that is not printable ASCII, and some that are. */
+    private static final Pattern NOT_IN_URI = Pattern.compile("[[^!-~]\"<>\\\\^`{|}]+");
 
     /**
      * the base uri
@@ -158,9 +160,7 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
         }
         try {
             final StreamSource source = open(escapeLocation(systemId), baseURI);
-            final LSInputImpl input = new LSInputImpl(publicId, source.getSystemId(), baseURI);
-            input.setByteStream(source.getInputStream());
-            return input;
+            return new LSInputImpl(publicId, source.getSystemId(), baseURI, source.getInputStream());
         } catch (final TransformerException e) {
             throw new IllegalStateException(e.getMessage(), e);
         }
@@ -180,16 +180,7 @@ public class RelativeUriResolver implements URIResolver, UnparsedTextURIResolver
         final String slashed = location.replace('\\', '/');
         final String path = slashed.length() > 2 && Character.isLetter(slashed.charAt(0)) && slashed.charAt(1) == ':'
                 && slashed.charAt(2) == '/' ? "file:///" + slashed : slashed;
-        final StringBuilder ret = new StringBuilder(path.length());
-        for (final byte b : path.getBytes(StandardCharsets.UTF_8)) {
-            final int c = b & 0xff;
-            if (c <= 0x20 || c >= 0x7f || NOT_IN_URI.indexOf(c) >= 0) {
-                ret.append('%').append(Character.toUpperCase(Character.forDigit(c >> 4, 16)))
-                        .append(Character.toUpperCase(Character.forDigit(c & 0xf, 16)));
-            } else {
-                ret.append((char) c);
-            }
-        }
-        return ret.toString();
+        // only what is not allowed is encoded: URLEncoder on the whole path would turn its slashes into %2F
+        return NOT_IN_URI.matcher(path).replaceAll(m -> URLEncoder.encode(m.group(), StandardCharsets.UTF_8).replace("+", "%20"));
     }
 }

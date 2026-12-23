@@ -195,10 +195,22 @@ public class UriHelperTest {
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a%252Fb.xsl"), false)).isTrue();
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/sub/..%20/../outside.xsl"), false)).isFalse();
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/.../outside.xsl"), false)).isFalse();
-        // a file: URL opens path and query together, so "x?/../../outside.xsl" would leave the base - also a fragment
+        // a query or a fragment does not matter as such
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl?v=1"), false)).isTrue();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl#x"), false)).isTrue();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl#/../../outside.xsl"), false)).isTrue();
+        assertThat(UriHelper.isInside(URI.create("http://host/repo/"), URI.create("http://host/repo/a.xsl?v=1&u=http://b/"), false))
+                .isTrue();
+        // but a file: URL opens path and query together, so a dot segment in the query could leave the base
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/x?/../../outside.xsl"), false)).isFalse();
-        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl?x"), false)).isFalse();
-        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl#x"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/x?/../a.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/x?/%2e%2e/%2e%2e/outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/x?%2F..%2F..%2Foutside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/x?%5C..%5C..%5Coutside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/x?/..%20/..%20/outside.xsl"), false)).isFalse();
+        assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo/a.xsl?%00"), false)).isFalse();
+        assertThat(UriHelper.isInside(URI.create("file:/path/to/files/repo/?x"), URI.create("file:/path/to/files/repo/a.xsl"), false))
+                .isFalse();
         // a sibling folder whose name starts like the repository
         assertThat(UriHelper.isInside(repo, URI.create("file:/path/to/files/repo-other/a.xsl"), false)).isFalse();
         assertThat(UriHelper.isInside(URI.create("file:/path/to/files/repo"), URI.create("file:/path/to/files/repo-other/a.xsl"), false))
@@ -264,7 +276,10 @@ public class UriHelperTest {
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/../a.xsd"), true)).isFalse();
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/%2e%2e/a.xsd"), true)).isFalse();
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/x?/../../a.xsd"), true)).isFalse();
-        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/a.xsd#x"), true)).isFalse();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/a.xsd#x"), true)).isTrue();
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir/a.xsd?v=1"), true)).isTrue();
+        // a query of the archive names another archive
+        assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar?/../other.jar!/dir/a.xsd"), true)).isFalse();
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/dir-other/a.xsd"), true)).isFalse();
         // a dot segment of the entry path does not reach into the location of the archive
         assertThat(UriHelper.isInside(JAR_DIR, URI.create("jar:file:/some.jar!/../some.jar!/dir/a.xsd"), true)).isFalse();

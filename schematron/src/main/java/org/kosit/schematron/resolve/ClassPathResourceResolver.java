@@ -47,11 +47,9 @@ public class ClassPathResourceResolver implements LSResourceResolver {
             try {
                 final URL resource = resolved.isAbsolute() ? resolved.toURL()
                         : ClassPathResourceResolver.class.getResource(resolved.toASCIIString());
-                final LSInputImpl input = new LSInputImpl(publicId, systemId, resolved.toASCIIString());
                 // intentionally not closed, since xml stack wants it open upon return
                 final InputStream in = resource.openStream();
-                input.setByteStream(in);
-                return input;
+                return new LSInputImpl(publicId, systemId, resolved.toASCIIString(), in);
             } catch (final IOException e) {
                 LOGGER.error("Error loading schema resource from {}", resolved, e);
             }

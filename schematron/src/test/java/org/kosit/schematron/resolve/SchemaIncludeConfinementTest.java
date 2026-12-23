@@ -130,16 +130,25 @@ public class SchemaIncludeConfinementTest {
         this.files.write("repo/space-out.xsd", xsd("<xs:include schemaLocation=\"my lib/../../outside.xsd\"/>"));
         // a file path as written on this system, on Windows with drive letter and backslashes
         this.files.write("repo/path.xsd", xsd("<xs:include schemaLocation=\"" + this.files.repo().resolve("my lib/t\u00e4.xsd") + "\"/>"));
+        this.files.write("repo/fragment.xsd", xsd("<xs:include schemaLocation=\"my lib/t\u00e4.xsd#x\"/>"));
         this.files.write("repo/query-out.xsd", xsd("<xs:include schemaLocation=\"nothere?/../../outside.xsd\"/>"));
         final ContentRepository repository = this.files.strictRelative();
 
-        for (final String artifact : new String[] { "space.xsd", "backslash.xsd", "path.xsd" }) {
+        for (final String artifact : new String[] { "space.xsd", "backslash.xsd", "path.xsd", "fragment.xsd" }) {
             repository.createSchema(URI.create(artifact)).newValidator().validate(new StreamSource(new StringReader("<foo>x</foo>")));
         }
         for (final String artifact : new String[] { "space-out.xsd", "query-out.xsd" }) {
             assertThatThrownBy(() -> repository.createSchema(URI.create(artifact))).as(artifact)
                     .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("is not within the repository");
         }
+    }
+
+    @Test
+    public void testAVeryLongSchemaLocationIsRejected() throws IOException {
+        this.files.write("repo/long.xsd", xsd("<xs:include schemaLocation=\"../" + "\u00e4".repeat(50_000) + ".xsd\"/>"));
+
+        assertThatThrownBy(() -> this.files.strictRelative().createSchema(URI.create("long.xsd")))
+                .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("is not within the repository");
     }
 
     @Test

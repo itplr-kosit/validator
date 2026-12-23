@@ -5,6 +5,7 @@ import static org.kosit.validator.config.ConfigurationBuilder.schema;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -14,9 +15,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.kosit.schematron.ContentRepository;
 import org.kosit.schematron.resolve.ResolvingMode;
+import org.kosit.schematron.resolve.StrictRelativeResolvingStrategy;
 import org.kosit.validator.TestHelper;
 import org.kosit.validator.scenario.v2.ResourceType;
 import org.kosit.validator.testdata.TestResources;
+
+import net.sf.saxon.lib.ResourceResolver;
 
 /**
  * Tests {@link SchemaBuilder}.
@@ -96,6 +100,23 @@ public class SchemaBuilderTest {
         final var result = schema("myname").schemaLocation("main.xsd").build(repository);
         assertThat(result.isValid()).isFalse();
         assertThat(result.getErrors()).anyMatch(e -> e.contains("is not within the repository"));
+    }
+
+    @Test
+    public void testAnUnexpectedExceptionOfAStrategyIsAnError() {
+        final ContentRepository repository = new ContentRepository(TestHelper.getTestProcessor(), new StrictRelativeResolvingStrategy() {
+
+            @Override
+            public ResourceResolver createResourceResolver(final URI repositoryURI) {
+                return _ -> {
+                    throw new UnsupportedOperationException("unexpected");
+                };
+            }
+        }, TestResources.Simple.REPOSITORY_URI);
+
+        final var result = schema("myname").schemaLocation("simple.xsd").build(repository);
+        assertThat(result.isValid()).isFalse();
+        assertThat(result.getErrors()).anyMatch(e -> e.contains("unexpected"));
     }
 
     @Test

@@ -3,30 +3,25 @@ package org.kosit.schematron.resolve;
 import java.io.InputStream;
 import java.io.Reader;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.w3c.dom.ls.LSInput;
 
 /**
- * Simple {@link LSInput} implementation that can provide a stream, for the resolvers of this package.
+ * Immutable {@link LSInput} that provides a byte stream, for the resolvers of this package. There is no other source
+ * and no encoding, so the parser detects the encoding from the stream.
  *
  * @author Andreas Penski
  */
 final class LSInputImpl implements LSInput {
 
-    private Reader characterStream;
+    private final @Nullable String publicId;
 
-    private InputStream byteStream;
+    private final @Nullable String systemId;
 
-    private String systemId;
+    private final @Nullable String baseURI;
 
-    private String publicId;
-
-    private String baseURI;
-
-    private String encoding;
-
-    private boolean certifiedText;
-
-    private String stringData;
+    private final InputStream byteStream;
 
     /**
      * Instantiates a new instance.
@@ -34,21 +29,14 @@ final class LSInputImpl implements LSInput {
      * @param publicId the publicId
      * @param systemId the systemId
      * @param baseURI the baseURI
+     * @param byteStream the content, closed by the parser
      */
-    LSInputImpl(final String publicId, final String systemId, final String baseURI) {
+    LSInputImpl(final @Nullable String publicId, final @Nullable String systemId, final @Nullable String baseURI,
+            final @NonNull InputStream byteStream) {
         this.publicId = publicId;
         this.systemId = systemId;
         this.baseURI = baseURI;
-    }
-
-    @Override
-    public boolean getCertifiedText() {
-        return this.certifiedText;
-    }
-
-    @Override
-    public Reader getCharacterStream() {
-        return this.characterStream;
+        this.byteStream = byteStream;
     }
 
     @Override
@@ -57,67 +45,81 @@ final class LSInputImpl implements LSInput {
     }
 
     @Override
-    public String getSystemId() {
+    public @Nullable String getSystemId() {
         return this.systemId;
     }
 
     @Override
-    public String getPublicId() {
+    public @Nullable String getPublicId() {
         return this.publicId;
     }
 
     @Override
-    public String getBaseURI() {
+    public @Nullable String getBaseURI() {
         return this.baseURI;
     }
 
     @Override
-    public String getEncoding() {
-        return this.encoding;
+    public @Nullable Reader getCharacterStream() {
+        return null;
     }
 
     @Override
-    public String getStringData() {
-        return this.stringData;
+    public @Nullable String getStringData() {
+        return null;
     }
 
     @Override
-    public void setCharacterStream(final Reader characterStream) {
-        this.characterStream = characterStream;
+    public @Nullable String getEncoding() {
+        return null;
+    }
+
+    @Override
+    public boolean getCertifiedText() {
+        return false;
     }
 
     @Override
     public void setByteStream(final InputStream byteStream) {
-        this.byteStream = byteStream;
+        throw readOnly();
     }
 
     @Override
     public void setSystemId(final String systemId) {
-        this.systemId = systemId;
+        throw readOnly();
     }
 
     @Override
     public void setPublicId(final String publicId) {
-        this.publicId = publicId;
+        throw readOnly();
     }
 
     @Override
     public void setBaseURI(final String baseURI) {
-        this.baseURI = baseURI;
+        throw readOnly();
     }
 
     @Override
-    public void setEncoding(final String encoding) {
-        this.encoding = encoding;
-    }
-
-    @Override
-    public void setCertifiedText(final boolean certifiedText) {
-        this.certifiedText = certifiedText;
+    public void setCharacterStream(final Reader characterStream) {
+        throw readOnly();
     }
 
     @Override
     public void setStringData(final String stringData) {
-        this.stringData = stringData;
+        throw readOnly();
+    }
+
+    @Override
+    public void setEncoding(final String encoding) {
+        throw readOnly();
+    }
+
+    @Override
+    public void setCertifiedText(final boolean certifiedText) {
+        throw readOnly();
+    }
+
+    private static UnsupportedOperationException readOnly() {
+        return new UnsupportedOperationException("This input is read-only");
     }
 }

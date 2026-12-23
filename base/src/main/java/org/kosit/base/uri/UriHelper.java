@@ -183,8 +183,12 @@ public final class UriHelper {
      * <code>file:////server/share/</code> does, is never within a base whose path starts with one, and vice versa. An
      * encoded slash, a backslash or a NUL character in the path, or a segment that consists only of dots and spaces
      * without being {@code .} or {@code ..}, makes the URI count as outside, because a file system may read it as more
-     * than one segment or as a dot segment. A {@code ..} above the root counts as outside as well, and so does a URI
-     * with a query or a fragment, see {@link #hasQueryOrFragment(URI)}.
+     * than one segment or as a dot segment. A {@code ..} above the root counts as outside as well.
+     * </p>
+     * <p>
+     * A fragment of the URI is ignored, it is not part of what is opened. A query is allowed unless it contains a dot
+     * segment: a <code>file:</code> URL opens path and query as one path, so <code>repo/x?/../../outside.xsl</code>
+     * would leave the base. The base itself has neither query nor fragment, otherwise nothing is within it.
      * </p>
      *
      * @param base the base, e.g. the location of a repository. May not be <code>null</code>.
@@ -200,7 +204,7 @@ public final class UriHelper {
         Objects.requireNonNull(base);
         Objects.requireNonNull(uri);
 
-        if (!base.isAbsolute() || !uri.isAbsolute() || hasQueryOrFragment(base) || hasQueryOrFragment(uri)) {
+        if (!base.isAbsolute() || !uri.isAbsolute() || hasQueryOrFragment(base) || !isSafeQuery(uri)) {
             return false;
         }
         final boolean archive = isArchiveUri(base);
@@ -210,13 +214,34 @@ public final class UriHelper {
         return archive ? isInsideArchive(base, uri) : isInsideHierarchical(base, uri);
     }
 
-    /**
-     * A <code>file:</code> URL opens path and query as one path, so the {@code ..} segments of
-     * <code>repo/x?/../../outside.xsl</code> count there although {@link URI#getRawPath()} ends before them. A URI with
-     * a query or a fragment is therefore never within a base.
-     */
     private static boolean hasQueryOrFragment(final @NonNull URI uri) {
         return uri.getRawFragment() != null || uri.getRawSchemeSpecificPart().indexOf('?') >= 0;
+    }
+
+    /**
+     * Checks the query for dot segments, which {@link URI#getRawPath()} does not see. They are rejected and not
+     * applied, because {@link #normalize(URI)} leaves them in the URI that is opened.
+     */
+    private static boolean isSafeQuery(final @NonNull URI uri) {
+        final String raw = uri.getRawSchemeSpecificPart();
+        final int start = raw.indexOf('?');
+        if (start < 0) {
+            return true;
+        }
+        final String query = decode(raw.substring(start));
+        if (query == null || query.indexOf('\0') >= 0) {
+            return false;
+        }
+        for (final String segment : query.split("[/\\\\]")) {
+            if (segment.length() > 1 && isDotsAndSpaces(segment)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean isDotsAndSpaces(final @NonNull String segment) {
+        return segment.chars().allMatch(c -> c == '.' || c == ' ');
     }
 
     private static boolean isInsideArchive(final @NonNull URI base, final @NonNull URI uri) {
@@ -238,6 +263,10 @@ public final class UriHelper {
             baseArchive = URI.create(rawBase.substring(0, baseSeparator));
             uriArchive = URI.create(rawUri.substring(0, uriSeparator));
         } catch (final IllegalArgumentException e) {
+            return false;
+        }
+        if (uriArchive.getRawQuery() != null) {
+            // the base has no query, so this is another archive
             return false;
         }
         // the same archive, not just one in a folder below it
@@ -313,7 +342,7 @@ public final class UriHelper {
                 ret.remove(ret.size() - 1);
                 continue;
             }
-            if (segment.chars().allMatch(c -> c == '.' || c == ' ')) {
+            if (isDotsAndSpaces(segment)) {
                 // Windows strips trailing dots and spaces, so "..." or ".. " may end up as a dot segment there
                 return null;
             }
