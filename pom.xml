@@ -165,6 +165,9 @@
                 <!-- for logging and app info properties -->
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <excludes>
+                    <exclude>ui.go</exclude>
+                </excludes>
             </resource>
         </resources>
 

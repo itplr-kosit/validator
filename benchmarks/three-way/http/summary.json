@@ -1,0 +1,26 @@
+{
+  "Go": {
+    "cases_per_mode": 298,
+    "full_matches_per_mode": 298,
+    "decision_code_severity_matches_per_mode": 298,
+    "total_schema_diagnostics": 172,
+    "matching_diagnostic_text": 172,
+    "matching_positions": 172,
+    "positions_matching_cli": 0,
+    "cases_with_different_positions": 0,
+    "different_lines": 0,
+    "different_columns": 0
+  },
+  "Rust": {
+    "cases_per_mode": 298,
+    "full_matches_per_mode": 204,
+    "decision_code_severity_matches_per_mode": 298,
+    "total_schema_diagnostics": 172,
+    "matching_diagnostic_text": 172,
+    "matching_positions": 0,
+    "positions_matching_cli": 172,
+    "cases_with_different_positions": 94,
+    "different_lines": 172,
+    "different_columns": 12
+  }
+}

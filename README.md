@@ -39,6 +39,28 @@ Here are some public validation configurations:
   * Source code is available on [GitHub](https://github.com/itplr-kosit/validator-configuration-xgewerbeanzeige)
   * [Releases](https://github.com/itplr-kosit/validator-configuration-xgewerbeanzeige/releases) can also be downloaded
 
+## Optional Go validator
+
+Build a standalone executable with Go 1.27 or newer. It includes the framework
+schemas and daemon UI. You can run it without Java or native XML libraries.
+
+```sh
+make build
+sample=src/test/resources/examples/simple
+mkdir -p target/reports
+./validator -s "$sample/scenarios-with-relative-paths.xml" -o target/reports "$sample/input/simple.xml"
+./validator --help
+```
+
+Use your existing `scenarios.xml` and resources. Add `-r` if the resource root
+differs from the configuration directory. For the HTTP service, run
+`./validator -s path/to/scenarios.xml -D`.
+
+The [Go guide](docs/go.md) covers the library, CLI and HTTP service.
+See the [Go, Rust and Java comparison](benchmarks/three-way/README.md)
+for XRechnung performance and the
+[compatibility checks](benchmarks/README.md#limits) for known limitations.
+
 ## Usage
 
 The Validator can be used in three different ways:

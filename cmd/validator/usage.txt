@@ -1,0 +1,43 @@
+Usage: KoSIT Validator [-?dX] [-l <logLevel>] [-r repository-path]... -s
+                       scenario.xml [-s scenario.xml]... [[-D] [-H <host>] [-P
+                       <port>] [-T <workerCount>] [-G]] [[-o <outputPath>] [-h]
+                       [--serialize-report-input] [-c assertions-file]
+                       [--report-postfix <reportPostfix>] [--report-prefix
+                       <reportPrefix>] [-m] [-p] <files>...]
+Structural and semantic validation of xml files
+  -?, --help            display this help message
+  -d, --debug           Prints some more debug information
+  -l, --log-level <logLevel>
+                        Enables a certain log level for debugging purposes
+  -r, --repository repository-path
+                        Directory containing scenario content
+  -s, --scenarios scenario.xml
+                        Location of scenarios.xml
+  -X, --debug-logging   Enables full debug log. Alias for -l debug
+Daemon options
+  -D, --daemon          Starts a daemon listing for validation requests
+  -G, --disable-gui     Disables the GUI of the daemon mode
+  -H, --host <host>     The hostname / IP address to bind the daemon.
+                          Default: localhost
+  -P, --port <port>     The port to bind the daemon.
+                          Default: 8080
+  -T, --threads <workerCount>
+                        Number of threads processing validation requests.
+                          Default depends on processor count
+CLI usage options
+      <files>...        Files to validate
+  -c, --check-assertions assertions-file
+                        Check the result using defined assertions
+  -h, --html, --extract-html
+                        Extract and save any html content within result as a
+                          separate file
+  -m, --memory-stats    Prints some memory stats
+  -o, --output-directory <outputPath>
+                        Defines the out directory for results.
+  -p, --print           Prints the check result to stdout
+      --report-postfix <reportPostfix>
+                        Postfix of the generated report name
+      --report-prefix <reportPrefix>
+                        Prefix of the generated report name
+      --serialize-report-input
+                        Serializes the report input to the cwd

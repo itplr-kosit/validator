@@ -1,0 +1,3097 @@
+round,engine,clients,document,http_status,latency_ms
+1,Java,1,01.01a-INVOICE_ubl.xml,200,70.329370
+1,Java,1,04.02a-INVOICE_ubl.xml,200,115.984667
+1,Java,1,02.06a-INVOICE_uncefact.xml,200,103.765800
+1,Java,1,01.20a-INVOICE_ubl.xml,200,122.105427
+1,Java,1,01.10a-INVOICE_uncefact.xml,200,102.015825
+1,Java,1,02.01a-INVOICE_uncefact.xml,200,157.946765
+1,Java,1,01.18a-INVOICE_ubl.xml,200,96.962758
+1,Java,1,02.04a-INVOICE_uncefact.xml,200,115.388736
+1,Java,1,01.02a-INVOICE_ubl.xml,200,89.624247
+1,Java,1,01.13a-INVOICE_ubl.xml,200,146.810264
+1,Java,1,01.04a-INVOICE_ubl.xml,200,84.994481
+1,Java,1,01.11a-INVOICE_uncefact.xml,200,104.036266
+1,Java,1,03.05a-INVOICE_uncefact.xml,200,89.149131
+1,Java,1,02.06a-INVOICE_ubl.xml,200,90.768968
+1,Java,1,01.02a-INVOICE_uncefact.xml,200,72.952977
+1,Java,1,02.03a-INVOICE_uncefact.xml,200,165.669297
+1,Java,1,01.10a-INVOICE_ubl.xml,200,95.284248
+1,Java,1,03.02a-INVOICE_uncefact.xml,200,135.579824
+1,Java,1,01.08a-INVOICE_ubl.xml,200,89.251238
+1,Java,1,01.03_comprehensive_test_uncefact.xml,200,137.858747
+1,Java,1,03.04a-INVOICE_ubl.xml,200,104.696711
+1,Java,1,01.21a-INVOICE_uncefact.xml,200,95.361953
+1,Java,1,01.04_comprehensive_test_ubl.xml,200,115.691722
+1,Java,1,01.03_comprehensive_test_ubl.xml,200,117.242448
+1,Java,1,01.03a-INVOICE_uncefact.xml,200,93.015218
+1,Java,1,02.02a-INVOICE_ubl.xml,200,99.688782
+1,Java,1,04.03a-INVOICE_ubl.xml,200,181.021555
+1,Java,1,03.06a-INVOICE_ubl.xml,200,105.373415
+1,Java,1,03.07a-INVOICE_ubl.xml,200,144.235190
+1,Java,1,02.02a-INVOICE_uncefact.xml,200,110.624076
+1,Java,1,01.15a-INVOICE_uncefact.xml,200,147.512958
+1,Java,1,01.04_comprehensive_test_uncefact.xml,200,133.464631
+1,Java,1,03.07a-INVOICE_uncefact.xml,200,208.285275
+1,Java,1,01.05a-INVOICE_uncefact.xml,200,103.459941
+1,Java,1,01.01_comprehensive_test_uncefact.xml,200,223.683217
+1,Java,1,04.05a-INVOICE_uncefact.xml,200,83.304928
+1,Java,1,02.01a-cvd_INVOICE_ubl.xml,200,70.693640
+1,Java,1,01.06a-INVOICE_ubl.xml,200,88.229723
+1,Java,1,03.02a-INVOICE_ubl.xml,200,60.918747
+1,Java,1,01.14a-INVOICE_ubl.xml,200,82.943938
+1,Java,1,01.20a-INVOICE_uncefact.xml,200,89.093530
+1,Java,1,01.11a-INVOICE_ubl.xml,200,82.852861
+1,Java,1,01.06_minimal_test_uncefact.xml,200,75.039859
+1,Java,1,04.01a-INVOICE_ubl.xml,200,95.977426
+1,Java,1,02.01a-cvd_INVOICE_uncefact.xml,200,68.754441
+1,Java,1,04.04a-INVOICE_ubl.xml,200,86.200893
+1,Java,1,01.06a-INVOICE_uncefact.xml,200,85.979357
+1,Java,1,01.06_minimal_test_ubl.xml,200,71.904640
+1,Java,1,01.12a-INVOICE_uncefact.xml,200,85.096355
+1,Java,1,03.01a-INVOICE_uncefact.xml,200,125.763245
+1,Java,1,01.05_minimal_test_ubl.xml,200,75.971946
+1,Java,1,01.05a-INVOICE_ubl.xml,200,77.059946
+1,Java,1,01.19a-INVOICE_uncefact.xml,200,79.912939
+1,Java,1,01.05_minimal_test_uncefact.xml,200,71.897812
+1,Java,1,01.08a-INVOICE_uncefact.xml,200,74.016038
+1,Java,1,01.02_comprehensive_test_ubl.xml,200,115.460888
+1,Java,1,01.09a-INVOICE_uncefact.xml,200,73.468347
+1,Java,1,01.01a-INVOICE_uncefact.xml,200,76.011859
+1,Java,1,01.17a-INVOICE_ubl.xml,200,74.902499
+1,Java,1,01.13a-INVOICE_uncefact.xml,200,125.135865
+1,Java,1,01.09a-INVOICE_ubl.xml,200,77.815262
+1,Java,1,01.21a-INVOICE_ubl.xml,200,76.981660
+1,Java,1,02.05a-INVOICE_uncefact.xml,200,124.335772
+1,Java,1,03.01a-INVOICE_ubl.xml,200,65.195460
+1,Java,1,01.03a-INVOICE_ubl.xml,200,76.309861
+1,Java,1,03.06a-INVOICE_uncefact.xml,200,90.962636
+1,Java,1,01.19a-INVOICE_ubl.xml,200,87.981149
+1,Java,1,01.07a-INVOICE_uncefact.xml,200,74.926249
+1,Java,1,01.14a-INVOICE_uncefact.xml,200,87.092332
+1,Java,1,01.04a-INVOICE_uncefact.xml,200,76.892881
+1,Java,1,01.01_comprehensive_test_ubl.xml,200,143.999487
+1,Java,1,01.17a-INVOICE_uncefact.xml,200,89.786492
+1,Java,1,01.07a-INVOICE_ubl.xml,200,78.941412
+1,Java,1,03.04a-INVOICE_uncefact.xml,200,146.408211
+1,Java,1,01.12a-INVOICE_ubl.xml,200,95.690735
+1,Java,1,01.02_comprehensive_test_uncefact.xml,200,124.098230
+1,Java,1,02.01a-INVOICE_ubl.xml,200,98.914345
+1,Java,1,03.03a-INVOICE_ubl.xml,200,100.828815
+1,Java,1,01.18a-INVOICE_uncefact.xml,200,82.084466
+1,Java,1,02.04a-INVOICE_ubl.xml,200,70.513794
+1,Java,1,03.03a-INVOICE_uncefact.xml,200,83.351241
+1,Java,1,03.05a-INVOICE_ubl.xml,200,58.146137
+1,Java,1,01.15a-INVOICE_ubl.xml,200,70.363343
+1,Java,1,05.01a-INVOICE_ubl.xml,200,83.374084
+1,Java,1,02.05a-INVOICE_ubl.xml,200,97.885269
+1,Java,1,02.03a-INVOICE_ubl.xml,200,70.906910
+1,Java,2,04.02a-INVOICE_ubl.xml,200,36.718670
+1,Java,2,01.20a-INVOICE_ubl.xml,200,72.199457
+1,Java,2,01.10a-INVOICE_uncefact.xml,200,75.008566
+1,Java,2,01.18a-INVOICE_ubl.xml,200,78.957464
+1,Java,2,01.02a-INVOICE_ubl.xml,200,74.978519
+1,Java,2,01.04a-INVOICE_ubl.xml,200,87.909307
+1,Java,2,03.05a-INVOICE_uncefact.xml,200,66.323641
+1,Java,2,01.02a-INVOICE_uncefact.xml,200,74.664206
+1,Java,2,01.10a-INVOICE_ubl.xml,200,72.939578
+1,Java,2,03.02a-INVOICE_uncefact.xml,200,61.097620
+1,Java,2,01.03_comprehensive_test_uncefact.xml,200,91.705301
+1,Java,2,01.21a-INVOICE_uncefact.xml,200,72.006001
+1,Java,2,01.03_comprehensive_test_ubl.xml,200,65.842979
+1,Java,2,02.02a-INVOICE_ubl.xml,200,65.471353
+1,Java,2,03.06a-INVOICE_ubl.xml,200,76.605143
+1,Java,2,02.02a-INVOICE_uncefact.xml,200,60.270669
+1,Java,2,01.04_comprehensive_test_uncefact.xml,200,68.054091
+1,Java,2,01.05a-INVOICE_uncefact.xml,200,78.701679
+1,Java,2,04.05a-INVOICE_uncefact.xml,200,74.930577
+1,Java,2,02.01a-cvd_INVOICE_ubl.xml,200,88.319056
+1,Java,2,03.02a-INVOICE_ubl.xml,200,59.119456
+1,Java,2,01.20a-INVOICE_uncefact.xml,200,76.600439
+1,Java,2,01.06_minimal_test_uncefact.xml,200,71.922718
+1,Java,2,02.01a-cvd_INVOICE_uncefact.xml,200,69.712455
+1,Java,2,04.04a-INVOICE_ubl.xml,200,86.295979
+1,Java,2,01.06_minimal_test_ubl.xml,200,71.833325
+1,Java,2,03.01a-INVOICE_uncefact.xml,200,104.165447
+1,Java,2,01.19a-INVOICE_uncefact.xml,200,77.723922
+1,Java,2,01.08a-INVOICE_uncefact.xml,200,69.928665
+1,Java,2,01.09a-INVOICE_uncefact.xml,200,60.070106
+1,Java,2,01.17a-INVOICE_ubl.xml,200,70.626939
+1,Java,2,01.09a-INVOICE_ubl.xml,200,74.258813
+1,Java,2,01.21a-INVOICE_ubl.xml,200,76.020750
+1,Java,2,03.01a-INVOICE_ubl.xml,200,83.826998
+1,Java,2,03.06a-INVOICE_uncefact.xml,200,79.127930
+1,Java,2,01.07a-INVOICE_uncefact.xml,200,74.800178
+1,Java,2,01.04a-INVOICE_uncefact.xml,200,69.144196
+1,Java,2,01.01_comprehensive_test_ubl.xml,200,94.997983
+1,Java,2,03.04a-INVOICE_uncefact.xml,200,75.435594
+1,Java,2,01.02_comprehensive_test_uncefact.xml,200,74.585850
+1,Java,2,02.01a-INVOICE_ubl.xml,200,82.815912
+1,Java,2,02.04a-INVOICE_ubl.xml,200,75.068711
+1,Java,2,03.05a-INVOICE_ubl.xml,200,92.755872
+1,Java,2,05.01a-INVOICE_ubl.xml,200,83.013042
+1,Java,2,02.03a-INVOICE_ubl.xml,200,58.579233
+1,Java,2,01.01a-INVOICE_ubl.xml,200,36.168483
+1,Java,2,02.06a-INVOICE_uncefact.xml,200,91.002733
+1,Java,2,02.01a-INVOICE_uncefact.xml,200,60.937471
+1,Java,2,02.04a-INVOICE_uncefact.xml,200,123.245994
+1,Java,2,01.13a-INVOICE_ubl.xml,200,89.728236
+1,Java,2,01.11a-INVOICE_uncefact.xml,200,86.941567
+1,Java,2,02.06a-INVOICE_ubl.xml,200,51.444902
+1,Java,2,02.03a-INVOICE_uncefact.xml,200,104.130491
+1,Java,2,01.08a-INVOICE_ubl.xml,200,96.370842
+1,Java,2,03.04a-INVOICE_ubl.xml,200,72.894897
+1,Java,2,01.04_comprehensive_test_ubl.xml,200,70.990237
+1,Java,2,01.03a-INVOICE_uncefact.xml,200,72.955834
+1,Java,2,04.03a-INVOICE_ubl.xml,200,113.881698
+1,Java,2,03.07a-INVOICE_ubl.xml,200,60.535421
+1,Java,2,01.15a-INVOICE_uncefact.xml,200,59.137434
+1,Java,2,03.07a-INVOICE_uncefact.xml,200,83.551966
+1,Java,2,01.01_comprehensive_test_uncefact.xml,200,102.009721
+1,Java,2,01.06a-INVOICE_ubl.xml,200,105.775209
+1,Java,2,01.14a-INVOICE_ubl.xml,200,74.960127
+1,Java,2,01.11a-INVOICE_ubl.xml,200,77.896218
+1,Java,2,04.01a-INVOICE_ubl.xml,200,92.219712
+1,Java,2,01.06a-INVOICE_uncefact.xml,200,86.867464
+1,Java,2,01.12a-INVOICE_uncefact.xml,200,83.921589
+1,Java,2,01.05_minimal_test_ubl.xml,200,72.823480
+1,Java,2,01.05a-INVOICE_ubl.xml,200,79.105197
+1,Java,2,01.05_minimal_test_uncefact.xml,200,68.931363
+1,Java,2,01.02_comprehensive_test_ubl.xml,200,69.614102
+1,Java,2,01.01a-INVOICE_uncefact.xml,200,72.365083
+1,Java,2,01.13a-INVOICE_uncefact.xml,200,96.989138
+1,Java,2,02.05a-INVOICE_uncefact.xml,200,135.400909
+1,Java,2,01.03a-INVOICE_ubl.xml,200,74.482668
+1,Java,2,01.19a-INVOICE_ubl.xml,200,79.887674
+1,Java,2,01.14a-INVOICE_uncefact.xml,200,72.841290
+1,Java,2,01.17a-INVOICE_uncefact.xml,200,75.076881
+1,Java,2,01.07a-INVOICE_ubl.xml,200,81.992121
+1,Java,2,01.12a-INVOICE_ubl.xml,200,86.818054
+1,Java,2,03.03a-INVOICE_ubl.xml,200,77.135333
+1,Java,2,01.18a-INVOICE_uncefact.xml,200,78.391418
+1,Java,2,03.03a-INVOICE_uncefact.xml,200,82.429598
+1,Java,2,01.15a-INVOICE_ubl.xml,200,60.635148
+1,Java,2,02.05a-INVOICE_ubl.xml,200,90.973546
+1,Java,4,02.06a-INVOICE_uncefact.xml,200,29.543230
+1,Java,4,01.10a-INVOICE_uncefact.xml,200,72.913456
+1,Java,4,01.04a-INVOICE_ubl.xml,200,58.882619
+1,Java,4,02.06a-INVOICE_ubl.xml,200,52.615702
+1,Java,4,03.02a-INVOICE_uncefact.xml,200,55.386171
+1,Java,4,03.04a-INVOICE_ubl.xml,200,72.843152
+1,Java,4,01.03a-INVOICE_uncefact.xml,200,77.308684
+1,Java,4,02.02a-INVOICE_uncefact.xml,200,74.239711
+1,Java,4,01.04_comprehensive_test_uncefact.xml,200,70.733425
+1,Java,4,04.05a-INVOICE_uncefact.xml,200,76.012666
+1,Java,4,03.02a-INVOICE_ubl.xml,200,55.568606
+1,Java,4,01.06_minimal_test_uncefact.xml,200,70.188909
+1,Java,4,01.06a-INVOICE_uncefact.xml,200,82.138678
+1,Java,4,01.05_minimal_test_ubl.xml,200,69.918223
+1,Java,4,01.05_minimal_test_uncefact.xml,200,66.965577
+1,Java,4,01.01a-INVOICE_uncefact.xml,200,73.953491
+1,Java,4,01.21a-INVOICE_ubl.xml,200,69.907492
+1,Java,4,03.06a-INVOICE_uncefact.xml,200,76.960385
+1,Java,4,01.14a-INVOICE_uncefact.xml,200,71.977617
+1,Java,4,01.07a-INVOICE_ubl.xml,200,68.097924
+1,Java,4,01.12a-INVOICE_ubl.xml,200,77.967577
+1,Java,4,03.03a-INVOICE_uncefact.xml,200,81.943219
+1,Java,4,02.03a-INVOICE_ubl.xml,200,64.894658
+1,Java,4,01.20a-INVOICE_ubl.xml,200,34.774880
+1,Java,4,02.04a-INVOICE_uncefact.xml,200,32.220191
+1,Java,4,01.02a-INVOICE_ubl.xml,200,69.274982
+1,Java,4,03.05a-INVOICE_uncefact.xml,200,56.031234
+1,Java,4,01.10a-INVOICE_ubl.xml,200,81.156080
+1,Java,4,01.21a-INVOICE_uncefact.xml,200,69.727290
+1,Java,4,02.02a-INVOICE_ubl.xml,200,58.297491
+1,Java,4,03.07a-INVOICE_ubl.xml,200,107.195416
+1,Java,4,03.07a-INVOICE_uncefact.xml,200,96.224749
+1,Java,4,01.06a-INVOICE_ubl.xml,200,79.208340
+1,Java,4,01.11a-INVOICE_ubl.xml,200,73.037617
+1,Java,4,02.01a-cvd_INVOICE_uncefact.xml,200,66.144779
+1,Java,4,01.12a-INVOICE_uncefact.xml,200,80.754628
+1,Java,4,01.19a-INVOICE_uncefact.xml,200,75.957844
+1,Java,4,01.09a-INVOICE_uncefact.xml,200,71.870882
+1,Java,4,01.09a-INVOICE_ubl.xml,200,69.985515
+1,Java,4,03.01a-INVOICE_ubl.xml,200,95.974703
+1,Java,4,01.04a-INVOICE_uncefact.xml,200,70.006748
+1,Java,4,03.04a-INVOICE_uncefact.xml,200,69.033787
+1,Java,4,02.01a-INVOICE_ubl.xml,200,59.346545
+1,Java,4,01.18a-INVOICE_uncefact.xml,200,85.259534
+1,Java,4,02.05a-INVOICE_ubl.xml,200,88.640133
+1,Java,4,04.02a-INVOICE_ubl.xml,200,31.526752
+1,Java,4,02.01a-INVOICE_uncefact.xml,200,66.204381
+1,Java,4,01.13a-INVOICE_ubl.xml,200,84.093969
+1,Java,4,01.02a-INVOICE_uncefact.xml,200,71.988863
+1,Java,4,01.08a-INVOICE_ubl.xml,200,72.062403
+1,Java,4,01.04_comprehensive_test_ubl.xml,200,72.908607
+1,Java,4,04.03a-INVOICE_ubl.xml,200,126.822686
+1,Java,4,01.05a-INVOICE_uncefact.xml,200,64.296735
+1,Java,4,02.01a-cvd_INVOICE_ubl.xml,200,61.917459
+1,Java,4,01.14a-INVOICE_ubl.xml,200,73.731196
+1,Java,4,04.01a-INVOICE_ubl.xml,200,89.985997
+1,Java,4,01.06_minimal_test_ubl.xml,200,71.047772
+1,Java,4,01.05a-INVOICE_ubl.xml,200,77.727489
+1,Java,4,01.02_comprehensive_test_ubl.xml,200,68.150871
+1,Java,4,01.13a-INVOICE_uncefact.xml,200,92.044999
+1,Java,4,01.03a-INVOICE_ubl.xml,200,76.104081
+1,Java,4,01.19a-INVOICE_ubl.xml,200,75.704671
+1,Java,4,01.17a-INVOICE_uncefact.xml,200,72.998620
+1,Java,4,01.02_comprehensive_test_uncefact.xml,200,72.474167
+1,Java,4,02.04a-INVOICE_ubl.xml,200,65.023659
+1,Java,4,01.15a-INVOICE_ubl.xml,200,58.521353
+1,Java,4,01.01a-INVOICE_ubl.xml,200,32.300416
+1,Java,4,01.18a-INVOICE_ubl.xml,200,81.938490
+1,Java,4,01.11a-INVOICE_uncefact.xml,200,73.982951
+1,Java,4,02.03a-INVOICE_uncefact.xml,200,68.948566
+1,Java,4,01.03_comprehensive_test_uncefact.xml,200,72.235057
+1,Java,4,01.03_comprehensive_test_ubl.xml,200,70.388317
+1,Java,4,03.06a-INVOICE_ubl.xml,200,78.179145
+1,Java,4,01.15a-INVOICE_uncefact.xml,200,65.159961
+1,Java,4,01.01_comprehensive_test_uncefact.xml,200,137.377679
+1,Java,4,01.20a-INVOICE_uncefact.xml,200,77.861703
+1,Java,4,04.04a-INVOICE_ubl.xml,200,87.541578
+1,Java,4,03.01a-INVOICE_uncefact.xml,200,89.012855
+1,Java,4,01.08a-INVOICE_uncefact.xml,200,73.768762
+1,Java,4,01.17a-INVOICE_ubl.xml,200,74.200009
+1,Java,4,02.05a-INVOICE_uncefact.xml,200,119.126169
+1,Java,4,01.07a-INVOICE_uncefact.xml,200,71.550742
+1,Java,4,01.01_comprehensive_test_ubl.xml,200,92.479850
+1,Java,4,03.03a-INVOICE_ubl.xml,200,78.496895
+1,Java,4,03.05a-INVOICE_ubl.xml,200,57.063013
+1,Java,4,05.01a-INVOICE_ubl.xml,200,81.816888
+1,Java,8,01.18a-INVOICE_ubl.xml,200,43.114217
+1,Java,8,02.06a-INVOICE_ubl.xml,200,65.310506
+1,Java,8,01.03_comprehensive_test_uncefact.xml,200,128.364460
+1,Java,8,01.15a-INVOICE_uncefact.xml,200,79.754057
+1,Java,8,04.05a-INVOICE_uncefact.xml,200,79.131079
+1,Java,8,02.01a-cvd_INVOICE_uncefact.xml,200,65.218852
+1,Java,8,01.05a-INVOICE_ubl.xml,200,70.713888
+1,Java,8,01.01a-INVOICE_uncefact.xml,200,110.153834
+1,Java,8,01.19a-INVOICE_ubl.xml,200,118.205374
+1,Java,8,01.02_comprehensive_test_uncefact.xml,200,134.458609
+1,Java,8,02.03a-INVOICE_ubl.xml,200,57.276230
+1,Java,8,02.06a-INVOICE_uncefact.xml,200,29.754174
+1,Java,8,01.02a-INVOICE_ubl.xml,200,56.381975
+1,Java,8,01.10a-INVOICE_ubl.xml,200,66.951794
+1,Java,8,01.03a-INVOICE_uncefact.xml,200,82.873388
+1,Java,8,02.02a-INVOICE_uncefact.xml,200,86.145186
+1,Java,8,02.01a-cvd_INVOICE_ubl.xml,200,68.634624
+1,Java,8,01.06_minimal_test_uncefact.xml,200,70.258472
+1,Java,8,01.05_minimal_test_ubl.xml,200,62.759682
+1,Java,8,01.09a-INVOICE_uncefact.xml,200,70.124721
+1,Java,8,01.03a-INVOICE_ubl.xml,200,67.084926
+1,Java,8,01.04a-INVOICE_uncefact.xml,200,79.691095
+1,Java,8,03.04a-INVOICE_uncefact.xml,200,113.076980
+1,Java,8,01.15a-INVOICE_ubl.xml,200,80.916185
+1,Java,8,02.01a-INVOICE_uncefact.xml,200,52.439054
+1,Java,8,01.02a-INVOICE_uncefact.xml,200,56.735432
+1,Java,8,03.04a-INVOICE_ubl.xml,200,91.180402
+1,Java,8,03.07a-INVOICE_ubl.xml,200,137.180079
+1,Java,8,03.02a-INVOICE_ubl.xml,200,56.923677
+1,Java,8,04.01a-INVOICE_ubl.xml,200,88.676428
+1,Java,8,01.05_minimal_test_uncefact.xml,200,60.930291
+1,Java,8,01.17a-INVOICE_ubl.xml,200,102.950542
+1,Java,8,01.07a-INVOICE_uncefact.xml,200,80.067068
+1,Java,8,01.01_comprehensive_test_ubl.xml,200,175.731787
+1,Java,8,02.04a-INVOICE_uncefact.xml,200,59.570972
+1,Java,8,02.03a-INVOICE_uncefact.xml,200,67.612646
+1,Java,8,01.03_comprehensive_test_ubl.xml,200,114.768240
+1,Java,8,01.04_comprehensive_test_uncefact.xml,200,100.577708
+1,Java,8,01.14a-INVOICE_ubl.xml,200,72.995890
+1,Java,8,01.06_minimal_test_ubl.xml,200,73.821643
+1,Java,8,01.02_comprehensive_test_ubl.xml,200,67.082273
+1,Java,8,01.09a-INVOICE_ubl.xml,200,67.776347
+1,Java,8,03.06a-INVOICE_uncefact.xml,200,105.092632
+1,Java,8,01.17a-INVOICE_uncefact.xml,200,97.047365
+1,Java,8,01.18a-INVOICE_uncefact.xml,200,110.227947
+1,Java,8,01.01a-INVOICE_ubl.xml,200,30.731467
+1,Java,8,01.13a-INVOICE_ubl.xml,200,81.879715
+1,Java,8,01.21a-INVOICE_uncefact.xml,200,82.859326
+1,Java,8,03.06a-INVOICE_ubl.xml,200,87.938742
+1,Java,8,01.05a-INVOICE_uncefact.xml,200,88.694844
+1,Java,8,01.20a-INVOICE_uncefact.xml,200,78.436077
+1,Java,8,01.12a-INVOICE_uncefact.xml,200,98.089408
+1,Java,8,01.13a-INVOICE_uncefact.xml,200,190.703525
+1,Java,8,01.07a-INVOICE_ubl.xml,200,97.174236
+1,Java,8,02.04a-INVOICE_ubl.xml,200,120.557534
+1,Java,8,01.20a-INVOICE_ubl.xml,200,36.185675
+1,Java,8,03.05a-INVOICE_uncefact.xml,200,88.689586
+1,Java,8,01.04_comprehensive_test_ubl.xml,200,125.915867
+1,Java,8,03.07a-INVOICE_uncefact.xml,200,127.227829
+1,Java,8,01.11a-INVOICE_ubl.xml,200,72.653446
+1,Java,8,03.01a-INVOICE_uncefact.xml,200,133.458741
+1,Java,8,03.01a-INVOICE_ubl.xml,200,179.253703
+1,Java,8,02.01a-INVOICE_ubl.xml,200,78.735326
+1,Java,8,03.05a-INVOICE_ubl.xml,200,46.666939
+1,Java,8,02.05a-INVOICE_ubl.xml,200,78.213387
+1,Java,8,01.10a-INVOICE_uncefact.xml,200,31.356974
+1,Java,8,01.11a-INVOICE_uncefact.xml,200,72.148715
+1,Java,8,01.08a-INVOICE_ubl.xml,200,82.112075
+1,Java,8,04.03a-INVOICE_ubl.xml,200,147.405473
+1,Java,8,01.06a-INVOICE_ubl.xml,200,79.341113
+1,Java,8,01.06a-INVOICE_uncefact.xml,200,65.902822
+1,Java,8,01.19a-INVOICE_uncefact.xml,200,95.110967
+1,Java,8,02.05a-INVOICE_uncefact.xml,200,201.796702
+1,Java,8,03.03a-INVOICE_ubl.xml,200,82.095032
+1,Java,8,05.01a-INVOICE_ubl.xml,200,86.248618
+1,Java,8,04.02a-INVOICE_ubl.xml,200,31.830707
+1,Java,8,01.04a-INVOICE_ubl.xml,200,63.441234
+1,Java,8,03.02a-INVOICE_uncefact.xml,200,71.169349
+1,Java,8,02.02a-INVOICE_ubl.xml,200,130.835441
+1,Java,8,01.01_comprehensive_test_uncefact.xml,200,107.200815
+1,Java,8,04.04a-INVOICE_ubl.xml,200,82.799863
+1,Java,8,01.08a-INVOICE_uncefact.xml,200,76.842774
+1,Java,8,01.21a-INVOICE_ubl.xml,200,85.870545
+1,Java,8,01.14a-INVOICE_uncefact.xml,200,106.277120
+1,Java,8,01.12a-INVOICE_ubl.xml,200,85.715646
+1,Java,8,03.03a-INVOICE_uncefact.xml,200,81.297416
+1,Go,1,01.01a-INVOICE_ubl.xml,200,81.986448
+1,Go,1,04.02a-INVOICE_ubl.xml,200,76.969620
+1,Go,1,02.06a-INVOICE_uncefact.xml,200,102.838047
+1,Go,1,01.20a-INVOICE_ubl.xml,200,78.647794
+1,Go,1,01.10a-INVOICE_uncefact.xml,200,75.653626
+1,Go,1,02.01a-INVOICE_uncefact.xml,200,139.423384
+1,Go,1,01.18a-INVOICE_ubl.xml,200,137.363108
+1,Go,1,02.04a-INVOICE_uncefact.xml,200,137.890955
+1,Go,1,01.02a-INVOICE_ubl.xml,200,95.819148
+1,Go,1,01.13a-INVOICE_ubl.xml,200,144.426731
+1,Go,1,01.04a-INVOICE_ubl.xml,200,74.923189
+1,Go,1,01.11a-INVOICE_uncefact.xml,200,81.261473
+1,Go,1,03.05a-INVOICE_uncefact.xml,200,106.335810
+1,Go,1,02.06a-INVOICE_ubl.xml,200,141.714504
+1,Go,1,01.02a-INVOICE_uncefact.xml,200,48.450415
+1,Go,1,02.03a-INVOICE_uncefact.xml,200,103.583382
+1,Go,1,01.10a-INVOICE_ubl.xml,200,65.177880
+1,Go,1,03.02a-INVOICE_uncefact.xml,200,138.130228
+1,Go,1,01.08a-INVOICE_ubl.xml,200,55.202215
+1,Go,1,01.03_comprehensive_test_uncefact.xml,200,157.314179
+1,Go,1,03.04a-INVOICE_ubl.xml,200,108.448994
+1,Go,1,01.21a-INVOICE_uncefact.xml,200,75.997035
+1,Go,1,01.04_comprehensive_test_ubl.xml,200,158.405292
+1,Go,1,01.03_comprehensive_test_ubl.xml,200,179.613717
+1,Go,1,01.03a-INVOICE_uncefact.xml,200,50.137738
+1,Go,1,02.02a-INVOICE_ubl.xml,200,78.653805
+1,Go,1,04.03a-INVOICE_ubl.xml,200,402.685338
+1,Go,1,03.06a-INVOICE_ubl.xml,200,62.982907
+1,Go,1,03.07a-INVOICE_ubl.xml,200,182.002087
+1,Go,1,02.02a-INVOICE_uncefact.xml,200,132.830222
+1,Go,1,01.15a-INVOICE_uncefact.xml,200,152.895717
+1,Go,1,01.04_comprehensive_test_uncefact.xml,200,97.284848
+1,Go,1,03.07a-INVOICE_uncefact.xml,200,221.745016
+1,Go,1,01.05a-INVOICE_uncefact.xml,200,104.431648
+1,Go,1,01.01_comprehensive_test_uncefact.xml,200,234.580701
+1,Go,1,04.05a-INVOICE_uncefact.xml,200,75.340725
+1,Go,1,02.01a-cvd_INVOICE_ubl.xml,200,204.865878
+1,Go,1,01.06a-INVOICE_ubl.xml,200,116.079495
+1,Go,1,03.02a-INVOICE_ubl.xml,200,102.649315
+1,Go,1,01.14a-INVOICE_ubl.xml,200,82.029271
+1,Go,1,01.20a-INVOICE_uncefact.xml,200,97.797646
+1,Go,1,01.11a-INVOICE_ubl.xml,200,80.930475
+1,Go,1,01.06_minimal_test_uncefact.xml,200,60.556805
+1,Go,1,04.01a-INVOICE_ubl.xml,200,169.633153
+1,Go,1,02.01a-cvd_INVOICE_uncefact.xml,200,220.336871
+1,Go,1,04.04a-INVOICE_ubl.xml,200,128.589748
+1,Go,1,01.06a-INVOICE_uncefact.xml,200,127.330376
+1,Go,1,01.06_minimal_test_ubl.xml,200,58.864755
+1,Go,1,01.12a-INVOICE_uncefact.xml,200,121.496951
+1,Go,1,03.01a-INVOICE_uncefact.xml,200,220.951493
+1,Go,1,01.05_minimal_test_ubl.xml,200,53.202383
+1,Go,1,01.05a-INVOICE_ubl.xml,200,85.890197
+1,Go,1,01.19a-INVOICE_uncefact.xml,200,83.911154
+1,Go,1,01.05_minimal_test_uncefact.xml,200,52.044707
+1,Go,1,01.08a-INVOICE_uncefact.xml,200,75.327524
+1,Go,1,01.02_comprehensive_test_ubl.xml,200,167.453677
+1,Go,1,01.09a-INVOICE_uncefact.xml,200,77.659288
+1,Go,1,01.01a-INVOICE_uncefact.xml,200,76.895996
+1,Go,1,01.17a-INVOICE_ubl.xml,200,74.881067
+1,Go,1,01.13a-INVOICE_uncefact.xml,200,177.920214
+1,Go,1,01.09a-INVOICE_ubl.xml,200,90.266351
+1,Go,1,01.21a-INVOICE_ubl.xml,200,83.192119
+1,Go,1,02.05a-INVOICE_uncefact.xml,200,336.510518
+1,Go,1,03.01a-INVOICE_ubl.xml,200,220.081363
+1,Go,1,01.03a-INVOICE_ubl.xml,200,83.869145
+1,Go,1,03.06a-INVOICE_uncefact.xml,200,105.572929
+1,Go,1,01.19a-INVOICE_ubl.xml,200,87.254393
+1,Go,1,01.07a-INVOICE_uncefact.xml,200,87.023302
+1,Go,1,01.14a-INVOICE_uncefact.xml,200,85.347228
+1,Go,1,01.04a-INVOICE_uncefact.xml,200,57.628133
+1,Go,1,01.01_comprehensive_test_ubl.xml,200,187.279100
+1,Go,1,01.17a-INVOICE_uncefact.xml,200,84.514370
+1,Go,1,01.07a-INVOICE_ubl.xml,200,60.449669
+1,Go,1,03.04a-INVOICE_uncefact.xml,200,169.843162
+1,Go,1,01.12a-INVOICE_ubl.xml,200,98.550997
+1,Go,1,01.02_comprehensive_test_uncefact.xml,200,188.501427
+1,Go,1,02.01a-INVOICE_ubl.xml,200,146.282235
+1,Go,1,03.03a-INVOICE_ubl.xml,200,109.821265
+1,Go,1,01.18a-INVOICE_uncefact.xml,200,105.644467
+1,Go,1,02.04a-INVOICE_ubl.xml,200,138.746472
+1,Go,1,03.03a-INVOICE_uncefact.xml,200,121.877894
+1,Go,1,03.05a-INVOICE_ubl.xml,200,96.101461
+1,Go,1,01.15a-INVOICE_ubl.xml,200,112.873386
+1,Go,1,05.01a-INVOICE_ubl.xml,200,83.467453
+1,Go,1,02.05a-INVOICE_ubl.xml,200,264.163687
+1,Go,1,02.03a-INVOICE_ubl.xml,200,140.727215
+1,Go,2,01.01a-INVOICE_ubl.xml,200,73.228056
+1,Go,2,02.06a-INVOICE_uncefact.xml,200,94.182839
+1,Go,2,02.01a-INVOICE_uncefact.xml,200,233.034398
+1,Go,2,02.04a-INVOICE_uncefact.xml,200,350.636322
+1,Go,2,01.04a-INVOICE_ubl.xml,200,130.799366
+1,Go,2,01.11a-INVOICE_uncefact.xml,200,135.003157
+1,Go,2,01.02a-INVOICE_uncefact.xml,200,66.458454
+1,Go,2,01.10a-INVOICE_ubl.xml,200,84.543055
+1,Go,2,03.02a-INVOICE_uncefact.xml,200,128.033613
+1,Go,2,03.04a-INVOICE_ubl.xml,200,164.340643
+1,Go,2,01.21a-INVOICE_uncefact.xml,200,83.967836
+1,Go,2,01.03_comprehensive_test_ubl.xml,200,213.392317
+1,Go,2,02.02a-INVOICE_ubl.xml,200,140.406121
+1,Go,2,03.06a-INVOICE_ubl.xml,200,107.659393
+1,Go,2,03.07a-INVOICE_ubl.xml,200,168.094766
+1,Go,2,02.02a-INVOICE_uncefact.xml,200,156.625325
+1,Go,2,01.04_comprehensive_test_uncefact.xml,200,209.288365
+1,Go,2,01.05a-INVOICE_uncefact.xml,200,92.342717
+1,Go,2,01.01_comprehensive_test_uncefact.xml,200,235.232672
+1,Go,2,01.06a-INVOICE_ubl.xml,200,114.546590
+1,Go,2,01.14a-INVOICE_ubl.xml,200,86.736085
+1,Go,2,01.20a-INVOICE_uncefact.xml,200,99.839398
+1,Go,2,01.06_minimal_test_uncefact.xml,200,78.633494
+1,Go,2,02.01a-cvd_INVOICE_uncefact.xml,200,208.623135
+1,Go,2,01.06_minimal_test_ubl.xml,200,66.916932
+1,Go,2,01.12a-INVOICE_uncefact.xml,200,117.521294
+1,Go,2,01.05_minimal_test_ubl.xml,200,61.690314
+1,Go,2,01.05a-INVOICE_ubl.xml,200,72.788530
+1,Go,2,01.19a-INVOICE_uncefact.xml,200,113.580927
+1,Go,2,01.08a-INVOICE_uncefact.xml,200,92.611564
+1,Go,2,01.09a-INVOICE_uncefact.xml,200,87.071364
+1,Go,2,01.01a-INVOICE_uncefact.xml,200,100.604117
+1,Go,2,01.13a-INVOICE_uncefact.xml,200,164.840240
+1,Go,2,02.05a-INVOICE_uncefact.xml,200,321.466876
+1,Go,2,01.19a-INVOICE_ubl.xml,200,88.437981
+1,Go,2,01.14a-INVOICE_uncefact.xml,200,98.321557
+1,Go,2,01.01_comprehensive_test_ubl.xml,200,224.692544
+1,Go,2,01.12a-INVOICE_ubl.xml,200,100.967360
+1,Go,2,01.02_comprehensive_test_uncefact.xml,200,202.147761
+1,Go,2,03.03a-INVOICE_ubl.xml,200,110.826915
+1,Go,2,02.04a-INVOICE_ubl.xml,200,161.167872
+1,Go,2,01.15a-INVOICE_ubl.xml,200,111.877603
+1,Go,2,02.05a-INVOICE_ubl.xml,200,293.875701
+1,Go,2,04.02a-INVOICE_ubl.xml,200,76.729442
+1,Go,2,01.20a-INVOICE_ubl.xml,200,85.258700
+1,Go,2,01.10a-INVOICE_uncefact.xml,200,80.712152
+1,Go,2,01.18a-INVOICE_ubl.xml,200,208.350738
+1,Go,2,01.02a-INVOICE_ubl.xml,200,180.575567
+1,Go,2,01.13a-INVOICE_ubl.xml,200,276.285250
+1,Go,2,03.05a-INVOICE_uncefact.xml,200,76.767913
+1,Go,2,02.06a-INVOICE_ubl.xml,200,81.934808
+1,Go,2,02.03a-INVOICE_uncefact.xml,200,148.037628
+1,Go,2,01.08a-INVOICE_ubl.xml,200,79.932369
+1,Go,2,01.03_comprehensive_test_uncefact.xml,200,199.108167
+1,Go,2,01.04_comprehensive_test_ubl.xml,200,199.136086
+1,Go,2,01.03a-INVOICE_uncefact.xml,200,102.370830
+1,Go,2,04.03a-INVOICE_ubl.xml,200,478.293021
+1,Go,2,01.15a-INVOICE_uncefact.xml,200,142.032296
+1,Go,2,03.07a-INVOICE_uncefact.xml,200,247.233016
+1,Go,2,04.05a-INVOICE_uncefact.xml,200,78.910847
+1,Go,2,02.01a-cvd_INVOICE_ubl.xml,200,221.716704
+1,Go,2,03.02a-INVOICE_ubl.xml,200,116.274239
+1,Go,2,01.11a-INVOICE_ubl.xml,200,98.893885
+1,Go,2,04.01a-INVOICE_ubl.xml,200,146.633896
+1,Go,2,04.04a-INVOICE_ubl.xml,200,119.288201
+1,Go,2,01.06a-INVOICE_uncefact.xml,200,135.624318
+1,Go,2,03.01a-INVOICE_uncefact.xml,200,283.581516
+1,Go,2,01.05_minimal_test_uncefact.xml,200,55.207642
+1,Go,2,01.02_comprehensive_test_ubl.xml,200,211.744948
+1,Go,2,01.17a-INVOICE_ubl.xml,200,70.720429
+1,Go,2,01.09a-INVOICE_ubl.xml,200,63.981895
+1,Go,2,01.21a-INVOICE_ubl.xml,200,82.877262
+1,Go,2,03.01a-INVOICE_ubl.xml,200,204.600352
+1,Go,2,01.03a-INVOICE_ubl.xml,200,85.115684
+1,Go,2,03.06a-INVOICE_uncefact.xml,200,104.241074
+1,Go,2,01.07a-INVOICE_uncefact.xml,200,89.104547
+1,Go,2,01.04a-INVOICE_uncefact.xml,200,54.509764
+1,Go,2,01.17a-INVOICE_uncefact.xml,200,85.533635
+1,Go,2,01.07a-INVOICE_ubl.xml,200,63.974227
+1,Go,2,03.04a-INVOICE_uncefact.xml,200,198.227820
+1,Go,2,02.01a-INVOICE_ubl.xml,200,155.818251
+1,Go,2,01.18a-INVOICE_uncefact.xml,200,113.748509
+1,Go,2,03.03a-INVOICE_uncefact.xml,200,135.694505
+1,Go,2,03.05a-INVOICE_ubl.xml,200,103.275878
+1,Go,2,05.01a-INVOICE_ubl.xml,200,92.070432
+1,Go,2,02.03a-INVOICE_ubl.xml,200,147.561640
+1,Go,4,01.20a-INVOICE_ubl.xml,200,91.582922
+1,Go,4,01.18a-INVOICE_ubl.xml,200,147.046067
+1,Go,4,01.13a-INVOICE_ubl.xml,200,175.352975
+1,Go,4,01.02a-INVOICE_uncefact.xml,200,77.124965
+1,Go,4,01.08a-INVOICE_ubl.xml,200,76.642046
+1,Go,4,03.04a-INVOICE_ubl.xml,200,205.859113
+1,Go,4,02.02a-INVOICE_ubl.xml,200,186.024806
+1,Go,4,02.02a-INVOICE_uncefact.xml,200,160.789666
+1,Go,4,03.07a-INVOICE_uncefact.xml,200,278.459308
+1,Go,4,02.01a-cvd_INVOICE_ubl.xml,200,259.764735
+1,Go,4,04.04a-INVOICE_ubl.xml,200,147.459557
+1,Go,4,01.06_minimal_test_ubl.xml,200,70.071625
+1,Go,4,01.05_minimal_test_ubl.xml,200,65.221855
+1,Go,4,01.19a-INVOICE_uncefact.xml,200,114.061296
+1,Go,4,01.02_comprehensive_test_ubl.xml,200,216.537770
+1,Go,4,02.05a-INVOICE_uncefact.xml,200,389.803854
+1,Go,4,03.04a-INVOICE_uncefact.xml,200,230.686760
+1,Go,4,01.18a-INVOICE_uncefact.xml,200,123.394553
+1,Go,4,03.05a-INVOICE_ubl.xml,200,113.728003
+1,Go,4,02.03a-INVOICE_ubl.xml,200,152.327227
+1,Go,4,02.06a-INVOICE_uncefact.xml,200,102.263498
+1,Go,4,02.04a-INVOICE_uncefact.xml,200,212.319821
+1,Go,4,03.05a-INVOICE_uncefact.xml,200,138.205864
+1,Go,4,01.10a-INVOICE_ubl.xml,200,89.744725
+1,Go,4,01.03_comprehensive_test_uncefact.xml,200,212.642754
+1,Go,4,01.03a-INVOICE_uncefact.xml,200,85.604015
+1,Go,4,03.06a-INVOICE_ubl.xml,200,141.193164
+1,Go,4,01.15a-INVOICE_uncefact.xml,200,137.789826
+1,Go,4,01.04_comprehensive_test_uncefact.xml,200,208.288295
+1,Go,4,04.05a-INVOICE_uncefact.xml,200,85.836373
+1,Go,4,03.02a-INVOICE_ubl.xml,200,134.237951
+1,Go,4,01.11a-INVOICE_ubl.xml,200,108.773495
+1,Go,4,02.01a-cvd_INVOICE_uncefact.xml,200,255.553502
+1,Go,4,01.05a-INVOICE_ubl.xml,200,123.588497
+1,Go,4,01.08a-INVOICE_uncefact.xml,200,82.445699
+1,Go,4,01.01a-INVOICE_uncefact.xml,200,93.692162
+1,Go,4,01.09a-INVOICE_ubl.xml,200,77.310562
+1,Go,4,03.01a-INVOICE_ubl.xml,200,251.743252
+1,Go,4,01.14a-INVOICE_uncefact.xml,200,104.731761
+1,Go,4,01.07a-INVOICE_ubl.xml,200,82.695371
+1,Go,4,01.02_comprehensive_test_uncefact.xml,200,222.058861
+1,Go,4,02.04a-INVOICE_ubl.xml,200,155.014380
+1,Go,4,02.05a-INVOICE_ubl.xml,200,311.099805
+1,Go,4,04.02a-INVOICE_ubl.xml,200,89.340894
+1,Go,4,02.01a-INVOICE_uncefact.xml,200,205.748303
+1,Go,4,01.11a-INVOICE_uncefact.xml,200,121.468990
+1,Go,4,02.03a-INVOICE_uncefact.xml,200,161.297949
+1,Go,4,01.21a-INVOICE_uncefact.xml,200,97.438632
+1,Go,4,01.03_comprehensive_test_ubl.xml,200,186.554535
+1,Go,4,03.07a-INVOICE_ubl.xml,200,285.795926
+1,Go,4,01.05a-INVOICE_uncefact.xml,200,118.509037
+1,Go,4,01.01_comprehensive_test_uncefact.xml,200,268.625216
+1,Go,4,01.20a-INVOICE_uncefact.xml,200,112.873686
+1,Go,4,04.01a-INVOICE_ubl.xml,200,197.202563
+1,Go,4,01.12a-INVOICE_uncefact.xml,200,151.672820
+1,Go,4,01.05_minimal_test_uncefact.xml,200,78.668634
+1,Go,4,01.09a-INVOICE_uncefact.xml,200,83.812121
+1,Go,4,01.17a-INVOICE_ubl.xml,200,108.633255
+1,Go,4,01.21a-INVOICE_ubl.xml,200,90.032331
+1,Go,4,01.03a-INVOICE_ubl.xml,200,87.129130
+1,Go,4,01.19a-INVOICE_ubl.xml,200,105.234970
+1,Go,4,01.04a-INVOICE_uncefact.xml,200,68.591775
+1,Go,4,01.17a-INVOICE_uncefact.xml,200,100.467853
+1,Go,4,01.12a-INVOICE_ubl.xml,200,134.620204
+1,Go,4,02.01a-INVOICE_ubl.xml,200,165.172246
+1,Go,4,01.15a-INVOICE_ubl.xml,200,119.236505
+1,Go,4,01.01a-INVOICE_ubl.xml,200,85.416099
+1,Go,4,01.10a-INVOICE_uncefact.xml,200,124.694124
+1,Go,4,01.02a-INVOICE_ubl.xml,200,83.539669
+1,Go,4,01.04a-INVOICE_ubl.xml,200,77.199699
+1,Go,4,02.06a-INVOICE_ubl.xml,200,117.203673
+1,Go,4,03.02a-INVOICE_uncefact.xml,200,136.747278
+1,Go,4,01.04_comprehensive_test_ubl.xml,200,205.253356
+1,Go,4,04.03a-INVOICE_ubl.xml,200,571.042269
+1,Go,4,01.06a-INVOICE_ubl.xml,200,132.608750
+1,Go,4,01.14a-INVOICE_ubl.xml,200,101.782591
+1,Go,4,01.06_minimal_test_uncefact.xml,200,69.006398
+1,Go,4,01.06a-INVOICE_uncefact.xml,200,154.210583
+1,Go,4,03.01a-INVOICE_uncefact.xml,200,330.939332
+1,Go,4,01.13a-INVOICE_uncefact.xml,200,199.273667
+1,Go,4,03.06a-INVOICE_uncefact.xml,200,126.227629
+1,Go,4,01.07a-INVOICE_uncefact.xml,200,79.882951
+1,Go,4,01.01_comprehensive_test_ubl.xml,200,269.513217
+1,Go,4,03.03a-INVOICE_ubl.xml,200,108.157580
+1,Go,4,03.03a-INVOICE_uncefact.xml,200,128.257183
+1,Go,4,05.01a-INVOICE_ubl.xml,200,99.735146
+1,Go,8,04.02a-INVOICE_ubl.xml,200,129.984305
+1,Go,8,01.11a-INVOICE_uncefact.xml,200,127.168194
+1,Go,8,01.08a-INVOICE_ubl.xml,200,120.658546
+1,Go,8,01.03a-INVOICE_uncefact.xml,200,114.629272
+1,Go,8,03.07a-INVOICE_ubl.xml,200,296.045066
+1,Go,8,03.02a-INVOICE_ubl.xml,200,145.360386
+1,Go,8,02.01a-cvd_INVOICE_uncefact.xml,200,281.164403
+1,Go,8,01.13a-INVOICE_uncefact.xml,200,232.773215
+1,Go,8,01.17a-INVOICE_uncefact.xml,200,124.879429
+1,Go,8,03.03a-INVOICE_ubl.xml,200,137.290989
+1,Go,8,03.05a-INVOICE_ubl.xml,200,138.391966
+1,Go,8,01.18a-INVOICE_ubl.xml,200,161.135060
+1,Go,8,02.06a-INVOICE_ubl.xml,200,167.296349
+1,Go,8,01.21a-INVOICE_uncefact.xml,200,116.010586
+1,Go,8,04.03a-INVOICE_ubl.xml,200,635.979901
+1,Go,8,01.05a-INVOICE_ubl.xml,200,126.285334
+1,Go,8,01.17a-INVOICE_ubl.xml,200,92.779753
+1,Go,8,03.01a-INVOICE_ubl.xml,200,273.149695
+1,Go,8,01.18a-INVOICE_uncefact.xml,200,148.174421
+1,Go,8,05.01a-INVOICE_ubl.xml,200,155.493356
+1,Go,8,02.01a-INVOICE_uncefact.xml,200,217.363254
+1,Go,8,01.02a-INVOICE_uncefact.xml,200,110.314590
+1,Go,8,03.04a-INVOICE_ubl.xml,200,208.208995
+1,Go,8,02.02a-INVOICE_uncefact.xml,200,205.764943
+1,Go,8,01.06a-INVOICE_ubl.xml,200,143.256956
+1,Go,8,01.11a-INVOICE_ubl.xml,200,124.856639
+1,Go,8,01.12a-INVOICE_uncefact.xml,200,110.827042
+1,Go,8,01.05_minimal_test_uncefact.xml,200,74.481203
+1,Go,8,01.01a-INVOICE_uncefact.xml,200,111.311057
+1,Go,8,01.03a-INVOICE_ubl.xml,200,94.657871
+1,Go,8,01.04a-INVOICE_uncefact.xml,200,97.777592
+1,Go,8,01.02_comprehensive_test_uncefact.xml,200,280.671732
+1,Go,8,01.01a-INVOICE_ubl.xml,200,124.852988
+1,Go,8,01.13a-INVOICE_ubl.xml,200,210.777470
+1,Go,8,01.04_comprehensive_test_ubl.xml,200,247.289825
+1,Go,8,03.07a-INVOICE_uncefact.xml,200,310.163162
+1,Go,8,01.06_minimal_test_uncefact.xml,200,74.486737
+1,Go,8,01.06_minimal_test_ubl.xml,200,74.094445
+1,Go,8,01.05_minimal_test_ubl.xml,200,75.854977
+1,Go,8,01.19a-INVOICE_uncefact.xml,200,110.627646
+1,Go,8,01.09a-INVOICE_ubl.xml,200,94.445874
+1,Go,8,03.06a-INVOICE_uncefact.xml,200,129.861083
+1,Go,8,03.04a-INVOICE_uncefact.xml,200,268.823102
+1,Go,8,01.15a-INVOICE_ubl.xml,200,140.010207
+1,Go,8,01.10a-INVOICE_uncefact.xml,200,119.551501
+1,Go,8,01.02a-INVOICE_ubl.xml,200,108.621575
+1,Go,8,02.03a-INVOICE_uncefact.xml,200,217.962258
+1,Go,8,03.06a-INVOICE_ubl.xml,200,137.368902
+1,Go,8,01.05a-INVOICE_uncefact.xml,200,154.952303
+1,Go,8,02.01a-cvd_INVOICE_ubl.xml,200,291.695720
+1,Go,8,03.01a-INVOICE_uncefact.xml,200,322.135140
+1,Go,8,01.14a-INVOICE_uncefact.xml,200,138.255805
+1,Go,8,01.12a-INVOICE_ubl.xml,200,138.303242
+1,Go,8,02.04a-INVOICE_ubl.xml,200,202.138432
+1,Go,8,02.06a-INVOICE_uncefact.xml,200,127.655650
+1,Go,8,01.04a-INVOICE_ubl.xml,200,101.476272
+1,Go,8,01.10a-INVOICE_ubl.xml,200,126.566343
+1,Go,8,01.03_comprehensive_test_ubl.xml,200,214.570256
+1,Go,8,01.15a-INVOICE_uncefact.xml,200,166.194327
+1,Go,8,04.05a-INVOICE_uncefact.xml,200,79.114511
+1,Go,8,01.14a-INVOICE_ubl.xml,200,92.060805
+1,Go,8,04.01a-INVOICE_ubl.xml,200,243.346786
+1,Go,8,01.09a-INVOICE_uncefact.xml,200,86.548973
+1,Go,8,02.05a-INVOICE_uncefact.xml,200,419.644926
+1,Go,8,03.03a-INVOICE_uncefact.xml,200,169.586402
+1,Go,8,01.20a-INVOICE_ubl.xml,200,130.059827
+1,Go,8,03.05a-INVOICE_uncefact.xml,200,194.996754
+1,Go,8,01.03_comprehensive_test_uncefact.xml,200,253.627874
+1,Go,8,01.04_comprehensive_test_uncefact.xml,200,245.312218
+1,Go,8,01.20a-INVOICE_uncefact.xml,200,124.229240
+1,Go,8,04.04a-INVOICE_ubl.xml,200,185.484112
+1,Go,8,01.02_comprehensive_test_ubl.xml,200,215.663612
+1,Go,8,01.07a-INVOICE_uncefact.xml,200,96.404691
+1,Go,8,01.01_comprehensive_test_ubl.xml,200,330.214954
+1,Go,8,02.03a-INVOICE_ubl.xml,200,171.885035
+1,Go,8,02.04a-INVOICE_uncefact.xml,200,245.307058
+1,Go,8,03.02a-INVOICE_uncefact.xml,200,196.856172
+1,Go,8,02.02a-INVOICE_ubl.xml,200,187.066844
+1,Go,8,01.01_comprehensive_test_uncefact.xml,200,319.320554
+1,Go,8,01.06a-INVOICE_uncefact.xml,200,182.492964
+1,Go,8,01.08a-INVOICE_uncefact.xml,200,98.196383
+1,Go,8,01.21a-INVOICE_ubl.xml,200,97.219722
+1,Go,8,01.19a-INVOICE_ubl.xml,200,120.683562
+1,Go,8,01.07a-INVOICE_ubl.xml,200,97.072229
+1,Go,8,02.01a-INVOICE_ubl.xml,200,194.688604
+1,Go,8,02.05a-INVOICE_ubl.xml,200,340.467771
+1,Java TCP_NODELAY,1,01.01a-INVOICE_ubl.xml,200,61.254813
+1,Java TCP_NODELAY,1,04.02a-INVOICE_ubl.xml,200,62.578405
+1,Java TCP_NODELAY,1,02.06a-INVOICE_uncefact.xml,200,154.630148
+1,Java TCP_NODELAY,1,01.20a-INVOICE_ubl.xml,200,85.890275
+1,Java TCP_NODELAY,1,01.10a-INVOICE_uncefact.xml,200,60.519758
+1,Java TCP_NODELAY,1,02.01a-INVOICE_uncefact.xml,200,64.040102
+1,Java TCP_NODELAY,1,01.18a-INVOICE_ubl.xml,200,38.577244
+1,Java TCP_NODELAY,1,02.04a-INVOICE_uncefact.xml,200,102.469522
+1,Java TCP_NODELAY,1,01.02a-INVOICE_ubl.xml,200,46.622264
+1,Java TCP_NODELAY,1,01.13a-INVOICE_ubl.xml,200,61.388836
+1,Java TCP_NODELAY,1,01.04a-INVOICE_ubl.xml,200,42.655567
+1,Java TCP_NODELAY,1,01.11a-INVOICE_uncefact.xml,200,57.989877
+1,Java TCP_NODELAY,1,03.05a-INVOICE_uncefact.xml,200,82.851446
+1,Java TCP_NODELAY,1,02.06a-INVOICE_ubl.xml,200,83.388480
+1,Java TCP_NODELAY,1,01.02a-INVOICE_uncefact.xml,200,28.503551
+1,Java TCP_NODELAY,1,02.03a-INVOICE_uncefact.xml,200,106.737893
+1,Java TCP_NODELAY,1,01.10a-INVOICE_ubl.xml,200,70.185657
+1,Java TCP_NODELAY,1,03.02a-INVOICE_uncefact.xml,200,97.986576
+1,Java TCP_NODELAY,1,01.08a-INVOICE_ubl.xml,200,49.099032
+1,Java TCP_NODELAY,1,01.03_comprehensive_test_uncefact.xml,200,115.340404
+1,Java TCP_NODELAY,1,03.04a-INVOICE_ubl.xml,200,105.894923
+1,Java TCP_NODELAY,1,01.21a-INVOICE_uncefact.xml,200,50.008887
+1,Java TCP_NODELAY,1,01.04_comprehensive_test_ubl.xml,200,112.204395
+1,Java TCP_NODELAY,1,01.03_comprehensive_test_ubl.xml,200,109.072616
+1,Java TCP_NODELAY,1,01.03a-INVOICE_uncefact.xml,200,60.063638
+1,Java TCP_NODELAY,1,02.02a-INVOICE_ubl.xml,200,113.506102
+1,Java TCP_NODELAY,1,04.03a-INVOICE_ubl.xml,200,183.299706
+1,Java TCP_NODELAY,1,03.06a-INVOICE_ubl.xml,200,54.546322
+1,Java TCP_NODELAY,1,03.07a-INVOICE_ubl.xml,200,88.236479
+1,Java TCP_NODELAY,1,02.02a-INVOICE_uncefact.xml,200,91.813829
+1,Java TCP_NODELAY,1,01.15a-INVOICE_uncefact.xml,200,89.967470
+1,Java TCP_NODELAY,1,01.04_comprehensive_test_uncefact.xml,200,98.389465
+1,Java TCP_NODELAY,1,03.07a-INVOICE_uncefact.xml,200,90.239611
+1,Java TCP_NODELAY,1,01.05a-INVOICE_uncefact.xml,200,74.939134
+1,Java TCP_NODELAY,1,01.01_comprehensive_test_uncefact.xml,200,169.961324
+1,Java TCP_NODELAY,1,04.05a-INVOICE_uncefact.xml,200,54.452203
+1,Java TCP_NODELAY,1,02.01a-cvd_INVOICE_ubl.xml,200,98.032263
+1,Java TCP_NODELAY,1,01.06a-INVOICE_ubl.xml,200,65.018259
+1,Java TCP_NODELAY,1,03.02a-INVOICE_ubl.xml,200,139.242398
+1,Java TCP_NODELAY,1,01.14a-INVOICE_ubl.xml,200,80.216382
+1,Java TCP_NODELAY,1,01.20a-INVOICE_uncefact.xml,200,125.628534
+1,Java TCP_NODELAY,1,01.11a-INVOICE_ubl.xml,200,60.461132
+1,Java TCP_NODELAY,1,01.06_minimal_test_uncefact.xml,200,35.731263
+1,Java TCP_NODELAY,1,04.01a-INVOICE_ubl.xml,200,60.861219
+1,Java TCP_NODELAY,1,02.01a-cvd_INVOICE_uncefact.xml,200,93.668328
+1,Java TCP_NODELAY,1,04.04a-INVOICE_ubl.xml,200,63.652305
+1,Java TCP_NODELAY,1,01.06a-INVOICE_uncefact.xml,200,60.508063
+1,Java TCP_NODELAY,1,01.06_minimal_test_ubl.xml,200,34.202312
+1,Java TCP_NODELAY,1,01.12a-INVOICE_uncefact.xml,200,25.196614
+1,Java TCP_NODELAY,1,03.01a-INVOICE_uncefact.xml,200,130.012103
+1,Java TCP_NODELAY,1,01.05_minimal_test_ubl.xml,200,32.689507
+1,Java TCP_NODELAY,1,01.05a-INVOICE_ubl.xml,200,58.894817
+1,Java TCP_NODELAY,1,01.19a-INVOICE_uncefact.xml,200,53.871180
+1,Java TCP_NODELAY,1,01.05_minimal_test_uncefact.xml,200,42.847119
+1,Java TCP_NODELAY,1,01.08a-INVOICE_uncefact.xml,200,38.531702
+1,Java TCP_NODELAY,1,01.02_comprehensive_test_ubl.xml,200,102.318456
+1,Java TCP_NODELAY,1,01.09a-INVOICE_uncefact.xml,200,41.407687
+1,Java TCP_NODELAY,1,01.01a-INVOICE_uncefact.xml,200,48.679489
+1,Java TCP_NODELAY,1,01.17a-INVOICE_ubl.xml,200,45.547781
+1,Java TCP_NODELAY,1,01.13a-INVOICE_uncefact.xml,200,91.725163
+1,Java TCP_NODELAY,1,01.09a-INVOICE_ubl.xml,200,42.530761
+1,Java TCP_NODELAY,1,01.21a-INVOICE_ubl.xml,200,40.468407
+1,Java TCP_NODELAY,1,02.05a-INVOICE_uncefact.xml,200,152.929233
+1,Java TCP_NODELAY,1,03.01a-INVOICE_ubl.xml,200,55.084754
+1,Java TCP_NODELAY,1,01.03a-INVOICE_ubl.xml,200,39.933818
+1,Java TCP_NODELAY,1,03.06a-INVOICE_uncefact.xml,200,46.727175
+1,Java TCP_NODELAY,1,01.19a-INVOICE_ubl.xml,200,37.196059
+1,Java TCP_NODELAY,1,01.07a-INVOICE_uncefact.xml,200,35.795621
+1,Java TCP_NODELAY,1,01.14a-INVOICE_uncefact.xml,200,44.219337
+1,Java TCP_NODELAY,1,01.04a-INVOICE_uncefact.xml,200,37.766227
+1,Java TCP_NODELAY,1,01.01_comprehensive_test_ubl.xml,200,109.200173
+1,Java TCP_NODELAY,1,01.17a-INVOICE_uncefact.xml,200,43.609390
+1,Java TCP_NODELAY,1,01.07a-INVOICE_ubl.xml,200,34.395350
+1,Java TCP_NODELAY,1,03.04a-INVOICE_uncefact.xml,200,82.392599
+1,Java TCP_NODELAY,1,01.12a-INVOICE_ubl.xml,200,37.755028
+1,Java TCP_NODELAY,1,01.02_comprehensive_test_uncefact.xml,200,80.236418
+1,Java TCP_NODELAY,1,02.01a-INVOICE_ubl.xml,200,61.640503
+1,Java TCP_NODELAY,1,03.03a-INVOICE_ubl.xml,200,24.081756
+1,Java TCP_NODELAY,1,01.18a-INVOICE_uncefact.xml,200,36.563687
+1,Java TCP_NODELAY,1,02.04a-INVOICE_ubl.xml,200,65.788041
+1,Java TCP_NODELAY,1,03.03a-INVOICE_uncefact.xml,200,84.204966
+1,Java TCP_NODELAY,1,03.05a-INVOICE_ubl.xml,200,48.850501
+1,Java TCP_NODELAY,1,01.15a-INVOICE_ubl.xml,200,69.683585
+1,Java TCP_NODELAY,1,05.01a-INVOICE_ubl.xml,200,47.395514
+1,Java TCP_NODELAY,1,02.05a-INVOICE_ubl.xml,200,96.683742
+1,Java TCP_NODELAY,1,02.03a-INVOICE_ubl.xml,200,67.796980
+1,Java TCP_NODELAY,2,04.02a-INVOICE_ubl.xml,200,39.273963
+1,Java TCP_NODELAY,2,01.20a-INVOICE_ubl.xml,200,34.513885
+1,Java TCP_NODELAY,2,01.10a-INVOICE_uncefact.xml,200,35.592731
+1,Java TCP_NODELAY,2,01.18a-INVOICE_ubl.xml,200,42.923964
+1,Java TCP_NODELAY,2,02.04a-INVOICE_uncefact.xml,200,55.123699
+1,Java TCP_NODELAY,2,01.04a-INVOICE_ubl.xml,200,33.876460
+1,Java TCP_NODELAY,2,03.05a-INVOICE_uncefact.xml,200,59.411674
+1,Java TCP_NODELAY,2,01.02a-INVOICE_uncefact.xml,200,31.443864
+1,Java TCP_NODELAY,2,02.03a-INVOICE_uncefact.xml,200,64.259258
+1,Java TCP_NODELAY,2,01.08a-INVOICE_ubl.xml,200,34.966746
+1,Java TCP_NODELAY,2,01.03_comprehensive_test_uncefact.xml,200,73.552032
+1,Java TCP_NODELAY,2,01.04_comprehensive_test_ubl.xml,200,70.342114
+1,Java TCP_NODELAY,2,01.03a-INVOICE_uncefact.xml,200,32.202340
+1,Java TCP_NODELAY,2,04.03a-INVOICE_ubl.xml,200,158.407431
+1,Java TCP_NODELAY,2,02.02a-INVOICE_uncefact.xml,200,59.923388
+1,Java TCP_NODELAY,2,01.15a-INVOICE_uncefact.xml,200,68.095705
+1,Java TCP_NODELAY,2,03.07a-INVOICE_uncefact.xml,200,103.627275
+1,Java TCP_NODELAY,2,04.05a-INVOICE_uncefact.xml,200,43.893204
+1,Java TCP_NODELAY,2,02.01a-cvd_INVOICE_ubl.xml,200,79.808717
+1,Java TCP_NODELAY,2,01.14a-INVOICE_ubl.xml,200,40.860982
+1,Java TCP_NODELAY,2,01.20a-INVOICE_uncefact.xml,200,36.601924
+1,Java TCP_NODELAY,2,01.06_minimal_test_uncefact.xml,200,28.399932
+1,Java TCP_NODELAY,2,02.01a-cvd_INVOICE_uncefact.xml,200,63.071892
+1,Java TCP_NODELAY,2,01.06a-INVOICE_uncefact.xml,200,50.342793
+1,Java TCP_NODELAY,2,03.01a-INVOICE_uncefact.xml,200,102.153065
+1,Java TCP_NODELAY,2,01.05_minimal_test_uncefact.xml,200,29.121390
+1,Java TCP_NODELAY,2,01.02_comprehensive_test_ubl.xml,200,48.132004
+1,Java TCP_NODELAY,2,01.01a-INVOICE_uncefact.xml,200,37.990804
+1,Java TCP_NODELAY,2,01.13a-INVOICE_uncefact.xml,200,54.438244
+1,Java TCP_NODELAY,2,02.05a-INVOICE_uncefact.xml,200,146.901406
+1,Java TCP_NODELAY,2,03.06a-INVOICE_uncefact.xml,200,41.327960
+1,Java TCP_NODELAY,2,01.07a-INVOICE_uncefact.xml,200,41.399237
+1,Java TCP_NODELAY,2,01.04a-INVOICE_uncefact.xml,200,30.307148
+1,Java TCP_NODELAY,2,01.17a-INVOICE_uncefact.xml,200,36.119105
+1,Java TCP_NODELAY,2,01.07a-INVOICE_ubl.xml,200,33.282467
+1,Java TCP_NODELAY,2,03.04a-INVOICE_uncefact.xml,200,79.752192
+1,Java TCP_NODELAY,2,02.01a-INVOICE_ubl.xml,200,65.526359
+1,Java TCP_NODELAY,2,01.18a-INVOICE_uncefact.xml,200,39.433025
+1,Java TCP_NODELAY,2,03.03a-INVOICE_uncefact.xml,200,76.968365
+1,Java TCP_NODELAY,2,01.15a-INVOICE_ubl.xml,200,66.231684
+1,Java TCP_NODELAY,2,02.03a-INVOICE_ubl.xml,200,70.344951
+1,Java TCP_NODELAY,2,01.01a-INVOICE_ubl.xml,200,37.658330
+1,Java TCP_NODELAY,2,02.06a-INVOICE_uncefact.xml,200,51.936343
+1,Java TCP_NODELAY,2,02.01a-INVOICE_uncefact.xml,200,69.440601
+1,Java TCP_NODELAY,2,01.02a-INVOICE_ubl.xml,200,32.276006
+1,Java TCP_NODELAY,2,01.13a-INVOICE_ubl.xml,200,48.913564
+1,Java TCP_NODELAY,2,01.11a-INVOICE_uncefact.xml,200,38.879664
+1,Java TCP_NODELAY,2,02.06a-INVOICE_ubl.xml,200,55.186621
+1,Java TCP_NODELAY,2,01.10a-INVOICE_ubl.xml,200,34.995675
+1,Java TCP_NODELAY,2,03.02a-INVOICE_uncefact.xml,200,63.246728
+1,Java TCP_NODELAY,2,03.04a-INVOICE_ubl.xml,200,70.306791
+1,Java TCP_NODELAY,2,01.21a-INVOICE_uncefact.xml,200,32.910677
+1,Java TCP_NODELAY,2,01.03_comprehensive_test_ubl.xml,200,70.311916
+1,Java TCP_NODELAY,2,02.02a-INVOICE_ubl.xml,200,58.375977
+1,Java TCP_NODELAY,2,03.06a-INVOICE_ubl.xml,200,80.831652
+1,Java TCP_NODELAY,2,03.07a-INVOICE_ubl.xml,200,93.182673
+1,Java TCP_NODELAY,2,01.04_comprehensive_test_uncefact.xml,200,82.349959
+1,Java TCP_NODELAY,2,01.05a-INVOICE_uncefact.xml,200,41.805889
+1,Java TCP_NODELAY,2,01.01_comprehensive_test_uncefact.xml,200,104.003643
+1,Java TCP_NODELAY,2,01.06a-INVOICE_ubl.xml,200,46.477889
+1,Java TCP_NODELAY,2,03.02a-INVOICE_ubl.xml,200,57.864302
+1,Java TCP_NODELAY,2,01.11a-INVOICE_ubl.xml,200,34.923927
+1,Java TCP_NODELAY,2,04.01a-INVOICE_ubl.xml,200,49.609251
+1,Java TCP_NODELAY,2,04.04a-INVOICE_ubl.xml,200,43.357755
+1,Java TCP_NODELAY,2,01.06_minimal_test_ubl.xml,200,29.347907
+1,Java TCP_NODELAY,2,01.12a-INVOICE_uncefact.xml,200,39.861230
+1,Java TCP_NODELAY,2,01.05_minimal_test_ubl.xml,200,26.340297
+1,Java TCP_NODELAY,2,01.05a-INVOICE_ubl.xml,200,33.645346
+1,Java TCP_NODELAY,2,01.19a-INVOICE_uncefact.xml,200,34.572372
+1,Java TCP_NODELAY,2,01.08a-INVOICE_uncefact.xml,200,28.794941
+1,Java TCP_NODELAY,2,01.09a-INVOICE_uncefact.xml,200,36.463526
+1,Java TCP_NODELAY,2,01.17a-INVOICE_ubl.xml,200,34.394678
+1,Java TCP_NODELAY,2,01.09a-INVOICE_ubl.xml,200,32.572367
+1,Java TCP_NODELAY,2,01.21a-INVOICE_ubl.xml,200,34.949549
+1,Java TCP_NODELAY,2,03.01a-INVOICE_ubl.xml,200,111.430931
+1,Java TCP_NODELAY,2,01.03a-INVOICE_ubl.xml,200,33.794372
+1,Java TCP_NODELAY,2,01.19a-INVOICE_ubl.xml,200,41.098251
+1,Java TCP_NODELAY,2,01.14a-INVOICE_uncefact.xml,200,40.741476
+1,Java TCP_NODELAY,2,01.01_comprehensive_test_ubl.xml,200,88.872708
+1,Java TCP_NODELAY,2,01.12a-INVOICE_ubl.xml,200,38.483286
+1,Java TCP_NODELAY,2,01.02_comprehensive_test_uncefact.xml,200,71.988815
+1,Java TCP_NODELAY,2,03.03a-INVOICE_ubl.xml,200,35.922655
+1,Java TCP_NODELAY,2,02.04a-INVOICE_ubl.xml,200,62.748149
+1,Java TCP_NODELAY,2,03.05a-INVOICE_ubl.xml,200,53.857242
+1,Java TCP_NODELAY,2,05.01a-INVOICE_ubl.xml,200,57.347061
+1,Java TCP_NODELAY,2,02.05a-INVOICE_ubl.xml,200,98.087976
+1,Java TCP_NODELAY,4,04.02a-INVOICE_ubl.xml,200,34.153833
+1,Java TCP_NODELAY,4,02.01a-INVOICE_uncefact.xml,200,58.364480
+1,Java TCP_NODELAY,4,03.05a-INVOICE_uncefact.xml,200,84.410584
+1,Java TCP_NODELAY,4,03.02a-INVOICE_uncefact.xml,200,63.332784
+1,Java TCP_NODELAY,4,01.04_comprehensive_test_ubl.xml,200,113.657282
+1,Java TCP_NODELAY,4,04.03a-INVOICE_ubl.xml,200,118.196808
+1,Java TCP_NODELAY,4,03.07a-INVOICE_uncefact.xml,200,101.118787
+1,Java TCP_NODELAY,4,03.02a-INVOICE_ubl.xml,200,58.136006
+1,Java TCP_NODELAY,4,04.01a-INVOICE_ubl.xml,200,48.792281
+1,Java TCP_NODELAY,4,03.01a-INVOICE_uncefact.xml,200,83.921068
+1,Java TCP_NODELAY,4,01.17a-INVOICE_ubl.xml,200,34.267413
+1,Java TCP_NODELAY,4,01.21a-INVOICE_ubl.xml,200,101.690006
+1,Java TCP_NODELAY,4,03.06a-INVOICE_uncefact.xml,200,61.935540
+1,Java TCP_NODELAY,4,01.19a-INVOICE_ubl.xml,200,51.963621
+1,Java TCP_NODELAY,4,01.01_comprehensive_test_ubl.xml,200,80.117986
+1,Java TCP_NODELAY,4,02.01a-INVOICE_ubl.xml,200,47.309237
+1,Java TCP_NODELAY,4,02.04a-INVOICE_ubl.xml,200,114.574389
+1,Java TCP_NODELAY,4,02.06a-INVOICE_uncefact.xml,200,51.670073
+1,Java TCP_NODELAY,4,02.04a-INVOICE_uncefact.xml,200,34.402564
+1,Java TCP_NODELAY,4,01.04a-INVOICE_ubl.xml,200,59.451746
+1,Java TCP_NODELAY,4,01.02a-INVOICE_uncefact.xml,200,28.738283
+1,Java TCP_NODELAY,4,01.10a-INVOICE_ubl.xml,200,30.035806
+1,Java TCP_NODELAY,4,01.03_comprehensive_test_uncefact.xml,200,105.103983
+1,Java TCP_NODELAY,4,01.03a-INVOICE_uncefact.xml,200,75.988669
+1,Java TCP_NODELAY,4,03.06a-INVOICE_ubl.xml,200,74.156616
+1,Java TCP_NODELAY,4,01.15a-INVOICE_uncefact.xml,200,52.781802
+1,Java TCP_NODELAY,4,01.05a-INVOICE_uncefact.xml,200,29.672850
+1,Java TCP_NODELAY,4,02.01a-cvd_INVOICE_ubl.xml,200,46.617173
+1,Java TCP_NODELAY,4,01.14a-INVOICE_ubl.xml,200,22.699838
+1,Java TCP_NODELAY,4,01.11a-INVOICE_ubl.xml,200,26.498880
+1,Java TCP_NODELAY,4,04.04a-INVOICE_ubl.xml,200,38.117258
+1,Java TCP_NODELAY,4,01.12a-INVOICE_uncefact.xml,200,30.495634
+1,Java TCP_NODELAY,4,01.19a-INVOICE_uncefact.xml,200,34.253513
+1,Java TCP_NODELAY,4,01.09a-INVOICE_uncefact.xml,200,26.159901
+1,Java TCP_NODELAY,4,01.13a-INVOICE_uncefact.xml,200,108.839471
+1,Java TCP_NODELAY,4,03.01a-INVOICE_ubl.xml,200,141.889672
+1,Java TCP_NODELAY,4,01.17a-INVOICE_uncefact.xml,200,49.806969
+1,Java TCP_NODELAY,4,01.02_comprehensive_test_uncefact.xml,200,65.258708
+1,Java TCP_NODELAY,4,03.03a-INVOICE_ubl.xml,200,31.114000
+1,Java TCP_NODELAY,4,03.05a-INVOICE_ubl.xml,200,47.804252
+1,Java TCP_NODELAY,4,02.03a-INVOICE_ubl.xml,200,83.489882
+1,Java TCP_NODELAY,4,01.01a-INVOICE_ubl.xml,200,33.841493
+1,Java TCP_NODELAY,4,01.10a-INVOICE_uncefact.xml,200,30.135783
+1,Java TCP_NODELAY,4,01.02a-INVOICE_ubl.xml,200,26.053956
+1,Java TCP_NODELAY,4,01.11a-INVOICE_uncefact.xml,200,65.256625
+1,Java TCP_NODELAY,4,02.03a-INVOICE_uncefact.xml,200,54.928808
+1,Java TCP_NODELAY,4,03.04a-INVOICE_ubl.xml,200,106.618152
+1,Java TCP_NODELAY,4,02.02a-INVOICE_ubl.xml,200,83.931563
+1,Java TCP_NODELAY,4,02.02a-INVOICE_uncefact.xml,200,71.064617
+1,Java TCP_NODELAY,4,01.04_comprehensive_test_uncefact.xml,200,65.411650
+1,Java TCP_NODELAY,4,01.01_comprehensive_test_uncefact.xml,200,113.088679
+1,Java TCP_NODELAY,4,01.06a-INVOICE_uncefact.xml,200,23.378110
+1,Java TCP_NODELAY,4,01.06_minimal_test_ubl.xml,200,25.630666
+1,Java TCP_NODELAY,4,01.05a-INVOICE_ubl.xml,200,29.478813
+1,Java TCP_NODELAY,4,01.08a-INVOICE_uncefact.xml,200,28.889656
+1,Java TCP_NODELAY,4,01.01a-INVOICE_uncefact.xml,200,32.407001
+1,Java TCP_NODELAY,4,01.09a-INVOICE_ubl.xml,200,108.264680
+1,Java TCP_NODELAY,4,01.03a-INVOICE_ubl.xml,200,81.782435
+1,Java TCP_NODELAY,4,01.07a-INVOICE_uncefact.xml,200,23.549676
+1,Java TCP_NODELAY,4,01.04a-INVOICE_uncefact.xml,200,33.984026
+1,Java TCP_NODELAY,4,01.07a-INVOICE_ubl.xml,200,28.325703
+1,Java TCP_NODELAY,4,01.12a-INVOICE_ubl.xml,200,68.843282
+1,Java TCP_NODELAY,4,01.18a-INVOICE_uncefact.xml,200,30.020384
+1,Java TCP_NODELAY,4,01.15a-INVOICE_ubl.xml,200,72.641491
+1,Java TCP_NODELAY,4,01.20a-INVOICE_ubl.xml,200,34.440551
+1,Java TCP_NODELAY,4,01.18a-INVOICE_ubl.xml,200,32.803174
+1,Java TCP_NODELAY,4,01.13a-INVOICE_ubl.xml,200,77.161131
+1,Java TCP_NODELAY,4,02.06a-INVOICE_ubl.xml,200,51.626175
+1,Java TCP_NODELAY,4,01.08a-INVOICE_ubl.xml,200,34.931879
+1,Java TCP_NODELAY,4,01.21a-INVOICE_uncefact.xml,200,52.635078
+1,Java TCP_NODELAY,4,01.03_comprehensive_test_ubl.xml,200,109.696206
+1,Java TCP_NODELAY,4,03.07a-INVOICE_ubl.xml,200,147.467985
+1,Java TCP_NODELAY,4,04.05a-INVOICE_uncefact.xml,200,25.509738
+1,Java TCP_NODELAY,4,01.06a-INVOICE_ubl.xml,200,30.471122
+1,Java TCP_NODELAY,4,01.20a-INVOICE_uncefact.xml,200,20.575240
+1,Java TCP_NODELAY,4,01.06_minimal_test_uncefact.xml,200,19.267455
+1,Java TCP_NODELAY,4,02.01a-cvd_INVOICE_uncefact.xml,200,59.040816
+1,Java TCP_NODELAY,4,01.05_minimal_test_ubl.xml,200,25.061822
+1,Java TCP_NODELAY,4,01.05_minimal_test_uncefact.xml,200,18.583781
+1,Java TCP_NODELAY,4,01.02_comprehensive_test_ubl.xml,200,134.706520
+1,Java TCP_NODELAY,4,02.05a-INVOICE_uncefact.xml,200,123.473737
+1,Java TCP_NODELAY,4,01.14a-INVOICE_uncefact.xml,200,43.396161
+1,Java TCP_NODELAY,4,03.04a-INVOICE_uncefact.xml,200,100.216248
+1,Java TCP_NODELAY,4,03.03a-INVOICE_uncefact.xml,200,32.254801
+1,Java TCP_NODELAY,4,05.01a-INVOICE_ubl.xml,200,33.985145
+1,Java TCP_NODELAY,4,02.05a-INVOICE_ubl.xml,200,150.051656
+1,Java TCP_NODELAY,8,01.18a-INVOICE_ubl.xml,200,21.670766
+1,Java TCP_NODELAY,8,01.04a-INVOICE_ubl.xml,200,16.105579
+1,Java TCP_NODELAY,8,01.10a-INVOICE_ubl.xml,200,18.143389
+1,Java TCP_NODELAY,8,01.04_comprehensive_test_ubl.xml,200,72.339827
+1,Java TCP_NODELAY,8,01.04_comprehensive_test_uncefact.xml,200,49.812508
+1,Java TCP_NODELAY,8,01.20a-INVOICE_uncefact.xml,200,27.280409
+1,Java TCP_NODELAY,8,01.06_minimal_test_ubl.xml,200,16.265684
+1,Java TCP_NODELAY,8,01.05a-INVOICE_ubl.xml,200,20.132257
+1,Java TCP_NODELAY,8,01.17a-INVOICE_ubl.xml,200,26.846118
+1,Java TCP_NODELAY,8,03.06a-INVOICE_uncefact.xml,200,38.302680
+1,Java TCP_NODELAY,8,01.17a-INVOICE_uncefact.xml,200,32.865511
+1,Java TCP_NODELAY,8,03.03a-INVOICE_uncefact.xml,200,119.911917
+1,Java TCP_NODELAY,8,04.02a-INVOICE_ubl.xml,200,23.018363
+1,Java TCP_NODELAY,8,01.11a-INVOICE_uncefact.xml,200,16.831303
+1,Java TCP_NODELAY,8,03.02a-INVOICE_uncefact.xml,200,30.642918
+1,Java TCP_NODELAY,8,02.02a-INVOICE_ubl.xml,200,63.813479
+1,Java TCP_NODELAY,8,01.05a-INVOICE_uncefact.xml,200,24.483621
+1,Java TCP_NODELAY,8,01.06a-INVOICE_ubl.xml,200,26.619803
+1,Java TCP_NODELAY,8,01.11a-INVOICE_ubl.xml,200,23.402618
+1,Java TCP_NODELAY,8,03.01a-INVOICE_uncefact.xml,200,74.836356
+1,Java TCP_NODELAY,8,01.07a-INVOICE_uncefact.xml,200,34.217376
+1,Java TCP_NODELAY,8,01.02_comprehensive_test_uncefact.xml,200,83.434698
+1,Java TCP_NODELAY,8,02.05a-INVOICE_ubl.xml,200,85.609791
+1,Java TCP_NODELAY,8,01.01a-INVOICE_ubl.xml,200,19.946647
+1,Java TCP_NODELAY,8,01.02a-INVOICE_ubl.xml,200,16.109465
+1,Java TCP_NODELAY,8,02.03a-INVOICE_uncefact.xml,200,32.057141
+1,Java TCP_NODELAY,8,01.03a-INVOICE_uncefact.xml,200,19.125227
+1,Java TCP_NODELAY,8,03.07a-INVOICE_ubl.xml,200,82.125191
+1,Java TCP_NODELAY,8,01.14a-INVOICE_ubl.xml,200,20.779186
+1,Java TCP_NODELAY,8,04.01a-INVOICE_ubl.xml,200,33.464933
+1,Java TCP_NODELAY,8,01.19a-INVOICE_uncefact.xml,200,21.150654
+1,Java TCP_NODELAY,8,01.13a-INVOICE_uncefact.xml,200,30.417748
+1,Java TCP_NODELAY,8,01.19a-INVOICE_ubl.xml,200,18.629412
+1,Java TCP_NODELAY,8,01.04a-INVOICE_uncefact.xml,200,15.355461
+1,Java TCP_NODELAY,8,01.07a-INVOICE_ubl.xml,200,16.852138
+1,Java TCP_NODELAY,8,03.03a-INVOICE_ubl.xml,200,63.942044
+1,Java TCP_NODELAY,8,03.05a-INVOICE_ubl.xml,200,70.710268
+1,Java TCP_NODELAY,8,02.04a-INVOICE_uncefact.xml,200,30.589024
+1,Java TCP_NODELAY,8,01.02a-INVOICE_uncefact.xml,200,15.164456
+1,Java TCP_NODELAY,8,01.03_comprehensive_test_uncefact.xml,200,42.549441
+1,Java TCP_NODELAY,8,01.15a-INVOICE_uncefact.xml,200,58.917703
+1,Java TCP_NODELAY,8,02.01a-cvd_INVOICE_ubl.xml,200,40.807128
+1,Java TCP_NODELAY,8,01.06_minimal_test_uncefact.xml,200,18.037634
+1,Java TCP_NODELAY,8,01.12a-INVOICE_uncefact.xml,200,37.665854
+1,Java TCP_NODELAY,8,01.09a-INVOICE_ubl.xml,200,18.231819
+1,Java TCP_NODELAY,8,01.03a-INVOICE_ubl.xml,200,22.989868
+1,Java TCP_NODELAY,8,01.14a-INVOICE_uncefact.xml,200,33.454591
+1,Java TCP_NODELAY,8,02.01a-INVOICE_ubl.xml,200,83.279172
+1,Java TCP_NODELAY,8,02.03a-INVOICE_ubl.xml,200,49.097587
+1,Java TCP_NODELAY,8,02.01a-INVOICE_uncefact.xml,200,55.558743
+1,Java TCP_NODELAY,8,01.21a-INVOICE_uncefact.xml,200,27.880452
+1,Java TCP_NODELAY,8,03.06a-INVOICE_ubl.xml,200,55.799908
+1,Java TCP_NODELAY,8,01.01_comprehensive_test_uncefact.xml,200,94.088661
+1,Java TCP_NODELAY,8,01.02_comprehensive_test_ubl.xml,200,82.390850
+1,Java TCP_NODELAY,8,03.04a-INVOICE_uncefact.xml,200,83.502508
+1,Java TCP_NODELAY,8,01.15a-INVOICE_ubl.xml,200,62.829409
+1,Java TCP_NODELAY,8,01.10a-INVOICE_uncefact.xml,200,19.630994
+1,Java TCP_NODELAY,8,01.13a-INVOICE_ubl.xml,200,23.068723
+1,Java TCP_NODELAY,8,01.08a-INVOICE_ubl.xml,200,16.242424
+1,Java TCP_NODELAY,8,01.03_comprehensive_test_ubl.xml,200,70.222157
+1,Java TCP_NODELAY,8,03.07a-INVOICE_uncefact.xml,200,72.391286
+1,Java TCP_NODELAY,8,01.06a-INVOICE_uncefact.xml,200,30.499178
+1,Java TCP_NODELAY,8,01.08a-INVOICE_uncefact.xml,200,24.194990
+1,Java TCP_NODELAY,8,01.21a-INVOICE_ubl.xml,200,38.982278
+1,Java TCP_NODELAY,8,01.01_comprehensive_test_ubl.xml,200,129.180736
+1,Java TCP_NODELAY,8,02.06a-INVOICE_uncefact.xml,200,26.514354
+1,Java TCP_NODELAY,8,03.05a-INVOICE_uncefact.xml,200,26.625988
+1,Java TCP_NODELAY,8,03.04a-INVOICE_ubl.xml,200,34.766772
+1,Java TCP_NODELAY,8,02.02a-INVOICE_uncefact.xml,200,57.297125
+1,Java TCP_NODELAY,8,04.05a-INVOICE_uncefact.xml,200,18.497760
+1,Java TCP_NODELAY,8,03.02a-INVOICE_ubl.xml,200,30.167892
+1,Java TCP_NODELAY,8,02.01a-cvd_INVOICE_uncefact.xml,200,32.489400
+1,Java TCP_NODELAY,8,01.05_minimal_test_uncefact.xml,200,13.916626
+1,Java TCP_NODELAY,8,01.01a-INVOICE_uncefact.xml,200,18.108622
+1,Java TCP_NODELAY,8,02.05a-INVOICE_uncefact.xml,200,71.217908
+1,Java TCP_NODELAY,8,01.18a-INVOICE_uncefact.xml,200,70.748177
+1,Java TCP_NODELAY,8,05.01a-INVOICE_ubl.xml,200,37.228019
+1,Java TCP_NODELAY,8,01.20a-INVOICE_ubl.xml,200,27.277485
+1,Java TCP_NODELAY,8,02.06a-INVOICE_ubl.xml,200,45.724370
+1,Java TCP_NODELAY,8,04.03a-INVOICE_ubl.xml,200,124.138233
+1,Java TCP_NODELAY,8,04.04a-INVOICE_ubl.xml,200,19.783477
+1,Java TCP_NODELAY,8,01.05_minimal_test_ubl.xml,200,18.933136
+1,Java TCP_NODELAY,8,01.09a-INVOICE_uncefact.xml,200,26.711180
+1,Java TCP_NODELAY,8,03.01a-INVOICE_ubl.xml,200,54.343371
+1,Java TCP_NODELAY,8,01.12a-INVOICE_ubl.xml,200,21.433986
+1,Java TCP_NODELAY,8,02.04a-INVOICE_ubl.xml,200,88.441899
+2,Go,8,01.06_minimal_test_ubl.xml,200,112.876548
+2,Go,8,01.06_minimal_test_uncefact.xml,200,108.010777
+2,Go,8,02.01a-cvd_INVOICE_uncefact.xml,200,306.550647
+2,Go,8,02.05a-INVOICE_ubl.xml,200,383.090124
+2,Go,8,01.21a-INVOICE_uncefact.xml,200,85.422948
+2,Go,8,01.17a-INVOICE_ubl.xml,200,123.883868
+2,Go,8,02.01a-INVOICE_uncefact.xml,200,158.438548
+2,Go,8,01.19a-INVOICE_uncefact.xml,200,94.503956
+2,Go,8,04.01a-INVOICE_ubl.xml,200,209.861217
+2,Go,8,03.04a-INVOICE_ubl.xml,200,201.117681
+2,Go,8,04.05a-INVOICE_uncefact.xml,200,140.361414
+2,Go,8,05.01a-INVOICE_ubl.xml,200,128.866635
+2,Go,8,03.02a-INVOICE_ubl.xml,200,127.059012
+2,Go,8,01.05_minimal_test_uncefact.xml,200,53.847830
+2,Go,8,01.17a-INVOICE_uncefact.xml,200,85.942847
+2,Go,8,02.05a-INVOICE_uncefact.xml,200,514.378178
+2,Go,8,01.05a-INVOICE_uncefact.xml,200,136.737189
+2,Go,8,02.06a-INVOICE_uncefact.xml,200,91.926825
+2,Go,8,01.05a-INVOICE_ubl.xml,200,95.257879
+2,Go,8,02.06a-INVOICE_ubl.xml,200,109.484915
+2,Go,8,01.04a-INVOICE_uncefact.xml,200,82.121615
+2,Go,8,03.02a-INVOICE_uncefact.xml,200,171.144507
+2,Go,8,03.01a-INVOICE_uncefact.xml,200,440.580541
+2,Go,8,01.13a-INVOICE_uncefact.xml,200,195.694467
+2,Go,8,01.09a-INVOICE_ubl.xml,200,85.640484
+2,Go,8,01.19a-INVOICE_ubl.xml,200,144.746640
+2,Go,8,03.05a-INVOICE_uncefact.xml,200,150.207091
+2,Go,8,01.14a-INVOICE_ubl.xml,200,120.430047
+2,Go,8,01.12a-INVOICE_ubl.xml,200,96.141947
+2,Go,8,03.06a-INVOICE_ubl.xml,200,110.118677
+2,Go,8,01.04_comprehensive_test_uncefact.xml,200,228.002671
+2,Go,8,03.01a-INVOICE_ubl.xml,200,266.803987
+2,Go,8,01.03a-INVOICE_uncefact.xml,200,172.194642
+2,Go,8,03.04a-INVOICE_uncefact.xml,200,258.770911
+2,Go,8,02.03a-INVOICE_uncefact.xml,200,143.803623
+2,Go,8,03.07a-INVOICE_uncefact.xml,200,333.495807
+2,Go,8,01.20a-INVOICE_uncefact.xml,200,145.444984
+2,Go,8,01.15a-INVOICE_ubl.xml,200,128.196290
+2,Go,8,01.10a-INVOICE_uncefact.xml,200,54.783817
+2,Go,8,01.20a-INVOICE_ubl.xml,200,90.766366
+2,Go,8,01.13a-INVOICE_ubl.xml,200,176.940685
+2,Go,8,02.02a-INVOICE_uncefact.xml,200,203.330131
+2,Go,8,01.01a-INVOICE_ubl.xml,200,157.714242
+2,Go,8,01.18a-INVOICE_ubl.xml,200,152.472761
+2,Go,8,01.08a-INVOICE_ubl.xml,200,73.990427
+2,Go,8,01.11a-INVOICE_ubl.xml,200,84.346403
+2,Go,8,02.04a-INVOICE_uncefact.xml,200,145.335156
+2,Go,8,02.02a-INVOICE_ubl.xml,200,170.313152
+2,Go,8,02.01a-INVOICE_ubl.xml,200,170.948827
+2,Go,8,01.01_comprehensive_test_ubl.xml,200,270.324478
+2,Go,8,03.07a-INVOICE_ubl.xml,200,213.479379
+2,Go,8,02.03a-INVOICE_ubl.xml,200,223.732911
+2,Go,8,01.01_comprehensive_test_uncefact.xml,200,242.116763
+2,Go,8,03.06a-INVOICE_uncefact.xml,200,295.365909
+2,Go,8,01.05_minimal_test_ubl.xml,200,78.653993
+2,Go,8,01.02_comprehensive_test_uncefact.xml,200,204.308033
+2,Go,8,01.10a-INVOICE_ubl.xml,200,77.168122
+2,Go,8,01.02a-INVOICE_ubl.xml,200,122.201220
+2,Go,8,01.01a-INVOICE_uncefact.xml,200,85.512133
+2,Go,8,01.07a-INVOICE_uncefact.xml,200,79.194091
+2,Go,8,01.09a-INVOICE_uncefact.xml,200,104.396008
+2,Go,8,01.03_comprehensive_test_uncefact.xml,200,205.268407
+2,Go,8,01.02_comprehensive_test_ubl.xml,200,200.168265
+2,Go,8,04.04a-INVOICE_ubl.xml,200,162.845331
+2,Go,8,01.06a-INVOICE_ubl.xml,200,137.485629
+2,Go,8,01.08a-INVOICE_uncefact.xml,200,146.924611
+2,Go,8,04.03a-INVOICE_ubl.xml,200,705.279062
+2,Go,8,02.04a-INVOICE_ubl.xml,200,189.659099
+2,Go,8,01.12a-INVOICE_uncefact.xml,200,134.611899
+2,Go,8,03.05a-INVOICE_ubl.xml,200,101.527346
+2,Go,8,02.01a-cvd_INVOICE_ubl.xml,200,214.063940
+2,Go,8,01.11a-INVOICE_uncefact.xml,200,129.866561
+2,Go,8,01.14a-INVOICE_uncefact.xml,200,81.983288
+2,Go,8,01.07a-INVOICE_ubl.xml,200,82.653881
+2,Go,8,01.04_comprehensive_test_ubl.xml,200,314.648840
+2,Go,8,01.18a-INVOICE_uncefact.xml,200,129.891569
+2,Go,8,01.03a-INVOICE_ubl.xml,200,96.988258
+2,Go,8,01.06a-INVOICE_uncefact.xml,200,183.185767
+2,Go,8,01.04a-INVOICE_ubl.xml,200,96.741559
+2,Go,8,01.03_comprehensive_test_ubl.xml,200,234.236594
+2,Go,8,03.03a-INVOICE_ubl.xml,200,122.592644
+2,Go,8,01.21a-INVOICE_ubl.xml,200,74.115384
+2,Go,8,04.02a-INVOICE_ubl.xml,200,78.232628
+2,Go,8,01.15a-INVOICE_uncefact.xml,200,148.010202
+2,Go,8,03.03a-INVOICE_uncefact.xml,200,170.714505
+2,Go,8,01.02a-INVOICE_uncefact.xml,200,95.049067
+2,Go,4,01.06_minimal_test_ubl.xml,200,81.665451
+2,Go,4,01.03a-INVOICE_uncefact.xml,200,110.593952
+2,Go,4,01.06_minimal_test_uncefact.xml,200,73.497864
+2,Go,4,04.03a-INVOICE_ubl.xml,200,571.412705
+2,Go,4,01.03a-INVOICE_ubl.xml,200,99.656162
+2,Go,4,02.04a-INVOICE_uncefact.xml,200,154.176130
+2,Go,4,03.07a-INVOICE_uncefact.xml,200,298.371667
+2,Go,4,01.19a-INVOICE_ubl.xml,200,96.434176
+2,Go,4,02.04a-INVOICE_ubl.xml,200,166.779988
+2,Go,4,01.21a-INVOICE_uncefact.xml,200,79.224894
+2,Go,4,01.12a-INVOICE_uncefact.xml,200,128.757370
+2,Go,4,01.15a-INVOICE_ubl.xml,200,126.147178
+2,Go,4,01.12a-INVOICE_ubl.xml,200,129.720089
+2,Go,4,01.10a-INVOICE_uncefact.xml,200,83.364845
+2,Go,4,01.20a-INVOICE_ubl.xml,200,94.932392
+2,Go,4,02.01a-cvd_INVOICE_ubl.xml,200,236.839454
+2,Go,4,04.01a-INVOICE_ubl.xml,200,203.480486
+2,Go,4,01.04a-INVOICE_uncefact.xml,200,79.878236
+2,Go,4,02.02a-INVOICE_uncefact.xml,200,176.104293
+2,Go,4,01.06a-INVOICE_ubl.xml,200,130.497293
+2,Go,4,03.06a-INVOICE_uncefact.xml,200,147.221528
+2,Go,4,03.01a-INVOICE_uncefact.xml,200,299.053658
+2,Go,4,03.02a-INVOICE_ubl.xml,200,140.252667
+2,Go,4,01.08a-INVOICE_ubl.xml,200,87.062049
+2,Go,4,01.02_comprehensive_test_uncefact.xml,200,246.430736
+2,Go,4,01.17a-INVOICE_uncefact.xml,200,84.548426
+2,Go,4,02.05a-INVOICE_uncefact.xml,200,407.133447
+2,Go,4,01.01a-INVOICE_uncefact.xml,200,92.550337
+2,Go,4,01.07a-INVOICE_uncefact.xml,200,91.611448
+2,Go,4,03.05a-INVOICE_uncefact.xml,200,135.381727
+2,Go,4,01.14a-INVOICE_ubl.xml,200,102.503452
+2,Go,4,01.05a-INVOICE_uncefact.xml,200,109.283788
+2,Go,4,03.03a-INVOICE_ubl.xml,200,117.778682
+2,Go,4,01.21a-INVOICE_ubl.xml,200,78.467068
+2,Go,4,03.06a-INVOICE_ubl.xml,200,107.044964
+2,Go,4,04.02a-INVOICE_ubl.xml,200,96.817709
+2,Go,4,01.19a-INVOICE_uncefact.xml,200,108.496002
+2,Go,4,01.15a-INVOICE_uncefact.xml,200,140.779544
+2,Go,4,02.06a-INVOICE_ubl.xml,200,116.634926
+2,Go,4,04.04a-INVOICE_ubl.xml,200,150.474875
+2,Go,4,03.02a-INVOICE_uncefact.xml,200,137.693333
+2,Go,4,01.14a-INVOICE_uncefact.xml,200,100.567280
+2,Go,4,01.01_comprehensive_test_uncefact.xml,200,246.299005
+2,Go,4,01.08a-INVOICE_uncefact.xml,200,97.817855
+2,Go,4,04.05a-INVOICE_uncefact.xml,200,109.494602
+2,Go,4,05.01a-INVOICE_ubl.xml,200,79.832581
+2,Go,4,01.18a-INVOICE_ubl.xml,200,119.030997
+2,Go,4,02.01a-cvd_INVOICE_uncefact.xml,200,276.726452
+2,Go,4,01.11a-INVOICE_ubl.xml,200,103.835548
+2,Go,4,02.03a-INVOICE_uncefact.xml,200,162.716420
+2,Go,4,02.05a-INVOICE_ubl.xml,200,318.623271
+2,Go,4,01.09a-INVOICE_ubl.xml,200,73.259737
+2,Go,4,01.02a-INVOICE_ubl.xml,200,85.676270
+2,Go,4,02.01a-INVOICE_ubl.xml,200,171.341040
+2,Go,4,01.20a-INVOICE_uncefact.xml,200,103.178469
+2,Go,4,01.01_comprehensive_test_ubl.xml,200,247.067564
+2,Go,4,02.01a-INVOICE_uncefact.xml,200,170.903998
+2,Go,4,02.06a-INVOICE_uncefact.xml,200,112.686972
+2,Go,4,01.02_comprehensive_test_ubl.xml,200,214.942771
+2,Go,4,01.13a-INVOICE_ubl.xml,200,167.232613
+2,Go,4,02.03a-INVOICE_ubl.xml,200,176.722222
+2,Go,4,01.11a-INVOICE_uncefact.xml,200,105.929672
+2,Go,4,03.04a-INVOICE_ubl.xml,200,190.220863
+2,Go,4,01.02a-INVOICE_uncefact.xml,200,99.023850
+2,Go,4,01.01a-INVOICE_ubl.xml,200,118.603123
+2,Go,4,01.04_comprehensive_test_ubl.xml,200,208.840293
+2,Go,4,03.04a-INVOICE_uncefact.xml,200,220.490737
+2,Go,4,01.05_minimal_test_ubl.xml,200,61.639750
+2,Go,4,01.18a-INVOICE_uncefact.xml,200,134.417376
+2,Go,4,01.05_minimal_test_uncefact.xml,200,74.903402
+2,Go,4,01.13a-INVOICE_uncefact.xml,200,188.858993
+2,Go,4,01.06a-INVOICE_uncefact.xml,200,150.835878
+2,Go,4,01.10a-INVOICE_ubl.xml,200,83.115001
+2,Go,4,02.02a-INVOICE_ubl.xml,200,158.712657
+2,Go,4,01.04a-INVOICE_ubl.xml,200,75.876298
+2,Go,4,01.03_comprehensive_test_ubl.xml,200,179.982516
+2,Go,4,01.09a-INVOICE_uncefact.xml,200,66.882412
+2,Go,4,01.17a-INVOICE_ubl.xml,200,75.034069
+2,Go,4,01.03_comprehensive_test_uncefact.xml,200,213.664117
+2,Go,4,03.05a-INVOICE_ubl.xml,200,122.326405
+2,Go,4,03.07a-INVOICE_ubl.xml,200,260.693163
+2,Go,4,01.05a-INVOICE_ubl.xml,200,110.308792
+2,Go,4,01.04_comprehensive_test_uncefact.xml,200,221.823238
+2,Go,4,03.03a-INVOICE_uncefact.xml,200,146.536942
+2,Go,4,03.01a-INVOICE_ubl.xml,200,247.624786
+2,Go,4,01.07a-INVOICE_ubl.xml,200,79.273345
+2,Go,2,03.06a-INVOICE_uncefact.xml,200,113.346082
+2,Go,2,01.06_minimal_test_ubl.xml,200,55.689784
+2,Go,2,04.05a-INVOICE_uncefact.xml,200,80.266140
+2,Go,2,03.01a-INVOICE_uncefact.xml,200,269.365339
+2,Go,2,04.03a-INVOICE_ubl.xml,200,522.733170
+2,Go,2,03.02a-INVOICE_ubl.xml,200,105.126659
+2,Go,2,01.08a-INVOICE_ubl.xml,200,80.772097
+2,Go,2,01.02_comprehensive_test_uncefact.xml,200,216.155377
+2,Go,2,02.03a-INVOICE_uncefact.xml,200,149.651541
+2,Go,2,01.03a-INVOICE_ubl.xml,200,71.279610
+2,Go,2,02.04a-INVOICE_uncefact.xml,200,155.985362
+2,Go,2,02.05a-INVOICE_uncefact.xml,200,346.538417
+2,Go,2,01.10a-INVOICE_ubl.xml,200,74.075080
+2,Go,2,02.02a-INVOICE_ubl.xml,200,140.505209
+2,Go,2,01.09a-INVOICE_ubl.xml,200,79.400671
+2,Go,2,01.19a-INVOICE_ubl.xml,200,99.501790
+2,Go,2,02.01a-INVOICE_ubl.xml,200,154.801204
+2,Go,2,02.04a-INVOICE_ubl.xml,200,141.492753
+2,Go,2,03.05a-INVOICE_uncefact.xml,200,106.653476
+2,Go,2,01.21a-INVOICE_uncefact.xml,200,86.177566
+2,Go,2,01.01_comprehensive_test_ubl.xml,200,245.545001
+2,Go,2,01.03_comprehensive_test_uncefact.xml,200,192.180883
+2,Go,2,01.15a-INVOICE_ubl.xml,200,114.483906
+2,Go,2,02.01a-INVOICE_uncefact.xml,200,151.826128
+2,Go,2,01.21a-INVOICE_ubl.xml,200,80.307720
+2,Go,2,01.10a-INVOICE_uncefact.xml,200,80.654729
+2,Go,2,03.07a-INVOICE_ubl.xml,200,246.000204
+2,Go,2,04.02a-INVOICE_ubl.xml,200,103.356760
+2,Go,2,02.01a-cvd_INVOICE_ubl.xml,200,328.311336
+2,Go,2,01.13a-INVOICE_ubl.xml,200,298.987721
+2,Go,2,01.04_comprehensive_test_uncefact.xml,200,265.830553
+2,Go,2,02.06a-INVOICE_ubl.xml,200,100.059230
+2,Go,2,04.04a-INVOICE_ubl.xml,200,131.382775
+2,Go,2,01.04a-INVOICE_uncefact.xml,200,71.984681
+2,Go,2,02.02a-INVOICE_uncefact.xml,200,143.827237
+2,Go,2,03.01a-INVOICE_ubl.xml,200,239.753264
+2,Go,2,01.14a-INVOICE_uncefact.xml,200,97.501854
+2,Go,2,01.02a-INVOICE_uncefact.xml,200,68.954802
+2,Go,2,01.07a-INVOICE_ubl.xml,200,81.724870
+2,Go,2,01.01a-INVOICE_ubl.xml,200,73.534048
+2,Go,2,01.08a-INVOICE_uncefact.xml,200,67.853788
+2,Go,2,01.03a-INVOICE_uncefact.xml,200,84.629330
+2,Go,2,01.04_comprehensive_test_ubl.xml,200,173.181476
+2,Go,2,01.06_minimal_test_uncefact.xml,200,68.606091
+2,Go,2,05.01a-INVOICE_ubl.xml,200,94.647886
+2,Go,2,01.18a-INVOICE_ubl.xml,200,105.467521
+2,Go,2,03.04a-INVOICE_uncefact.xml,200,192.680720
+2,Go,2,02.01a-cvd_INVOICE_uncefact.xml,200,243.177212
+2,Go,2,01.05_minimal_test_ubl.xml,200,73.853535
+2,Go,2,01.18a-INVOICE_uncefact.xml,200,122.964662
+2,Go,2,01.11a-INVOICE_ubl.xml,200,91.422212
+2,Go,2,01.05_minimal_test_uncefact.xml,200,63.504764
+2,Go,2,01.13a-INVOICE_uncefact.xml,200,173.043443
+2,Go,2,01.17a-INVOICE_uncefact.xml,200,89.993463
+2,Go,2,02.05a-INVOICE_ubl.xml,200,284.526047
+2,Go,2,01.06a-INVOICE_uncefact.xml,200,134.728077
+2,Go,2,03.07a-INVOICE_uncefact.xml,200,264.452865
+2,Go,2,01.02a-INVOICE_ubl.xml,200,76.625651
+2,Go,2,01.04a-INVOICE_ubl.xml,200,66.457657
+2,Go,2,01.01a-INVOICE_uncefact.xml,200,83.769325
+2,Go,2,01.03_comprehensive_test_ubl.xml,200,196.295723
+2,Go,2,01.07a-INVOICE_uncefact.xml,200,68.294039
+2,Go,2,01.20a-INVOICE_uncefact.xml,200,117.365182
+2,Go,2,01.09a-INVOICE_uncefact.xml,200,80.470503
+2,Go,2,01.17a-INVOICE_ubl.xml,200,89.431287
+2,Go,2,01.14a-INVOICE_ubl.xml,200,100.483317
+2,Go,2,01.12a-INVOICE_uncefact.xml,200,116.163331
+2,Go,2,01.05a-INVOICE_uncefact.xml,200,110.760802
+2,Go,2,03.03a-INVOICE_ubl.xml,200,109.032214
+2,Go,2,01.12a-INVOICE_ubl.xml,200,111.003396
+2,Go,2,03.05a-INVOICE_ubl.xml,200,109.506592
+2,Go,2,02.06a-INVOICE_uncefact.xml,200,98.305582
+2,Go,2,03.06a-INVOICE_ubl.xml,200,110.118058
+2,Go,2,01.20a-INVOICE_ubl.xml,200,92.848946
+2,Go,2,01.02_comprehensive_test_ubl.xml,200,195.218117
+2,Go,2,01.19a-INVOICE_uncefact.xml,200,159.489047
+2,Go,2,01.05a-INVOICE_ubl.xml,200,216.125362
+2,Go,2,01.15a-INVOICE_uncefact.xml,200,258.903123
+2,Go,2,04.01a-INVOICE_ubl.xml,200,201.233719
+2,Go,2,02.03a-INVOICE_ubl.xml,200,156.390713
+2,Go,2,03.03a-INVOICE_uncefact.xml,200,119.836258
+2,Go,2,01.11a-INVOICE_uncefact.xml,200,89.929159
+2,Go,2,03.02a-INVOICE_uncefact.xml,200,123.426999
+2,Go,2,03.04a-INVOICE_ubl.xml,200,178.143165
+2,Go,2,01.06a-INVOICE_ubl.xml,200,121.005199
+2,Go,2,01.01_comprehensive_test_uncefact.xml,200,245.640876
+2,Go,1,01.01a-INVOICE_ubl.xml,200,96.857401
+2,Go,1,03.06a-INVOICE_uncefact.xml,200,105.590682
+2,Go,1,01.08a-INVOICE_uncefact.xml,200,83.287554
+2,Go,1,01.06_minimal_test_ubl.xml,200,59.031942
+2,Go,1,01.03a-INVOICE_uncefact.xml,200,79.927736
+2,Go,1,04.05a-INVOICE_uncefact.xml,200,88.116005
+2,Go,1,01.04_comprehensive_test_ubl.xml,200,177.309820
+2,Go,1,03.01a-INVOICE_uncefact.xml,200,241.613325
+2,Go,1,01.06_minimal_test_uncefact.xml,200,62.616314
+2,Go,1,05.01a-INVOICE_ubl.xml,200,83.661192
+2,Go,1,04.03a-INVOICE_ubl.xml,200,476.223924
+2,Go,1,01.18a-INVOICE_ubl.xml,200,115.266440
+2,Go,1,03.04a-INVOICE_uncefact.xml,200,209.396401
+2,Go,1,02.01a-cvd_INVOICE_uncefact.xml,200,222.256253
+2,Go,1,03.02a-INVOICE_ubl.xml,200,105.193361
+2,Go,1,01.05_minimal_test_ubl.xml,200,58.472116
+2,Go,1,01.08a-INVOICE_ubl.xml,200,66.636948
+2,Go,1,01.18a-INVOICE_uncefact.xml,200,106.253122
+2,Go,1,01.02_comprehensive_test_uncefact.xml,200,192.727721
+2,Go,1,01.11a-INVOICE_ubl.xml,200,74.569850
+2,Go,1,01.05_minimal_test_uncefact.xml,200,57.877788
+2,Go,1,02.03a-INVOICE_uncefact.xml,200,154.546410
+2,Go,1,01.13a-INVOICE_uncefact.xml,200,170.272537
+2,Go,1,01.03a-INVOICE_ubl.xml,200,75.426213
+2,Go,1,01.17a-INVOICE_uncefact.xml,200,105.264163
+2,Go,1,02.04a-INVOICE_uncefact.xml,200,150.837255
+2,Go,1,02.05a-INVOICE_ubl.xml,200,293.495694
+2,Go,1,02.05a-INVOICE_uncefact.xml,200,287.956521
+2,Go,1,01.06a-INVOICE_uncefact.xml,200,139.028698
+2,Go,1,03.07a-INVOICE_uncefact.xml,200,288.269352
+2,Go,1,01.10a-INVOICE_ubl.xml,200,76.744890
+2,Go,1,02.02a-INVOICE_ubl.xml,200,126.845379
+2,Go,1,01.09a-INVOICE_ubl.xml,200,61.447515
+2,Go,1,01.02a-INVOICE_ubl.xml,200,74.245029
+2,Go,1,01.19a-INVOICE_ubl.xml,200,88.159027
+2,Go,1,01.04a-INVOICE_ubl.xml,200,70.599489
+2,Go,1,01.01a-INVOICE_uncefact.xml,200,100.021065
+2,Go,1,02.01a-INVOICE_ubl.xml,200,139.216663
+2,Go,1,01.03_comprehensive_test_ubl.xml,200,180.985390
+2,Go,1,02.04a-INVOICE_ubl.xml,200,145.920845
+2,Go,1,01.07a-INVOICE_uncefact.xml,200,64.760584
+2,Go,1,03.05a-INVOICE_uncefact.xml,200,110.798255
+2,Go,1,01.20a-INVOICE_uncefact.xml,200,84.768206
+2,Go,1,01.21a-INVOICE_uncefact.xml,200,73.750116
+2,Go,1,01.09a-INVOICE_uncefact.xml,200,82.542517
+2,Go,1,01.01_comprehensive_test_ubl.xml,200,210.757176
+2,Go,1,01.17a-INVOICE_ubl.xml,200,69.817602
+2,Go,1,01.14a-INVOICE_ubl.xml,200,86.821575
+2,Go,1,01.12a-INVOICE_uncefact.xml,200,118.273565
+2,Go,1,01.03_comprehensive_test_uncefact.xml,200,189.055916
+2,Go,1,01.05a-INVOICE_uncefact.xml,200,97.849689
+2,Go,1,01.15a-INVOICE_ubl.xml,200,123.996783
+2,Go,1,03.03a-INVOICE_ubl.xml,200,105.480783
+2,Go,1,02.01a-INVOICE_uncefact.xml,200,162.840261
+2,Go,1,01.12a-INVOICE_ubl.xml,200,106.159588
+2,Go,1,03.05a-INVOICE_ubl.xml,200,97.185562
+2,Go,1,01.21a-INVOICE_ubl.xml,200,84.840345
+2,Go,1,01.10a-INVOICE_uncefact.xml,200,68.926558
+2,Go,1,02.06a-INVOICE_uncefact.xml,200,87.489092
+2,Go,1,03.07a-INVOICE_ubl.xml,200,207.305078
+2,Go,1,03.06a-INVOICE_ubl.xml,200,102.214568
+2,Go,1,01.20a-INVOICE_ubl.xml,200,83.249865
+2,Go,1,01.02_comprehensive_test_ubl.xml,200,217.768816
+2,Go,1,04.02a-INVOICE_ubl.xml,200,98.012267
+2,Go,1,02.01a-cvd_INVOICE_ubl.xml,200,214.786226
+2,Go,1,01.19a-INVOICE_uncefact.xml,200,118.216151
+2,Go,1,01.05a-INVOICE_ubl.xml,200,91.925861
+2,Go,1,01.13a-INVOICE_ubl.xml,200,151.197127
+2,Go,1,01.15a-INVOICE_uncefact.xml,200,107.679539
+2,Go,1,01.04_comprehensive_test_uncefact.xml,200,184.595968
+2,Go,1,04.01a-INVOICE_ubl.xml,200,173.699755
+2,Go,1,02.06a-INVOICE_ubl.xml,200,116.800546
+2,Go,1,02.03a-INVOICE_ubl.xml,200,143.969717
+2,Go,1,04.04a-INVOICE_ubl.xml,200,120.013317
+2,Go,1,03.03a-INVOICE_uncefact.xml,200,121.699907
+2,Go,1,01.04a-INVOICE_uncefact.xml,200,63.109939
+2,Go,1,01.11a-INVOICE_uncefact.xml,200,96.301883
+2,Go,1,02.02a-INVOICE_uncefact.xml,200,133.871919
+2,Go,1,03.02a-INVOICE_uncefact.xml,200,124.391742
+2,Go,1,03.01a-INVOICE_ubl.xml,200,247.999549
+2,Go,1,03.04a-INVOICE_ubl.xml,200,194.246817
+2,Go,1,01.06a-INVOICE_ubl.xml,200,112.072565
+2,Go,1,01.14a-INVOICE_uncefact.xml,200,96.129140
+2,Go,1,01.02a-INVOICE_uncefact.xml,200,68.634040
+2,Go,1,01.01_comprehensive_test_uncefact.xml,200,229.870730
+2,Go,1,01.07a-INVOICE_ubl.xml,200,60.611590
+2,Java TCP_NODELAY,8,01.04_comprehensive_test_ubl.xml,200,147.568535
+2,Java TCP_NODELAY,8,01.18a-INVOICE_uncefact.xml,200,76.526610
+2,Java TCP_NODELAY,8,01.13a-INVOICE_uncefact.xml,200,70.384272
+2,Java TCP_NODELAY,8,02.02a-INVOICE_ubl.xml,200,78.863974
+2,Java TCP_NODELAY,8,02.04a-INVOICE_ubl.xml,200,71.449892
+2,Java TCP_NODELAY,8,01.05a-INVOICE_uncefact.xml,200,33.521302
+2,Java TCP_NODELAY,8,01.21a-INVOICE_ubl.xml,200,21.749560
+2,Java TCP_NODELAY,8,01.20a-INVOICE_ubl.xml,200,45.347824
+2,Java TCP_NODELAY,8,01.13a-INVOICE_ubl.xml,200,30.220398
+2,Java TCP_NODELAY,8,04.04a-INVOICE_ubl.xml,200,31.005268
+2,Java TCP_NODELAY,8,03.04a-INVOICE_ubl.xml,200,42.790309
+2,Java TCP_NODELAY,8,01.03a-INVOICE_uncefact.xml,200,65.323126
+2,Java TCP_NODELAY,8,01.18a-INVOICE_ubl.xml,200,47.937335
+2,Java TCP_NODELAY,8,01.05_minimal_test_ubl.xml,200,36.871719
+2,Java TCP_NODELAY,8,01.02_comprehensive_test_uncefact.xml,200,116.293880
+2,Java TCP_NODELAY,8,02.05a-INVOICE_uncefact.xml,200,124.140375
+2,Java TCP_NODELAY,8,03.05a-INVOICE_uncefact.xml,200,68.993282
+2,Java TCP_NODELAY,8,03.03a-INVOICE_ubl.xml,200,33.507312
+2,Java TCP_NODELAY,8,02.06a-INVOICE_uncefact.xml,200,57.080740
+2,Java TCP_NODELAY,8,01.15a-INVOICE_uncefact.xml,200,34.227865
+2,Java TCP_NODELAY,8,01.04a-INVOICE_uncefact.xml,200,21.706301
+2,Java TCP_NODELAY,8,03.02a-INVOICE_uncefact.xml,200,44.982976
+2,Java TCP_NODELAY,8,04.05a-INVOICE_uncefact.xml,200,43.622194
+2,Java TCP_NODELAY,8,01.06_minimal_test_uncefact.xml,200,50.810547
+2,Java TCP_NODELAY,8,03.02a-INVOICE_ubl.xml,200,111.323839
+2,Java TCP_NODELAY,8,02.03a-INVOICE_uncefact.xml,200,111.721621
+2,Java TCP_NODELAY,8,01.02a-INVOICE_ubl.xml,200,36.905966
+2,Java TCP_NODELAY,8,01.01a-INVOICE_uncefact.xml,200,39.240434
+2,Java TCP_NODELAY,8,01.20a-INVOICE_uncefact.xml,200,40.789106
+2,Java TCP_NODELAY,8,01.14a-INVOICE_ubl.xml,200,31.899297
+2,Java TCP_NODELAY,8,01.12a-INVOICE_ubl.xml,200,28.110179
+2,Java TCP_NODELAY,8,03.07a-INVOICE_ubl.xml,200,78.940107
+2,Java TCP_NODELAY,8,02.03a-INVOICE_ubl.xml,200,46.329217
+2,Java TCP_NODELAY,8,01.14a-INVOICE_uncefact.xml,200,25.371886
+2,Java TCP_NODELAY,8,01.01a-INVOICE_ubl.xml,200,56.150285
+2,Java TCP_NODELAY,8,05.01a-INVOICE_ubl.xml,200,73.729994
+2,Java TCP_NODELAY,8,01.08a-INVOICE_ubl.xml,200,60.550745
+2,Java TCP_NODELAY,8,01.11a-INVOICE_ubl.xml,200,62.463993
+2,Java TCP_NODELAY,8,02.04a-INVOICE_uncefact.xml,200,76.779436
+2,Java TCP_NODELAY,8,01.19a-INVOICE_ubl.xml,200,39.141818
+2,Java TCP_NODELAY,8,02.01a-INVOICE_ubl.xml,200,68.059557
+2,Java TCP_NODELAY,8,01.12a-INVOICE_uncefact.xml,200,36.148003
+2,Java TCP_NODELAY,8,03.05a-INVOICE_ubl.xml,200,34.733964
+2,Java TCP_NODELAY,8,04.02a-INVOICE_ubl.xml,200,45.583789
+2,Java TCP_NODELAY,8,01.04_comprehensive_test_uncefact.xml,200,46.061775
+2,Java TCP_NODELAY,8,02.02a-INVOICE_uncefact.xml,200,40.158123
+2,Java TCP_NODELAY,8,01.07a-INVOICE_ubl.xml,200,27.580144
+2,Java TCP_NODELAY,8,03.01a-INVOICE_uncefact.xml,200,188.669557
+2,Java TCP_NODELAY,8,01.05_minimal_test_uncefact.xml,200,61.058531
+2,Java TCP_NODELAY,8,01.17a-INVOICE_uncefact.xml,200,36.940367
+2,Java TCP_NODELAY,8,01.10a-INVOICE_ubl.xml,200,57.078534
+2,Java TCP_NODELAY,8,01.04a-INVOICE_ubl.xml,200,55.616217
+2,Java TCP_NODELAY,8,01.09a-INVOICE_uncefact.xml,200,40.830900
+2,Java TCP_NODELAY,8,01.03_comprehensive_test_uncefact.xml,200,72.356212
+2,Java TCP_NODELAY,8,02.01a-cvd_INVOICE_ubl.xml,200,98.378235
+2,Java TCP_NODELAY,8,01.06a-INVOICE_ubl.xml,200,41.136218
+2,Java TCP_NODELAY,8,03.06a-INVOICE_uncefact.xml,200,81.678980
+2,Java TCP_NODELAY,8,03.04a-INVOICE_uncefact.xml,200,146.700499
+2,Java TCP_NODELAY,8,01.03a-INVOICE_ubl.xml,200,58.387876
+2,Java TCP_NODELAY,8,03.07a-INVOICE_uncefact.xml,200,109.577660
+2,Java TCP_NODELAY,8,01.21a-INVOICE_uncefact.xml,200,34.719526
+2,Java TCP_NODELAY,8,01.17a-INVOICE_ubl.xml,200,32.812091
+2,Java TCP_NODELAY,8,02.01a-INVOICE_uncefact.xml,200,41.165646
+2,Java TCP_NODELAY,8,01.02_comprehensive_test_ubl.xml,200,68.855176
+2,Java TCP_NODELAY,8,02.06a-INVOICE_ubl.xml,200,58.540219
+2,Java TCP_NODELAY,8,01.01_comprehensive_test_uncefact.xml,200,134.830522
+2,Java TCP_NODELAY,8,01.06_minimal_test_ubl.xml,200,61.533323
+2,Java TCP_NODELAY,8,04.03a-INVOICE_ubl.xml,200,209.114753
+2,Java TCP_NODELAY,8,01.06a-INVOICE_uncefact.xml,200,47.208718
+2,Java TCP_NODELAY,8,01.09a-INVOICE_ubl.xml,200,53.484946
+2,Java TCP_NODELAY,8,01.03_comprehensive_test_ubl.xml,200,77.138808
+2,Java TCP_NODELAY,8,01.15a-INVOICE_ubl.xml,200,48.836931
+2,Java TCP_NODELAY,8,03.06a-INVOICE_ubl.xml,200,49.206126
+2,Java TCP_NODELAY,8,01.05a-INVOICE_ubl.xml,200,31.241963
+2,Java TCP_NODELAY,8,03.03a-INVOICE_uncefact.xml,200,29.643719
+2,Java TCP_NODELAY,8,03.01a-INVOICE_ubl.xml,200,51.862029
+2,Java TCP_NODELAY,8,01.08a-INVOICE_uncefact.xml,200,86.347738
+2,Java TCP_NODELAY,8,02.01a-cvd_INVOICE_uncefact.xml,200,167.434237
+2,Java TCP_NODELAY,8,02.05a-INVOICE_ubl.xml,200,125.585940
+2,Java TCP_NODELAY,8,01.07a-INVOICE_uncefact.xml,200,37.117001
+2,Java TCP_NODELAY,8,01.01_comprehensive_test_ubl.xml,200,76.028401
+2,Java TCP_NODELAY,8,01.10a-INVOICE_uncefact.xml,200,24.593166
+2,Java TCP_NODELAY,8,01.19a-INVOICE_uncefact.xml,200,44.325969
+2,Java TCP_NODELAY,8,04.01a-INVOICE_ubl.xml,200,34.083121
+2,Java TCP_NODELAY,8,01.11a-INVOICE_uncefact.xml,200,27.301631
+2,Java TCP_NODELAY,8,01.02a-INVOICE_uncefact.xml,200,22.346465
+2,Java TCP_NODELAY,4,01.06_minimal_test_ubl.xml,200,32.018637
+2,Java TCP_NODELAY,4,01.03a-INVOICE_uncefact.xml,200,59.451451
+2,Java TCP_NODELAY,4,05.01a-INVOICE_ubl.xml,200,46.888512
+2,Java TCP_NODELAY,4,03.04a-INVOICE_uncefact.xml,200,49.752849
+2,Java TCP_NODELAY,4,01.05_minimal_test_ubl.xml,200,37.261817
+2,Java TCP_NODELAY,4,01.18a-INVOICE_uncefact.xml,200,29.524151
+2,Java TCP_NODELAY,4,02.03a-INVOICE_uncefact.xml,200,59.617749
+2,Java TCP_NODELAY,4,02.04a-INVOICE_uncefact.xml,200,40.066163
+2,Java TCP_NODELAY,4,03.07a-INVOICE_uncefact.xml,200,120.473382
+2,Java TCP_NODELAY,4,01.01a-INVOICE_uncefact.xml,200,35.075391
+2,Java TCP_NODELAY,4,01.07a-INVOICE_uncefact.xml,200,36.041564
+2,Java TCP_NODELAY,4,01.09a-INVOICE_uncefact.xml,200,28.818332
+2,Java TCP_NODELAY,4,01.14a-INVOICE_ubl.xml,200,30.312489
+2,Java TCP_NODELAY,4,01.05a-INVOICE_uncefact.xml,200,41.976871
+2,Java TCP_NODELAY,4,03.03a-INVOICE_ubl.xml,200,39.708857
+2,Java TCP_NODELAY,4,03.05a-INVOICE_ubl.xml,200,51.752991
+2,Java TCP_NODELAY,4,01.20a-INVOICE_ubl.xml,200,35.507874
+2,Java TCP_NODELAY,4,02.01a-cvd_INVOICE_ubl.xml,200,62.202218
+2,Java TCP_NODELAY,4,01.04_comprehensive_test_uncefact.xml,200,72.867940
+2,Java TCP_NODELAY,4,02.03a-INVOICE_ubl.xml,200,40.480130
+2,Java TCP_NODELAY,4,02.02a-INVOICE_uncefact.xml,200,55.308718
+2,Java TCP_NODELAY,4,01.02a-INVOICE_uncefact.xml,200,41.157565
+2,Java TCP_NODELAY,4,01.08a-INVOICE_uncefact.xml,200,47.268087
+2,Java TCP_NODELAY,4,03.01a-INVOICE_uncefact.xml,200,88.003911
+2,Java TCP_NODELAY,4,01.18a-INVOICE_ubl.xml,200,46.576616
+2,Java TCP_NODELAY,4,03.02a-INVOICE_ubl.xml,200,49.227608
+2,Java TCP_NODELAY,4,01.11a-INVOICE_ubl.xml,200,27.296300
+2,Java TCP_NODELAY,4,01.13a-INVOICE_uncefact.xml,200,59.855027
+2,Java TCP_NODELAY,4,02.05a-INVOICE_ubl.xml,200,59.174524
+2,Java TCP_NODELAY,4,02.02a-INVOICE_ubl.xml,200,77.418032
+2,Java TCP_NODELAY,4,01.04a-INVOICE_ubl.xml,200,23.147990
+2,Java TCP_NODELAY,4,01.03_comprehensive_test_ubl.xml,200,58.439339
+2,Java TCP_NODELAY,4,01.21a-INVOICE_uncefact.xml,200,29.824237
+2,Java TCP_NODELAY,4,01.17a-INVOICE_ubl.xml,200,28.884163
+2,Java TCP_NODELAY,4,01.03_comprehensive_test_uncefact.xml,200,60.213130
+2,Java TCP_NODELAY,4,02.01a-INVOICE_uncefact.xml,200,49.856784
+2,Java TCP_NODELAY,4,02.06a-INVOICE_uncefact.xml,200,48.475692
+2,Java TCP_NODELAY,4,01.02_comprehensive_test_ubl.xml,200,41.758864
+2,Java TCP_NODELAY,4,01.19a-INVOICE_uncefact.xml,200,36.311519
+2,Java TCP_NODELAY,4,01.15a-INVOICE_uncefact.xml,200,79.838070
+2,Java TCP_NODELAY,4,04.04a-INVOICE_ubl.xml,200,39.910146
+2,Java TCP_NODELAY,4,03.01a-INVOICE_ubl.xml,200,44.980984
+2,Java TCP_NODELAY,4,01.14a-INVOICE_uncefact.xml,200,51.100088
+2,Java TCP_NODELAY,4,03.06a-INVOICE_uncefact.xml,200,46.305499
+2,Java TCP_NODELAY,4,01.04_comprehensive_test_ubl.xml,200,56.134927
+2,Java TCP_NODELAY,4,04.03a-INVOICE_ubl.xml,200,133.179088
+2,Java TCP_NODELAY,4,01.05_minimal_test_uncefact.xml,200,47.273743
+2,Java TCP_NODELAY,4,01.03a-INVOICE_ubl.xml,200,23.501911
+2,Java TCP_NODELAY,4,01.17a-INVOICE_uncefact.xml,200,27.278829
+2,Java TCP_NODELAY,4,01.06a-INVOICE_uncefact.xml,200,29.080537
+2,Java TCP_NODELAY,4,01.10a-INVOICE_ubl.xml,200,30.059753
+2,Java TCP_NODELAY,4,01.09a-INVOICE_ubl.xml,200,58.142538
+2,Java TCP_NODELAY,4,01.02a-INVOICE_ubl.xml,200,30.682710
+2,Java TCP_NODELAY,4,02.04a-INVOICE_ubl.xml,200,46.678296
+2,Java TCP_NODELAY,4,01.20a-INVOICE_uncefact.xml,200,34.488242
+2,Java TCP_NODELAY,4,01.01_comprehensive_test_ubl.xml,200,104.024647
+2,Java TCP_NODELAY,4,01.12a-INVOICE_ubl.xml,200,37.128388
+2,Java TCP_NODELAY,4,01.10a-INVOICE_uncefact.xml,200,26.512346
+2,Java TCP_NODELAY,4,03.06a-INVOICE_ubl.xml,200,40.005228
+2,Java TCP_NODELAY,4,04.02a-INVOICE_ubl.xml,200,33.995768
+2,Java TCP_NODELAY,4,01.05a-INVOICE_ubl.xml,200,36.131226
+2,Java TCP_NODELAY,4,04.01a-INVOICE_ubl.xml,200,73.687701
+2,Java TCP_NODELAY,4,03.03a-INVOICE_uncefact.xml,200,36.906775
+2,Java TCP_NODELAY,4,03.02a-INVOICE_uncefact.xml,200,34.957685
+2,Java TCP_NODELAY,4,01.06a-INVOICE_ubl.xml,200,33.197630
+2,Java TCP_NODELAY,4,01.01_comprehensive_test_uncefact.xml,200,97.085487
+2,Java TCP_NODELAY,4,01.01a-INVOICE_ubl.xml,200,41.292687
+2,Java TCP_NODELAY,4,04.05a-INVOICE_uncefact.xml,200,48.928077
+2,Java TCP_NODELAY,4,01.06_minimal_test_uncefact.xml,200,59.700628
+2,Java TCP_NODELAY,4,02.01a-cvd_INVOICE_uncefact.xml,200,46.272956
+2,Java TCP_NODELAY,4,01.08a-INVOICE_ubl.xml,200,31.230225
+2,Java TCP_NODELAY,4,01.02_comprehensive_test_uncefact.xml,200,94.533180
+2,Java TCP_NODELAY,4,02.05a-INVOICE_uncefact.xml,200,130.442492
+2,Java TCP_NODELAY,4,01.19a-INVOICE_ubl.xml,200,25.336034
+2,Java TCP_NODELAY,4,02.01a-INVOICE_ubl.xml,200,46.478396
+2,Java TCP_NODELAY,4,03.05a-INVOICE_uncefact.xml,200,57.356696
+2,Java TCP_NODELAY,4,01.12a-INVOICE_uncefact.xml,200,47.393906
+2,Java TCP_NODELAY,4,01.15a-INVOICE_ubl.xml,200,61.530828
+2,Java TCP_NODELAY,4,01.21a-INVOICE_ubl.xml,200,33.677455
+2,Java TCP_NODELAY,4,03.07a-INVOICE_ubl.xml,200,95.754981
+2,Java TCP_NODELAY,4,01.13a-INVOICE_ubl.xml,200,53.998817
+2,Java TCP_NODELAY,4,02.06a-INVOICE_ubl.xml,200,49.850570
+2,Java TCP_NODELAY,4,01.04a-INVOICE_uncefact.xml,200,21.990283
+2,Java TCP_NODELAY,4,01.11a-INVOICE_uncefact.xml,200,26.722354
+2,Java TCP_NODELAY,4,03.04a-INVOICE_ubl.xml,200,73.932189
+2,Java TCP_NODELAY,4,01.07a-INVOICE_ubl.xml,200,32.757686
+2,Java TCP_NODELAY,2,03.06a-INVOICE_uncefact.xml,200,36.654864
+2,Java TCP_NODELAY,2,01.06_minimal_test_ubl.xml,200,24.524522
+2,Java TCP_NODELAY,2,01.03a-INVOICE_uncefact.xml,200,30.068546
+2,Java TCP_NODELAY,2,01.04_comprehensive_test_ubl.xml,200,70.385662
+2,Java TCP_NODELAY,2,01.06_minimal_test_uncefact.xml,200,26.113781
+2,Java TCP_NODELAY,2,04.03a-INVOICE_ubl.xml,200,117.199505
+2,Java TCP_NODELAY,2,02.01a-cvd_INVOICE_uncefact.xml,200,65.850532
+2,Java TCP_NODELAY,2,01.08a-INVOICE_ubl.xml,200,27.650116
+2,Java TCP_NODELAY,2,01.02_comprehensive_test_uncefact.xml,200,73.386086
+2,Java TCP_NODELAY,2,01.05_minimal_test_uncefact.xml,200,27.362615
+2,Java TCP_NODELAY,2,01.13a-INVOICE_uncefact.xml,200,48.226294
+2,Java TCP_NODELAY,2,01.17a-INVOICE_uncefact.xml,200,31.347788
+2,Java TCP_NODELAY,2,02.05a-INVOICE_ubl.xml,200,91.334557
+2,Java TCP_NODELAY,2,01.06a-INVOICE_uncefact.xml,200,41.131538
+2,Java TCP_NODELAY,2,03.07a-INVOICE_uncefact.xml,200,103.601249
+2,Java TCP_NODELAY,2,01.09a-INVOICE_ubl.xml,200,29.456560
+2,Java TCP_NODELAY,2,01.19a-INVOICE_ubl.xml,200,30.773401
+2,Java TCP_NODELAY,2,01.01a-INVOICE_uncefact.xml,200,32.709897
+2,Java TCP_NODELAY,2,01.03_comprehensive_test_ubl.xml,200,71.108613
+2,Java TCP_NODELAY,2,01.07a-INVOICE_uncefact.xml,200,29.785702
+2,Java TCP_NODELAY,2,01.20a-INVOICE_uncefact.xml,200,36.020823
+2,Java TCP_NODELAY,2,01.21a-INVOICE_uncefact.xml,200,29.110732
+2,Java TCP_NODELAY,2,01.01_comprehensive_test_ubl.xml,200,90.674398
+2,Java TCP_NODELAY,2,01.03_comprehensive_test_uncefact.xml,200,59.926775
+2,Java TCP_NODELAY,2,01.15a-INVOICE_ubl.xml,200,81.852394
+2,Java TCP_NODELAY,2,01.12a-INVOICE_ubl.xml,200,35.731706
+2,Java TCP_NODELAY,2,03.05a-INVOICE_ubl.xml,200,64.094157
+2,Java TCP_NODELAY,2,02.06a-INVOICE_uncefact.xml,200,79.700971
+2,Java TCP_NODELAY,2,03.06a-INVOICE_ubl.xml,200,49.183258
+2,Java TCP_NODELAY,2,01.20a-INVOICE_ubl.xml,200,42.972169
+2,Java TCP_NODELAY,2,04.02a-INVOICE_ubl.xml,200,44.928526
+2,Java TCP_NODELAY,2,02.01a-cvd_INVOICE_ubl.xml,200,85.440338
+2,Java TCP_NODELAY,2,01.05a-INVOICE_ubl.xml,200,47.958064
+2,Java TCP_NODELAY,2,01.15a-INVOICE_uncefact.xml,200,90.547309
+2,Java TCP_NODELAY,2,04.01a-INVOICE_ubl.xml,200,71.236751
+2,Java TCP_NODELAY,2,02.06a-INVOICE_ubl.xml,200,77.126022
+2,Java TCP_NODELAY,2,04.04a-INVOICE_ubl.xml,200,58.142193
+2,Java TCP_NODELAY,2,01.04a-INVOICE_uncefact.xml,200,38.019070
+2,Java TCP_NODELAY,2,02.02a-INVOICE_uncefact.xml,200,89.924544
+2,Java TCP_NODELAY,2,03.01a-INVOICE_ubl.xml,200,117.664780
+2,Java TCP_NODELAY,2,01.14a-INVOICE_uncefact.xml,200,49.431488
+2,Java TCP_NODELAY,2,01.01_comprehensive_test_uncefact.xml,200,142.923116
+2,Java TCP_NODELAY,2,01.01a-INVOICE_ubl.xml,200,33.705935
+2,Java TCP_NODELAY,2,01.08a-INVOICE_uncefact.xml,200,31.188796
+2,Java TCP_NODELAY,2,04.05a-INVOICE_uncefact.xml,200,31.275454
+2,Java TCP_NODELAY,2,03.01a-INVOICE_uncefact.xml,200,83.689868
+2,Java TCP_NODELAY,2,05.01a-INVOICE_ubl.xml,200,34.029748
+2,Java TCP_NODELAY,2,01.18a-INVOICE_ubl.xml,200,20.651614
+2,Java TCP_NODELAY,2,03.04a-INVOICE_uncefact.xml,200,71.630510
+2,Java TCP_NODELAY,2,03.02a-INVOICE_ubl.xml,200,46.665528
+2,Java TCP_NODELAY,2,01.05_minimal_test_ubl.xml,200,28.516993
+2,Java TCP_NODELAY,2,01.18a-INVOICE_uncefact.xml,200,63.345221
+2,Java TCP_NODELAY,2,01.11a-INVOICE_ubl.xml,200,34.929890
+2,Java TCP_NODELAY,2,02.03a-INVOICE_uncefact.xml,200,60.918896
+2,Java TCP_NODELAY,2,01.03a-INVOICE_ubl.xml,200,32.796052
+2,Java TCP_NODELAY,2,02.04a-INVOICE_uncefact.xml,200,59.239476
+2,Java TCP_NODELAY,2,02.05a-INVOICE_uncefact.xml,200,98.245931
+2,Java TCP_NODELAY,2,01.10a-INVOICE_ubl.xml,200,32.881273
+2,Java TCP_NODELAY,2,02.02a-INVOICE_ubl.xml,200,58.580778
+2,Java TCP_NODELAY,2,01.02a-INVOICE_ubl.xml,200,31.053642
+2,Java TCP_NODELAY,2,01.04a-INVOICE_ubl.xml,200,25.245548
+2,Java TCP_NODELAY,2,02.01a-INVOICE_ubl.xml,200,61.695637
+2,Java TCP_NODELAY,2,02.04a-INVOICE_ubl.xml,200,62.316365
+2,Java TCP_NODELAY,2,03.05a-INVOICE_uncefact.xml,200,51.822183
+2,Java TCP_NODELAY,2,01.09a-INVOICE_uncefact.xml,200,32.057643
+2,Java TCP_NODELAY,2,01.17a-INVOICE_ubl.xml,200,35.103138
+2,Java TCP_NODELAY,2,01.14a-INVOICE_ubl.xml,200,30.326311
+2,Java TCP_NODELAY,2,01.12a-INVOICE_uncefact.xml,200,40.157847
+2,Java TCP_NODELAY,2,01.05a-INVOICE_uncefact.xml,200,34.042172
+2,Java TCP_NODELAY,2,03.03a-INVOICE_ubl.xml,200,62.574083
+2,Java TCP_NODELAY,2,02.01a-INVOICE_uncefact.xml,200,61.922642
+2,Java TCP_NODELAY,2,01.21a-INVOICE_ubl.xml,200,34.931563
+2,Java TCP_NODELAY,2,01.10a-INVOICE_uncefact.xml,200,44.023420
+2,Java TCP_NODELAY,2,03.07a-INVOICE_ubl.xml,200,142.474631
+2,Java TCP_NODELAY,2,01.02_comprehensive_test_ubl.xml,200,105.407700
+2,Java TCP_NODELAY,2,01.19a-INVOICE_uncefact.xml,200,50.577214
+2,Java TCP_NODELAY,2,01.13a-INVOICE_ubl.xml,200,62.067047
+2,Java TCP_NODELAY,2,01.04_comprehensive_test_uncefact.xml,200,134.259562
+2,Java TCP_NODELAY,2,02.03a-INVOICE_ubl.xml,200,88.267067
+2,Java TCP_NODELAY,2,03.03a-INVOICE_uncefact.xml,200,55.510731
+2,Java TCP_NODELAY,2,01.11a-INVOICE_uncefact.xml,200,45.618017
+2,Java TCP_NODELAY,2,03.02a-INVOICE_uncefact.xml,200,79.572903
+2,Java TCP_NODELAY,2,03.04a-INVOICE_ubl.xml,200,97.895577
+2,Java TCP_NODELAY,2,01.06a-INVOICE_ubl.xml,200,54.235577
+2,Java TCP_NODELAY,2,01.02a-INVOICE_uncefact.xml,200,41.330577
+2,Java TCP_NODELAY,2,01.07a-INVOICE_ubl.xml,200,39.762445
+2,Java TCP_NODELAY,1,01.01a-INVOICE_ubl.xml,200,44.872996
+2,Java TCP_NODELAY,1,03.06a-INVOICE_uncefact.xml,200,57.296166
+2,Java TCP_NODELAY,1,01.08a-INVOICE_uncefact.xml,200,43.984579
+2,Java TCP_NODELAY,1,01.06_minimal_test_ubl.xml,200,35.243172
+2,Java TCP_NODELAY,1,01.03a-INVOICE_uncefact.xml,200,41.418380
+2,Java TCP_NODELAY,1,04.05a-INVOICE_uncefact.xml,200,44.199524
+2,Java TCP_NODELAY,1,01.04_comprehensive_test_ubl.xml,200,101.609247
+2,Java TCP_NODELAY,1,03.01a-INVOICE_uncefact.xml,200,151.596313
+2,Java TCP_NODELAY,1,01.06_minimal_test_uncefact.xml,200,42.071409
+2,Java TCP_NODELAY,1,05.01a-INVOICE_ubl.xml,200,53.203838
+2,Java TCP_NODELAY,1,04.03a-INVOICE_ubl.xml,200,154.988489
+2,Java TCP_NODELAY,1,01.18a-INVOICE_ubl.xml,200,31.203496
+2,Java TCP_NODELAY,1,03.04a-INVOICE_uncefact.xml,200,103.425074
+2,Java TCP_NODELAY,1,02.01a-cvd_INVOICE_uncefact.xml,200,48.544865
+2,Java TCP_NODELAY,1,03.02a-INVOICE_ubl.xml,200,52.235685
+2,Java TCP_NODELAY,1,01.05_minimal_test_ubl.xml,200,27.211057
+2,Java TCP_NODELAY,1,01.08a-INVOICE_ubl.xml,200,29.226384
+2,Java TCP_NODELAY,1,01.18a-INVOICE_uncefact.xml,200,42.566965
+2,Java TCP_NODELAY,1,01.02_comprehensive_test_uncefact.xml,200,70.213148
+2,Java TCP_NODELAY,1,01.11a-INVOICE_ubl.xml,200,26.127645
+2,Java TCP_NODELAY,1,01.05_minimal_test_uncefact.xml,200,32.077749
+2,Java TCP_NODELAY,1,02.03a-INVOICE_uncefact.xml,200,63.759424
+2,Java TCP_NODELAY,1,01.13a-INVOICE_uncefact.xml,200,57.877217
+2,Java TCP_NODELAY,1,01.03a-INVOICE_ubl.xml,200,37.154958
+2,Java TCP_NODELAY,1,01.17a-INVOICE_uncefact.xml,200,35.033095
+2,Java TCP_NODELAY,1,02.04a-INVOICE_uncefact.xml,200,67.997330
+2,Java TCP_NODELAY,1,02.05a-INVOICE_ubl.xml,200,92.133931
+2,Java TCP_NODELAY,1,02.05a-INVOICE_uncefact.xml,200,123.023746
+2,Java TCP_NODELAY,1,01.06a-INVOICE_uncefact.xml,200,42.071515
+2,Java TCP_NODELAY,1,03.07a-INVOICE_uncefact.xml,200,94.516172
+2,Java TCP_NODELAY,1,01.10a-INVOICE_ubl.xml,200,32.644235
+2,Java TCP_NODELAY,1,02.02a-INVOICE_ubl.xml,200,64.738966
+2,Java TCP_NODELAY,1,01.09a-INVOICE_ubl.xml,200,32.362363
+2,Java TCP_NODELAY,1,01.02a-INVOICE_ubl.xml,200,31.295211
+2,Java TCP_NODELAY,1,01.19a-INVOICE_ubl.xml,200,36.925334
+2,Java TCP_NODELAY,1,01.04a-INVOICE_ubl.xml,200,35.977036
+2,Java TCP_NODELAY,1,01.01a-INVOICE_uncefact.xml,200,53.049261
+2,Java TCP_NODELAY,1,02.01a-INVOICE_ubl.xml,200,78.935563
+2,Java TCP_NODELAY,1,01.03_comprehensive_test_ubl.xml,200,77.636853
+2,Java TCP_NODELAY,1,02.04a-INVOICE_ubl.xml,200,66.317183
+2,Java TCP_NODELAY,1,01.07a-INVOICE_uncefact.xml,200,30.610305
+2,Java TCP_NODELAY,1,03.05a-INVOICE_uncefact.xml,200,53.377189
+2,Java TCP_NODELAY,1,01.20a-INVOICE_uncefact.xml,200,86.916916
+2,Java TCP_NODELAY,1,01.21a-INVOICE_uncefact.xml,200,64.580373
+2,Java TCP_NODELAY,1,01.09a-INVOICE_uncefact.xml,200,68.236559
+2,Java TCP_NODELAY,1,01.01_comprehensive_test_ubl.xml,200,190.261830
+2,Java TCP_NODELAY,1,01.17a-INVOICE_ubl.xml,200,70.584297
+2,Java TCP_NODELAY,1,01.14a-INVOICE_ubl.xml,200,70.906874
+2,Java TCP_NODELAY,1,01.12a-INVOICE_uncefact.xml,200,88.008325
+2,Java TCP_NODELAY,1,01.03_comprehensive_test_uncefact.xml,200,110.374184
+2,Java TCP_NODELAY,1,01.05a-INVOICE_uncefact.xml,200,35.676343
+2,Java TCP_NODELAY,1,01.15a-INVOICE_ubl.xml,200,62.554000
+2,Java TCP_NODELAY,1,03.03a-INVOICE_ubl.xml,200,36.294989
+2,Java TCP_NODELAY,1,02.01a-INVOICE_uncefact.xml,200,60.497371
+2,Java TCP_NODELAY,1,01.12a-INVOICE_ubl.xml,200,36.243642
+2,Java TCP_NODELAY,1,03.05a-INVOICE_ubl.xml,200,47.172283
+2,Java TCP_NODELAY,1,01.21a-INVOICE_ubl.xml,200,26.815756
+2,Java TCP_NODELAY,1,01.10a-INVOICE_uncefact.xml,200,20.105013
+2,Java TCP_NODELAY,1,02.06a-INVOICE_uncefact.xml,200,49.828818
+2,Java TCP_NODELAY,1,03.07a-INVOICE_ubl.xml,200,97.060507
+2,Java TCP_NODELAY,1,03.06a-INVOICE_ubl.xml,200,36.833582
+2,Java TCP_NODELAY,1,01.20a-INVOICE_ubl.xml,200,36.209890
+2,Java TCP_NODELAY,1,01.02_comprehensive_test_ubl.xml,200,72.341319
+2,Java TCP_NODELAY,1,04.02a-INVOICE_ubl.xml,200,36.237034
+2,Java TCP_NODELAY,1,02.01a-cvd_INVOICE_ubl.xml,200,62.154708
+2,Java TCP_NODELAY,1,01.19a-INVOICE_uncefact.xml,200,34.100642
+2,Java TCP_NODELAY,1,01.05a-INVOICE_ubl.xml,200,35.673610
+2,Java TCP_NODELAY,1,01.13a-INVOICE_ubl.xml,200,41.941665
+2,Java TCP_NODELAY,1,01.15a-INVOICE_uncefact.xml,200,54.583428
+2,Java TCP_NODELAY,1,01.04_comprehensive_test_uncefact.xml,200,66.932992
+2,Java TCP_NODELAY,1,04.01a-INVOICE_ubl.xml,200,50.325005
+2,Java TCP_NODELAY,1,02.06a-INVOICE_ubl.xml,200,51.728458
+2,Java TCP_NODELAY,1,02.03a-INVOICE_ubl.xml,200,63.759701
+2,Java TCP_NODELAY,1,04.04a-INVOICE_ubl.xml,200,44.599604
+2,Java TCP_NODELAY,1,03.03a-INVOICE_uncefact.xml,200,44.056841
+2,Java TCP_NODELAY,1,01.04a-INVOICE_uncefact.xml,200,32.305098
+2,Java TCP_NODELAY,1,01.11a-INVOICE_uncefact.xml,200,37.147690
+2,Java TCP_NODELAY,1,02.02a-INVOICE_uncefact.xml,200,63.910216
+2,Java TCP_NODELAY,1,03.02a-INVOICE_uncefact.xml,200,57.435780
+2,Java TCP_NODELAY,1,03.01a-INVOICE_ubl.xml,200,78.507467
+2,Java TCP_NODELAY,1,03.04a-INVOICE_ubl.xml,200,63.155113
+2,Java TCP_NODELAY,1,01.06a-INVOICE_ubl.xml,200,42.848347
+2,Java TCP_NODELAY,1,01.14a-INVOICE_uncefact.xml,200,41.409005
+2,Java TCP_NODELAY,1,01.02a-INVOICE_uncefact.xml,200,32.352826
+2,Java TCP_NODELAY,1,01.01_comprehensive_test_uncefact.xml,200,93.393634
+2,Java TCP_NODELAY,1,01.07a-INVOICE_ubl.xml,200,32.003553
+2,Java,8,01.03a-INVOICE_uncefact.xml,200,80.917970
+2,Java,8,05.01a-INVOICE_ubl.xml,200,103.687767
+2,Java,8,01.18a-INVOICE_uncefact.xml,200,77.090812
+2,Java,8,02.03a-INVOICE_uncefact.xml,200,163.013280
+2,Java,8,01.19a-INVOICE_ubl.xml,200,73.503719
+2,Java,8,02.04a-INVOICE_ubl.xml,200,55.980275
+2,Java,8,01.14a-INVOICE_ubl.xml,200,73.349585
+2,Java,8,01.21a-INVOICE_ubl.xml,200,77.096683
+2,Java,8,01.19a-INVOICE_uncefact.xml,200,70.199468
+2,Java,8,02.06a-INVOICE_ubl.xml,200,101.718503
+2,Java,8,01.06a-INVOICE_ubl.xml,200,117.148951
+2,Java,8,01.06_minimal_test_ubl.xml,200,88.320888
+2,Java,8,04.03a-INVOICE_ubl.xml,200,295.687795
+2,Java,8,02.05a-INVOICE_uncefact.xml,200,78.859640
+2,Java,8,01.04a-INVOICE_ubl.xml,200,63.961435
+2,Java,8,01.21a-INVOICE_uncefact.xml,200,69.044750
+2,Java,8,01.05a-INVOICE_uncefact.xml,200,80.860137
+2,Java,8,01.20a-INVOICE_ubl.xml,200,73.066247
+2,Java,8,01.15a-INVOICE_uncefact.xml,200,61.354074
+2,Java,8,01.04a-INVOICE_uncefact.xml,200,67.586369
+2,Java,8,01.14a-INVOICE_uncefact.xml,200,117.085974
+2,Java,8,01.04_comprehensive_test_ubl.xml,200,150.439267
+2,Java,8,01.05_minimal_test_ubl.xml,200,90.337034
+2,Java,8,01.11a-INVOICE_ubl.xml,200,91.911209
+2,Java,8,02.04a-INVOICE_uncefact.xml,200,74.442449
+2,Java,8,02.02a-INVOICE_ubl.xml,200,103.936562
+2,Java,8,01.20a-INVOICE_uncefact.xml,200,85.754855
+2,Java,8,01.15a-INVOICE_ubl.xml,200,42.297043
+2,Java,8,02.06a-INVOICE_uncefact.xml,200,34.179373
+2,Java,8,03.06a-INVOICE_ubl.xml,200,85.389277
+2,Java,8,01.04_comprehensive_test_uncefact.xml,200,135.159209
+2,Java,8,01.02a-INVOICE_uncefact.xml,200,83.755490
+2,Java,8,01.08a-INVOICE_uncefact.xml,200,114.180854
+2,Java,8,02.01a-cvd_INVOICE_uncefact.xml,200,129.855520
+2,Java,8,01.05_minimal_test_uncefact.xml,200,94.144238
+2,Java,8,02.05a-INVOICE_ubl.xml,200,80.788742
+2,Java,8,01.02a-INVOICE_ubl.xml,200,81.274040
+2,Java,8,01.07a-INVOICE_uncefact.xml,200,72.898536
+2,Java,8,01.03_comprehensive_test_uncefact.xml,200,53.666360
+2,Java,8,03.05a-INVOICE_ubl.xml,200,61.859173
+2,Java,8,04.02a-INVOICE_ubl.xml,200,78.998679
+2,Java,8,04.01a-INVOICE_ubl.xml,200,106.225001
+2,Java,8,03.04a-INVOICE_ubl.xml,200,92.552352
+2,Java,8,03.06a-INVOICE_uncefact.xml,200,96.775041
+2,Java,8,01.18a-INVOICE_ubl.xml,200,137.741224
+2,Java,8,01.02_comprehensive_test_uncefact.xml,200,162.027142
+2,Java,8,01.06a-INVOICE_uncefact.xml,200,83.886413
+2,Java,8,01.01a-INVOICE_uncefact.xml,200,73.939357
+2,Java,8,01.17a-INVOICE_ubl.xml,200,74.983864
+2,Java,8,01.10a-INVOICE_uncefact.xml,200,68.008178
+2,Java,8,02.01a-cvd_INVOICE_ubl.xml,200,86.344828
+2,Java,8,04.04a-INVOICE_ubl.xml,200,78.668236
+2,Java,8,03.02a-INVOICE_uncefact.xml,200,99.514877
+2,Java,8,03.01a-INVOICE_uncefact.xml,200,177.952631
+2,Java,8,01.08a-INVOICE_ubl.xml,200,88.073037
+2,Java,8,01.03a-INVOICE_ubl.xml,200,126.422025
+2,Java,8,03.07a-INVOICE_uncefact.xml,200,108.441200
+2,Java,8,03.05a-INVOICE_uncefact.xml,200,53.583415
+2,Java,8,01.12a-INVOICE_uncefact.xml,200,66.537155
+2,Java,8,01.12a-INVOICE_ubl.xml,200,81.899801
+2,Java,8,01.05a-INVOICE_ubl.xml,200,81.932330
+2,Java,8,03.03a-INVOICE_uncefact.xml,200,75.011037
+2,Java,8,03.01a-INVOICE_ubl.xml,200,93.201893
+2,Java,8,01.01a-INVOICE_ubl.xml,200,54.412452
+2,Java,8,01.06_minimal_test_uncefact.xml,200,85.421784
+2,Java,8,03.02a-INVOICE_ubl.xml,200,124.705266
+2,Java,8,01.13a-INVOICE_uncefact.xml,200,152.870658
+2,Java,8,01.09a-INVOICE_ubl.xml,200,72.247446
+2,Java,8,01.03_comprehensive_test_ubl.xml,200,59.592536
+2,Java,8,01.09a-INVOICE_uncefact.xml,200,67.510792
+2,Java,8,02.01a-INVOICE_uncefact.xml,200,42.426138
+2,Java,8,03.07a-INVOICE_ubl.xml,200,118.481473
+2,Java,8,02.03a-INVOICE_ubl.xml,200,60.561055
+2,Java,8,02.02a-INVOICE_uncefact.xml,200,108.613084
+2,Java,8,01.07a-INVOICE_ubl.xml,200,76.799655
+2,Java,8,04.05a-INVOICE_uncefact.xml,200,96.816237
+2,Java,8,03.04a-INVOICE_uncefact.xml,200,198.702440
+2,Java,8,01.17a-INVOICE_uncefact.xml,200,109.064981
+2,Java,8,01.10a-INVOICE_ubl.xml,200,77.872899
+2,Java,8,02.01a-INVOICE_ubl.xml,200,67.562035
+2,Java,8,01.01_comprehensive_test_ubl.xml,200,61.654626
+2,Java,8,03.03a-INVOICE_ubl.xml,200,66.833653
+2,Java,8,01.02_comprehensive_test_ubl.xml,200,63.625651
+2,Java,8,01.13a-INVOICE_ubl.xml,200,93.253945
+2,Java,8,01.11a-INVOICE_uncefact.xml,200,66.849823
+2,Java,8,01.01_comprehensive_test_uncefact.xml,200,152.438210
+2,Java,4,01.08a-INVOICE_uncefact.xml,200,54.961386
+2,Java,4,04.05a-INVOICE_uncefact.xml,200,75.611017
+2,Java,4,05.01a-INVOICE_ubl.xml,200,83.978237
+2,Java,4,02.01a-cvd_INVOICE_uncefact.xml,200,71.725207
+2,Java,4,01.18a-INVOICE_uncefact.xml,200,80.077284
+2,Java,4,02.03a-INVOICE_uncefact.xml,200,62.328556
+2,Java,4,01.03a-INVOICE_ubl.xml,200,80.622102
+2,Java,4,03.07a-INVOICE_uncefact.xml,200,125.752460
+2,Java,4,01.02a-INVOICE_ubl.xml,200,69.176753
+2,Java,4,01.01a-INVOICE_uncefact.xml,200,74.057152
+2,Java,4,03.05a-INVOICE_uncefact.xml,200,51.876181
+2,Java,4,01.09a-INVOICE_uncefact.xml,200,67.166700
+2,Java,4,01.14a-INVOICE_ubl.xml,200,73.794821
+2,Java,4,01.05a-INVOICE_uncefact.xml,200,78.049570
+2,Java,4,03.05a-INVOICE_ubl.xml,200,52.302428
+2,Java,4,02.06a-INVOICE_uncefact.xml,200,50.817027
+2,Java,4,01.20a-INVOICE_ubl.xml,200,113.821733
+2,Java,4,01.19a-INVOICE_uncefact.xml,200,76.010169
+2,Java,4,01.15a-INVOICE_uncefact.xml,200,62.165145
+2,Java,4,02.06a-INVOICE_ubl.xml,200,53.848049
+2,Java,4,01.04a-INVOICE_uncefact.xml,200,69.843676
+2,Java,4,03.02a-INVOICE_uncefact.xml,200,58.878138
+2,Java,4,01.14a-INVOICE_uncefact.xml,200,93.136013
+2,Java,4,03.06a-INVOICE_uncefact.xml,200,59.980256
+2,Java,4,03.01a-INVOICE_uncefact.xml,200,92.390294
+2,Java,4,04.03a-INVOICE_ubl.xml,200,125.565333
+2,Java,4,01.05_minimal_test_ubl.xml,200,69.774760
+2,Java,4,01.11a-INVOICE_ubl.xml,200,85.904453
+2,Java,4,01.17a-INVOICE_uncefact.xml,200,74.987913
+2,Java,4,01.06a-INVOICE_uncefact.xml,200,125.052637
+2,Java,4,01.09a-INVOICE_ubl.xml,200,74.808334
+2,Java,4,02.01a-INVOICE_ubl.xml,200,61.930278
+2,Java,4,01.07a-INVOICE_uncefact.xml,200,72.058910
+2,Java,4,01.01_comprehensive_test_ubl.xml,200,137.248767
+2,Java,4,03.03a-INVOICE_ubl.xml,200,80.668586
+2,Java,4,01.21a-INVOICE_ubl.xml,200,72.084698
+2,Java,4,03.06a-INVOICE_ubl.xml,200,116.876413
+2,Java,4,04.02a-INVOICE_ubl.xml,200,74.961643
+2,Java,4,01.13a-INVOICE_ubl.xml,200,87.930539
+2,Java,4,02.03a-INVOICE_ubl.xml,200,61.125852
+2,Java,4,01.11a-INVOICE_uncefact.xml,200,76.882951
+2,Java,4,03.04a-INVOICE_ubl.xml,200,71.025145
+2,Java,4,01.02a-INVOICE_uncefact.xml,200,78.811137
+2,Java,4,01.06_minimal_test_ubl.xml,200,53.756576
+2,Java,4,01.03a-INVOICE_uncefact.xml,200,75.517364
+2,Java,4,01.06_minimal_test_uncefact.xml,200,76.973755
+2,Java,4,03.04a-INVOICE_uncefact.xml,200,78.793674
+2,Java,4,01.08a-INVOICE_ubl.xml,200,77.008221
+2,Java,4,01.05_minimal_test_uncefact.xml,200,71.991733
+2,Java,4,02.04a-INVOICE_uncefact.xml,200,60.582711
+2,Java,4,02.05a-INVOICE_ubl.xml,200,118.774628
+2,Java,4,01.10a-INVOICE_ubl.xml,200,74.625902
+2,Java,4,01.04a-INVOICE_ubl.xml,200,68.982025
+2,Java,4,01.03_comprehensive_test_ubl.xml,200,66.673607
+2,Java,4,01.21a-INVOICE_uncefact.xml,200,71.252284
+2,Java,4,01.17a-INVOICE_ubl.xml,200,74.037327
+2,Java,4,01.03_comprehensive_test_uncefact.xml,200,70.206239
+2,Java,4,01.12a-INVOICE_ubl.xml,200,81.704405
+2,Java,4,03.07a-INVOICE_ubl.xml,200,132.272919
+2,Java,4,02.01a-cvd_INVOICE_ubl.xml,200,101.496051
+2,Java,4,04.01a-INVOICE_ubl.xml,200,91.158284
+2,Java,4,04.04a-INVOICE_ubl.xml,200,68.924868
+2,Java,4,02.02a-INVOICE_uncefact.xml,200,60.727326
+2,Java,4,01.06a-INVOICE_ubl.xml,200,84.123136
+2,Java,4,01.07a-INVOICE_ubl.xml,200,74.051476
+2,Java,4,01.01a-INVOICE_ubl.xml,200,56.216612
+2,Java,4,01.04_comprehensive_test_ubl.xml,200,113.782279
+2,Java,4,01.18a-INVOICE_ubl.xml,200,79.983089
+2,Java,4,03.02a-INVOICE_ubl.xml,200,59.398098
+2,Java,4,01.02_comprehensive_test_uncefact.xml,200,89.851978
+2,Java,4,01.13a-INVOICE_uncefact.xml,200,96.482719
+2,Java,4,02.05a-INVOICE_uncefact.xml,200,133.027301
+2,Java,4,02.02a-INVOICE_ubl.xml,200,57.416675
+2,Java,4,01.19a-INVOICE_ubl.xml,200,79.505314
+2,Java,4,02.04a-INVOICE_ubl.xml,200,57.028447
+2,Java,4,01.20a-INVOICE_uncefact.xml,200,76.873350
+2,Java,4,01.12a-INVOICE_uncefact.xml,200,77.067645
+2,Java,4,01.15a-INVOICE_ubl.xml,200,53.853224
+2,Java,4,02.01a-INVOICE_uncefact.xml,200,64.042238
+2,Java,4,01.10a-INVOICE_uncefact.xml,200,74.987826
+2,Java,4,01.02_comprehensive_test_ubl.xml,200,100.771967
+2,Java,4,01.05a-INVOICE_ubl.xml,200,75.180674
+2,Java,4,01.04_comprehensive_test_uncefact.xml,200,111.266687
+2,Java,4,03.03a-INVOICE_uncefact.xml,200,85.777347
+2,Java,4,03.01a-INVOICE_ubl.xml,200,80.820435
+2,Java,4,01.01_comprehensive_test_uncefact.xml,200,96.358210
+2,Java,2,03.06a-INVOICE_uncefact.xml,200,40.943508
+2,Java,2,01.06_minimal_test_ubl.xml,200,67.415235
+2,Java,2,04.05a-INVOICE_uncefact.xml,200,74.628959
+2,Java,2,01.04_comprehensive_test_ubl.xml,200,67.360846
+2,Java,2,01.06_minimal_test_uncefact.xml,200,100.698256
+2,Java,2,04.03a-INVOICE_ubl.xml,200,111.511208
+2,Java,2,02.01a-cvd_INVOICE_uncefact.xml,200,66.715237
+2,Java,2,01.05_minimal_test_ubl.xml,200,72.726729
+2,Java,2,01.18a-INVOICE_uncefact.xml,200,79.020295
+2,Java,2,01.11a-INVOICE_ubl.xml,200,81.929947
+2,Java,2,02.03a-INVOICE_uncefact.xml,200,94.384092
+2,Java,2,01.03a-INVOICE_ubl.xml,200,81.475938
+2,Java,2,02.04a-INVOICE_uncefact.xml,200,102.677000
+2,Java,2,02.05a-INVOICE_uncefact.xml,200,149.272164
+2,Java,2,03.07a-INVOICE_uncefact.xml,200,163.391860
+2,Java,2,01.09a-INVOICE_ubl.xml,200,81.634753
+2,Java,2,01.02a-INVOICE_ubl.xml,200,77.006385
+2,Java,2,01.04a-INVOICE_ubl.xml,200,76.891359
+2,Java,2,02.01a-INVOICE_ubl.xml,200,91.114183
+2,Java,2,02.04a-INVOICE_ubl.xml,200,94.630353
+2,Java,2,03.05a-INVOICE_uncefact.xml,200,81.865403
+2,Java,2,01.21a-INVOICE_uncefact.xml,200,81.339085
+2,Java,2,01.01_comprehensive_test_ubl.xml,200,134.511223
+2,Java,2,01.14a-INVOICE_ubl.xml,200,75.399446
+2,Java,2,01.03_comprehensive_test_uncefact.xml,200,73.052118
+2,Java,2,01.15a-INVOICE_ubl.xml,200,72.196516
+2,Java,2,02.01a-INVOICE_uncefact.xml,200,70.281458
+2,Java,2,03.05a-INVOICE_ubl.xml,200,51.415692
+2,Java,2,01.21a-INVOICE_ubl.xml,200,70.837124
+2,Java,2,02.06a-INVOICE_uncefact.xml,200,82.216482
+2,Java,2,03.06a-INVOICE_ubl.xml,200,75.855774
+2,Java,2,01.02_comprehensive_test_ubl.xml,200,71.218889
+2,Java,2,02.01a-cvd_INVOICE_ubl.xml,200,59.926489
+2,Java,2,01.05a-INVOICE_ubl.xml,200,79.646105
+2,Java,2,01.15a-INVOICE_uncefact.xml,200,54.150332
+2,Java,2,01.04_comprehensive_test_uncefact.xml,200,69.517693
+2,Java,2,02.06a-INVOICE_ubl.xml,200,50.162630
+2,Java,2,04.04a-INVOICE_ubl.xml,200,81.068125
+2,Java,2,01.04a-INVOICE_uncefact.xml,200,74.111236
+2,Java,2,02.02a-INVOICE_uncefact.xml,200,66.943217
+2,Java,2,03.01a-INVOICE_ubl.xml,200,76.354784
+2,Java,2,01.06a-INVOICE_ubl.xml,200,80.524000
+2,Java,2,01.14a-INVOICE_uncefact.xml,200,75.968539
+2,Java,2,01.01_comprehensive_test_uncefact.xml,200,96.629808
+2,Java,2,01.01a-INVOICE_ubl.xml,200,36.696656
+2,Java,2,01.08a-INVOICE_uncefact.xml,200,71.671323
+2,Java,2,01.03a-INVOICE_uncefact.xml,200,75.430181
+2,Java,2,03.01a-INVOICE_uncefact.xml,200,79.530656
+2,Java,2,05.01a-INVOICE_ubl.xml,200,108.163468
+2,Java,2,01.18a-INVOICE_ubl.xml,200,75.996300
+2,Java,2,03.04a-INVOICE_uncefact.xml,200,75.320082
+2,Java,2,03.02a-INVOICE_ubl.xml,200,50.414511
+2,Java,2,01.08a-INVOICE_ubl.xml,200,72.074323
+2,Java,2,01.02_comprehensive_test_uncefact.xml,200,86.144386
+2,Java,2,01.05_minimal_test_uncefact.xml,200,78.885372
+2,Java,2,01.13a-INVOICE_uncefact.xml,200,120.002794
+2,Java,2,01.17a-INVOICE_uncefact.xml,200,89.789352
+2,Java,2,02.05a-INVOICE_ubl.xml,200,135.493128
+2,Java,2,01.06a-INVOICE_uncefact.xml,200,92.645535
+2,Java,2,01.10a-INVOICE_ubl.xml,200,77.714178
+2,Java,2,02.02a-INVOICE_ubl.xml,200,111.411250
+2,Java,2,01.19a-INVOICE_ubl.xml,200,85.560893
+2,Java,2,01.01a-INVOICE_uncefact.xml,200,72.183261
+2,Java,2,01.03_comprehensive_test_ubl.xml,200,125.563971
+2,Java,2,01.07a-INVOICE_uncefact.xml,200,83.334638
+2,Java,2,01.20a-INVOICE_uncefact.xml,200,97.933777
+2,Java,2,01.09a-INVOICE_uncefact.xml,200,97.926763
+2,Java,2,01.17a-INVOICE_ubl.xml,200,87.592266
+2,Java,2,01.12a-INVOICE_uncefact.xml,200,83.349953
+2,Java,2,01.05a-INVOICE_uncefact.xml,200,76.960720
+2,Java,2,03.03a-INVOICE_ubl.xml,200,93.045656
+2,Java,2,01.12a-INVOICE_ubl.xml,200,77.923436
+2,Java,2,01.10a-INVOICE_uncefact.xml,200,73.909931
+2,Java,2,03.07a-INVOICE_ubl.xml,200,124.593982
+2,Java,2,01.20a-INVOICE_ubl.xml,200,77.410586
+2,Java,2,04.02a-INVOICE_ubl.xml,200,73.902492
+2,Java,2,01.19a-INVOICE_uncefact.xml,200,77.049774
+2,Java,2,01.13a-INVOICE_ubl.xml,200,84.856260
+2,Java,2,04.01a-INVOICE_ubl.xml,200,90.086576
+2,Java,2,02.03a-INVOICE_ubl.xml,200,60.514814
+2,Java,2,03.03a-INVOICE_uncefact.xml,200,87.479360
+2,Java,2,01.11a-INVOICE_uncefact.xml,200,74.844996
+2,Java,2,03.02a-INVOICE_uncefact.xml,200,76.024566
+2,Java,2,03.04a-INVOICE_ubl.xml,200,107.905526
+2,Java,2,01.02a-INVOICE_uncefact.xml,200,67.885732
+2,Java,2,01.07a-INVOICE_ubl.xml,200,69.008765
+2,Java,1,01.01a-INVOICE_ubl.xml,200,33.583532
+2,Java,1,03.06a-INVOICE_uncefact.xml,200,80.318235
+2,Java,1,01.08a-INVOICE_uncefact.xml,200,84.933811
+2,Java,1,01.06_minimal_test_ubl.xml,200,68.935394
+2,Java,1,01.03a-INVOICE_uncefact.xml,200,75.018584
+2,Java,1,04.05a-INVOICE_uncefact.xml,200,73.963024
+2,Java,1,01.04_comprehensive_test_ubl.xml,200,68.262044
+2,Java,1,03.01a-INVOICE_uncefact.xml,200,88.647551
+2,Java,1,01.06_minimal_test_uncefact.xml,200,82.335247
+2,Java,1,05.01a-INVOICE_ubl.xml,200,87.945032
+2,Java,1,04.03a-INVOICE_ubl.xml,200,173.965576
+2,Java,1,01.18a-INVOICE_ubl.xml,200,76.006353
+2,Java,1,03.04a-INVOICE_uncefact.xml,200,72.282671
+2,Java,1,02.01a-cvd_INVOICE_uncefact.xml,200,64.256091
+2,Java,1,03.02a-INVOICE_ubl.xml,200,62.423585
+2,Java,1,01.05_minimal_test_ubl.xml,200,70.877430
+2,Java,1,01.08a-INVOICE_ubl.xml,200,73.938154
+2,Java,1,01.18a-INVOICE_uncefact.xml,200,79.073757
+2,Java,1,01.02_comprehensive_test_uncefact.xml,200,73.350404
+2,Java,1,01.11a-INVOICE_ubl.xml,200,76.535181
+2,Java,1,01.05_minimal_test_uncefact.xml,200,69.092617
+2,Java,1,02.03a-INVOICE_uncefact.xml,200,91.716628
+2,Java,1,01.13a-INVOICE_uncefact.xml,200,101.178769
+2,Java,1,01.03a-INVOICE_ubl.xml,200,73.861516
+2,Java,1,01.17a-INVOICE_uncefact.xml,200,74.974641
+2,Java,1,02.04a-INVOICE_uncefact.xml,200,60.821231
+2,Java,1,02.05a-INVOICE_ubl.xml,200,89.692976
+2,Java,1,02.05a-INVOICE_uncefact.xml,200,92.384952
+2,Java,1,01.06a-INVOICE_uncefact.xml,200,84.068176
+2,Java,1,03.07a-INVOICE_uncefact.xml,200,172.882378
+2,Java,1,01.10a-INVOICE_ubl.xml,200,77.065753
+2,Java,1,02.02a-INVOICE_ubl.xml,200,60.842832
+2,Java,1,01.09a-INVOICE_ubl.xml,200,70.079581
+2,Java,1,01.02a-INVOICE_ubl.xml,200,69.795446
+2,Java,1,01.19a-INVOICE_ubl.xml,200,74.046232
+2,Java,1,01.04a-INVOICE_ubl.xml,200,68.075485
+2,Java,1,01.01a-INVOICE_uncefact.xml,200,75.916306
+2,Java,1,02.01a-INVOICE_ubl.xml,200,110.037225
+2,Java,1,01.03_comprehensive_test_ubl.xml,200,82.832455
+2,Java,1,02.04a-INVOICE_ubl.xml,200,68.922249
+2,Java,1,01.07a-INVOICE_uncefact.xml,200,74.027011
+2,Java,1,03.05a-INVOICE_uncefact.xml,200,61.625877
+2,Java,1,01.20a-INVOICE_uncefact.xml,200,80.402067
+2,Java,1,01.21a-INVOICE_uncefact.xml,200,81.842867
+2,Java,1,01.09a-INVOICE_uncefact.xml,200,70.019018
+2,Java,1,01.01_comprehensive_test_ubl.xml,200,93.592744
+2,Java,1,01.17a-INVOICE_ubl.xml,200,78.292564
+2,Java,1,01.14a-INVOICE_ubl.xml,200,75.026270
+2,Java,1,01.12a-INVOICE_uncefact.xml,200,80.994765
+2,Java,1,01.03_comprehensive_test_uncefact.xml,200,68.013097
+2,Java,1,01.05a-INVOICE_uncefact.xml,200,77.987402
+2,Java,1,01.15a-INVOICE_ubl.xml,200,79.107145
+2,Java,1,03.03a-INVOICE_ubl.xml,200,76.769808
+2,Java,1,02.01a-INVOICE_uncefact.xml,200,100.959675
+2,Java,1,01.12a-INVOICE_ubl.xml,200,80.938027
+2,Java,1,03.05a-INVOICE_ubl.xml,200,54.496097
+2,Java,1,01.21a-INVOICE_ubl.xml,200,68.502663
+2,Java,1,01.10a-INVOICE_uncefact.xml,200,70.667744
+2,Java,1,02.06a-INVOICE_uncefact.xml,200,53.970860
+2,Java,1,03.07a-INVOICE_ubl.xml,200,122.474098
+2,Java,1,03.06a-INVOICE_ubl.xml,200,75.652695
+2,Java,1,01.20a-INVOICE_ubl.xml,200,71.127307
+2,Java,1,01.02_comprehensive_test_ubl.xml,200,74.832726
+2,Java,1,04.02a-INVOICE_ubl.xml,200,75.001868
+2,Java,1,02.01a-cvd_INVOICE_ubl.xml,200,62.418481
+2,Java,1,01.19a-INVOICE_uncefact.xml,200,74.590391
+2,Java,1,01.05a-INVOICE_ubl.xml,200,79.104385
+2,Java,1,01.13a-INVOICE_ubl.xml,200,84.865537
+2,Java,1,01.15a-INVOICE_uncefact.xml,200,60.297872
+2,Java,1,01.04_comprehensive_test_uncefact.xml,200,71.532872
+2,Java,1,04.01a-INVOICE_ubl.xml,200,128.063711
+2,Java,1,02.06a-INVOICE_ubl.xml,200,51.694777
+2,Java,1,02.03a-INVOICE_ubl.xml,200,61.816094
+2,Java,1,04.04a-INVOICE_ubl.xml,200,81.333755
+2,Java,1,03.03a-INVOICE_uncefact.xml,200,64.995822
+2,Java,1,01.04a-INVOICE_uncefact.xml,200,71.957864
+2,Java,1,01.11a-INVOICE_uncefact.xml,200,74.911479
+2,Java,1,02.02a-INVOICE_uncefact.xml,200,72.828058
+2,Java,1,03.02a-INVOICE_uncefact.xml,200,60.777027
+2,Java,1,03.01a-INVOICE_ubl.xml,200,72.702736
+2,Java,1,03.04a-INVOICE_ubl.xml,200,61.037100
+2,Java,1,01.06a-INVOICE_ubl.xml,200,80.435476
+2,Java,1,01.14a-INVOICE_uncefact.xml,200,74.103858
+2,Java,1,01.02a-INVOICE_uncefact.xml,200,69.963682
+2,Java,1,01.01_comprehensive_test_uncefact.xml,200,106.363621
+2,Java,1,01.07a-INVOICE_ubl.xml,200,67.508067
+3,Java TCP_NODELAY,2,04.01a-INVOICE_ubl.xml,200,95.193637
+3,Java TCP_NODELAY,2,03.07a-INVOICE_uncefact.xml,200,140.827503
+3,Java TCP_NODELAY,2,01.20a-INVOICE_ubl.xml,200,55.178334
+3,Java TCP_NODELAY,2,04.03a-INVOICE_ubl.xml,200,236.440499
+3,Java TCP_NODELAY,2,01.03a-INVOICE_ubl.xml,200,90.348739
+3,Java TCP_NODELAY,2,03.01a-INVOICE_ubl.xml,200,101.395395
+3,Java TCP_NODELAY,2,01.11a-INVOICE_ubl.xml,200,52.748329
+3,Java TCP_NODELAY,2,01.05_minimal_test_ubl.xml,200,32.933217
+3,Java TCP_NODELAY,2,01.18a-INVOICE_ubl.xml,200,80.057029
+3,Java TCP_NODELAY,2,02.01a-INVOICE_ubl.xml,200,55.622305
+3,Java TCP_NODELAY,2,02.01a-cvd_INVOICE_uncefact.xml,200,57.545071
+3,Java TCP_NODELAY,2,03.07a-INVOICE_ubl.xml,200,125.228837
+3,Java TCP_NODELAY,2,01.17a-INVOICE_uncefact.xml,200,81.257990
+3,Java TCP_NODELAY,2,03.03a-INVOICE_ubl.xml,200,46.433417
+3,Java TCP_NODELAY,2,02.05a-INVOICE_uncefact.xml,200,83.954350
+3,Java TCP_NODELAY,2,01.19a-INVOICE_uncefact.xml,200,28.074159
+3,Java TCP_NODELAY,2,01.20a-INVOICE_uncefact.xml,200,36.319662
+3,Java TCP_NODELAY,2,01.11a-INVOICE_uncefact.xml,200,108.185126
+3,Java TCP_NODELAY,2,01.12a-INVOICE_uncefact.xml,200,39.064801
+3,Java TCP_NODELAY,2,03.04a-INVOICE_ubl.xml,200,194.339933
+3,Java TCP_NODELAY,2,01.21a-INVOICE_ubl.xml,200,35.760303
+3,Java TCP_NODELAY,2,01.04_comprehensive_test_uncefact.xml,200,125.079476
+3,Java TCP_NODELAY,2,03.02a-INVOICE_uncefact.xml,200,55.063284
+3,Java TCP_NODELAY,2,04.02a-INVOICE_ubl.xml,200,58.329684
+3,Java TCP_NODELAY,2,01.06a-INVOICE_ubl.xml,200,29.350678
+3,Java TCP_NODELAY,2,01.17a-INVOICE_ubl.xml,200,30.009072
+3,Java TCP_NODELAY,2,01.15a-INVOICE_ubl.xml,200,64.516827
+3,Java TCP_NODELAY,2,01.03_comprehensive_test_uncefact.xml,200,82.252631
+3,Java TCP_NODELAY,2,01.02_comprehensive_test_ubl.xml,200,98.747009
+3,Java TCP_NODELAY,2,01.13a-INVOICE_ubl.xml,200,44.189646
+3,Java TCP_NODELAY,2,01.06_minimal_test_ubl.xml,200,36.584364
+3,Java TCP_NODELAY,2,01.03_comprehensive_test_ubl.xml,200,52.939886
+3,Java TCP_NODELAY,2,03.04a-INVOICE_uncefact.xml,200,67.174484
+3,Java TCP_NODELAY,2,02.02a-INVOICE_ubl.xml,200,51.880605
+3,Java TCP_NODELAY,2,02.06a-INVOICE_ubl.xml,200,93.760205
+3,Java TCP_NODELAY,2,01.02_comprehensive_test_uncefact.xml,200,69.992523
+3,Java TCP_NODELAY,2,01.04_comprehensive_test_ubl.xml,200,100.400584
+3,Java TCP_NODELAY,2,01.19a-INVOICE_ubl.xml,200,34.538926
+3,Java TCP_NODELAY,2,02.01a-INVOICE_uncefact.xml,200,65.991995
+3,Java TCP_NODELAY,2,01.02a-INVOICE_ubl.xml,200,17.189013
+3,Java TCP_NODELAY,2,01.01a-INVOICE_ubl.xml,200,63.672822
+3,Java TCP_NODELAY,2,01.14a-INVOICE_ubl.xml,200,66.769496
+3,Java TCP_NODELAY,2,01.01a-INVOICE_uncefact.xml,200,60.629287
+3,Java TCP_NODELAY,2,02.03a-INVOICE_ubl.xml,200,112.831894
+3,Java TCP_NODELAY,2,03.06a-INVOICE_ubl.xml,200,64.367769
+3,Java TCP_NODELAY,2,01.07a-INVOICE_ubl.xml,200,53.318055
+3,Java TCP_NODELAY,2,01.05a-INVOICE_ubl.xml,200,93.492677
+3,Java TCP_NODELAY,2,03.03a-INVOICE_uncefact.xml,200,91.324991
+3,Java TCP_NODELAY,2,05.01a-INVOICE_ubl.xml,200,79.038521
+3,Java TCP_NODELAY,2,01.08a-INVOICE_ubl.xml,200,92.895988
+3,Java TCP_NODELAY,2,01.07a-INVOICE_uncefact.xml,200,82.128904
+3,Java TCP_NODELAY,2,01.05_minimal_test_uncefact.xml,200,47.933915
+3,Java TCP_NODELAY,2,02.04a-INVOICE_ubl.xml,200,68.160565
+3,Java TCP_NODELAY,2,01.06a-INVOICE_uncefact.xml,200,65.836050
+3,Java TCP_NODELAY,2,01.01_comprehensive_test_ubl.xml,200,88.470184
+3,Java TCP_NODELAY,2,03.05a-INVOICE_uncefact.xml,200,68.989356
+3,Java TCP_NODELAY,2,01.04a-INVOICE_uncefact.xml,200,37.627003
+3,Java TCP_NODELAY,2,01.13a-INVOICE_uncefact.xml,200,56.010462
+3,Java TCP_NODELAY,2,01.18a-INVOICE_uncefact.xml,200,46.378171
+3,Java TCP_NODELAY,2,01.09a-INVOICE_uncefact.xml,200,35.791655
+3,Java TCP_NODELAY,2,01.01_comprehensive_test_uncefact.xml,200,184.791796
+3,Java TCP_NODELAY,2,02.05a-INVOICE_ubl.xml,200,186.192772
+3,Java TCP_NODELAY,2,01.10a-INVOICE_ubl.xml,200,29.797243
+3,Java TCP_NODELAY,2,01.21a-INVOICE_uncefact.xml,200,23.600874
+3,Java TCP_NODELAY,2,01.02a-INVOICE_uncefact.xml,200,32.015068
+3,Java TCP_NODELAY,2,02.02a-INVOICE_uncefact.xml,200,87.340920
+3,Java TCP_NODELAY,2,02.04a-INVOICE_uncefact.xml,200,55.940586
+3,Java TCP_NODELAY,2,01.05a-INVOICE_uncefact.xml,200,52.342293
+3,Java TCP_NODELAY,2,02.01a-cvd_INVOICE_ubl.xml,200,42.497901
+3,Java TCP_NODELAY,2,01.06_minimal_test_uncefact.xml,200,23.437073
+3,Java TCP_NODELAY,2,03.06a-INVOICE_uncefact.xml,200,47.000146
+3,Java TCP_NODELAY,2,01.10a-INVOICE_uncefact.xml,200,25.626216
+3,Java TCP_NODELAY,2,03.01a-INVOICE_uncefact.xml,200,125.481410
+3,Java TCP_NODELAY,2,03.02a-INVOICE_ubl.xml,200,76.293891
+3,Java TCP_NODELAY,2,04.04a-INVOICE_ubl.xml,200,52.284919
+3,Java TCP_NODELAY,2,01.15a-INVOICE_uncefact.xml,200,62.050782
+3,Java TCP_NODELAY,2,02.06a-INVOICE_uncefact.xml,200,45.464140
+3,Java TCP_NODELAY,2,03.05a-INVOICE_ubl.xml,200,38.271010
+3,Java TCP_NODELAY,2,02.03a-INVOICE_uncefact.xml,200,100.261089
+3,Java TCP_NODELAY,2,01.08a-INVOICE_uncefact.xml,200,39.679486
+3,Java TCP_NODELAY,2,04.05a-INVOICE_uncefact.xml,200,29.781375
+3,Java TCP_NODELAY,2,01.12a-INVOICE_ubl.xml,200,82.037739
+3,Java TCP_NODELAY,2,01.14a-INVOICE_uncefact.xml,200,45.438818
+3,Java TCP_NODELAY,2,01.09a-INVOICE_ubl.xml,200,44.867651
+3,Java TCP_NODELAY,2,01.03a-INVOICE_uncefact.xml,200,28.978087
+3,Java TCP_NODELAY,2,01.04a-INVOICE_ubl.xml,200,20.884637
+3,Java TCP_NODELAY,4,01.14a-INVOICE_ubl.xml,200,22.186765
+3,Java TCP_NODELAY,4,01.01a-INVOICE_uncefact.xml,200,30.447518
+3,Java TCP_NODELAY,4,04.03a-INVOICE_ubl.xml,200,120.142461
+3,Java TCP_NODELAY,4,01.08a-INVOICE_ubl.xml,200,53.512313
+3,Java TCP_NODELAY,4,01.07a-INVOICE_uncefact.xml,200,45.174305
+3,Java TCP_NODELAY,4,02.04a-INVOICE_ubl.xml,200,80.728054
+3,Java TCP_NODELAY,4,03.07a-INVOICE_ubl.xml,200,213.190470
+3,Java TCP_NODELAY,4,01.04a-INVOICE_uncefact.xml,200,50.295214
+3,Java TCP_NODELAY,4,01.19a-INVOICE_uncefact.xml,200,37.042733
+3,Java TCP_NODELAY,4,01.11a-INVOICE_uncefact.xml,200,77.954198
+3,Java TCP_NODELAY,4,02.05a-INVOICE_ubl.xml,200,88.362327
+3,Java TCP_NODELAY,4,01.02a-INVOICE_uncefact.xml,200,20.240532
+3,Java TCP_NODELAY,4,02.04a-INVOICE_uncefact.xml,200,72.854128
+3,Java TCP_NODELAY,4,01.05a-INVOICE_uncefact.xml,200,57.434554
+3,Java TCP_NODELAY,4,01.06_minimal_test_uncefact.xml,200,28.252267
+3,Java TCP_NODELAY,4,01.03_comprehensive_test_uncefact.xml,200,117.730156
+3,Java TCP_NODELAY,4,01.13a-INVOICE_ubl.xml,200,43.906798
+3,Java TCP_NODELAY,4,03.04a-INVOICE_uncefact.xml,200,40.264810
+3,Java TCP_NODELAY,4,03.05a-INVOICE_ubl.xml,200,33.688465
+3,Java TCP_NODELAY,4,01.08a-INVOICE_uncefact.xml,200,25.803586
+3,Java TCP_NODELAY,4,04.05a-INVOICE_uncefact.xml,200,45.405541
+3,Java TCP_NODELAY,4,01.14a-INVOICE_uncefact.xml,200,47.902223
+3,Java TCP_NODELAY,4,02.01a-INVOICE_uncefact.xml,200,117.631512
+3,Java TCP_NODELAY,4,03.07a-INVOICE_uncefact.xml,200,105.164364
+3,Java TCP_NODELAY,4,01.05a-INVOICE_ubl.xml,200,35.145386
+3,Java TCP_NODELAY,4,05.01a-INVOICE_ubl.xml,200,53.089053
+3,Java TCP_NODELAY,4,01.05_minimal_test_ubl.xml,200,41.875465
+3,Java TCP_NODELAY,4,01.18a-INVOICE_ubl.xml,200,90.083377
+3,Java TCP_NODELAY,4,01.06a-INVOICE_uncefact.xml,200,247.535844
+3,Java TCP_NODELAY,4,01.13a-INVOICE_uncefact.xml,200,43.991666
+3,Java TCP_NODELAY,4,01.09a-INVOICE_uncefact.xml,200,28.575204
+3,Java TCP_NODELAY,4,01.20a-INVOICE_uncefact.xml,200,28.761412
+3,Java TCP_NODELAY,4,01.12a-INVOICE_uncefact.xml,200,41.574167
+3,Java TCP_NODELAY,4,03.04a-INVOICE_ubl.xml,200,53.427410
+3,Java TCP_NODELAY,4,01.10a-INVOICE_ubl.xml,200,25.652269
+3,Java TCP_NODELAY,4,01.04_comprehensive_test_uncefact.xml,200,154.401516
+3,Java TCP_NODELAY,4,01.17a-INVOICE_ubl.xml,200,39.907436
+3,Java TCP_NODELAY,4,03.06a-INVOICE_uncefact.xml,200,31.898752
+3,Java TCP_NODELAY,4,01.10a-INVOICE_uncefact.xml,200,28.249887
+3,Java TCP_NODELAY,4,03.02a-INVOICE_ubl.xml,200,103.381661
+3,Java TCP_NODELAY,4,01.03_comprehensive_test_ubl.xml,200,63.239032
+3,Java TCP_NODELAY,4,02.06a-INVOICE_ubl.xml,200,66.135425
+3,Java TCP_NODELAY,4,01.12a-INVOICE_ubl.xml,200,49.924705
+3,Java TCP_NODELAY,4,01.09a-INVOICE_ubl.xml,200,45.777833
+3,Java TCP_NODELAY,4,01.03a-INVOICE_uncefact.xml,200,85.198167
+3,Java TCP_NODELAY,4,04.01a-INVOICE_ubl.xml,200,50.386789
+3,Java TCP_NODELAY,4,01.20a-INVOICE_ubl.xml,200,30.844699
+3,Java TCP_NODELAY,4,03.06a-INVOICE_ubl.xml,200,41.672564
+3,Java TCP_NODELAY,4,03.03a-INVOICE_uncefact.xml,200,48.805146
+3,Java TCP_NODELAY,4,03.01a-INVOICE_ubl.xml,200,67.346519
+3,Java TCP_NODELAY,4,02.01a-INVOICE_ubl.xml,200,133.875562
+3,Java TCP_NODELAY,4,01.17a-INVOICE_uncefact.xml,200,193.901626
+3,Java TCP_NODELAY,4,03.03a-INVOICE_ubl.xml,200,45.798944
+3,Java TCP_NODELAY,4,01.18a-INVOICE_uncefact.xml,200,33.987141
+3,Java TCP_NODELAY,4,01.01_comprehensive_test_uncefact.xml,200,110.387657
+3,Java TCP_NODELAY,4,01.21a-INVOICE_ubl.xml,200,70.118676
+3,Java TCP_NODELAY,4,03.02a-INVOICE_uncefact.xml,200,48.974074
+3,Java TCP_NODELAY,4,04.02a-INVOICE_ubl.xml,200,44.635390
+3,Java TCP_NODELAY,4,01.06a-INVOICE_ubl.xml,200,63.731402
+3,Java TCP_NODELAY,4,01.15a-INVOICE_ubl.xml,200,44.781367
+3,Java TCP_NODELAY,4,01.02_comprehensive_test_ubl.xml,200,103.655590
+3,Java TCP_NODELAY,4,01.06_minimal_test_ubl.xml,200,21.951602
+3,Java TCP_NODELAY,4,01.15a-INVOICE_uncefact.xml,200,32.290246
+3,Java TCP_NODELAY,4,02.02a-INVOICE_ubl.xml,200,63.997132
+3,Java TCP_NODELAY,4,01.02_comprehensive_test_uncefact.xml,200,75.621265
+3,Java TCP_NODELAY,4,01.19a-INVOICE_ubl.xml,200,52.137222
+3,Java TCP_NODELAY,4,01.04a-INVOICE_ubl.xml,200,75.388440
+3,Java TCP_NODELAY,4,01.01a-INVOICE_ubl.xml,200,29.281049
+3,Java TCP_NODELAY,4,02.03a-INVOICE_ubl.xml,200,66.646856
+3,Java TCP_NODELAY,4,01.07a-INVOICE_ubl.xml,200,33.072371
+3,Java TCP_NODELAY,4,01.03a-INVOICE_ubl.xml,200,54.437952
+3,Java TCP_NODELAY,4,01.11a-INVOICE_ubl.xml,200,54.450900
+3,Java TCP_NODELAY,4,01.05_minimal_test_uncefact.xml,200,67.266468
+3,Java TCP_NODELAY,4,02.01a-cvd_INVOICE_uncefact.xml,200,49.079537
+3,Java TCP_NODELAY,4,01.01_comprehensive_test_ubl.xml,200,84.488594
+3,Java TCP_NODELAY,4,03.05a-INVOICE_uncefact.xml,200,171.657660
+3,Java TCP_NODELAY,4,02.05a-INVOICE_uncefact.xml,200,182.993530
+3,Java TCP_NODELAY,4,01.21a-INVOICE_uncefact.xml,200,31.735641
+3,Java TCP_NODELAY,4,02.02a-INVOICE_uncefact.xml,200,120.187409
+3,Java TCP_NODELAY,4,02.01a-cvd_INVOICE_ubl.xml,200,79.407245
+3,Java TCP_NODELAY,4,03.01a-INVOICE_uncefact.xml,200,127.635642
+3,Java TCP_NODELAY,4,04.04a-INVOICE_ubl.xml,200,26.197688
+3,Java TCP_NODELAY,4,02.06a-INVOICE_uncefact.xml,200,34.673582
+3,Java TCP_NODELAY,4,02.03a-INVOICE_uncefact.xml,200,77.535172
+3,Java TCP_NODELAY,4,01.04_comprehensive_test_ubl.xml,200,127.089795
+3,Java TCP_NODELAY,4,01.02a-INVOICE_ubl.xml,200,50.077846
+3,Java TCP_NODELAY,8,01.20a-INVOICE_ubl.xml,200,58.795619
+3,Java TCP_NODELAY,8,01.07a-INVOICE_ubl.xml,200,42.030587
+3,Java TCP_NODELAY,8,03.01a-INVOICE_ubl.xml,200,90.138966
+3,Java TCP_NODELAY,8,01.13a-INVOICE_uncefact.xml,200,53.646734
+3,Java TCP_NODELAY,8,03.04a-INVOICE_ubl.xml,200,36.372085
+3,Java TCP_NODELAY,8,03.02a-INVOICE_uncefact.xml,200,30.953928
+3,Java TCP_NODELAY,8,03.06a-INVOICE_uncefact.xml,200,20.937397
+3,Java TCP_NODELAY,8,03.02a-INVOICE_ubl.xml,200,28.344303
+3,Java TCP_NODELAY,8,02.06a-INVOICE_uncefact.xml,200,28.939600
+3,Java TCP_NODELAY,8,01.02_comprehensive_test_uncefact.xml,200,40.014135
+3,Java TCP_NODELAY,8,04.03a-INVOICE_ubl.xml,200,131.867192
+3,Java TCP_NODELAY,8,02.01a-INVOICE_ubl.xml,200,50.063100
+3,Java TCP_NODELAY,8,01.04a-INVOICE_uncefact.xml,200,18.827193
+3,Java TCP_NODELAY,8,01.18a-INVOICE_uncefact.xml,200,42.735264
+3,Java TCP_NODELAY,8,01.12a-INVOICE_uncefact.xml,200,22.353068
+3,Java TCP_NODELAY,8,01.04_comprehensive_test_uncefact.xml,200,41.785459
+3,Java TCP_NODELAY,8,01.15a-INVOICE_ubl.xml,200,30.482086
+3,Java TCP_NODELAY,8,01.03_comprehensive_test_ubl.xml,200,40.734908
+3,Java TCP_NODELAY,8,01.08a-INVOICE_uncefact.xml,200,17.488817
+3,Java TCP_NODELAY,8,01.04_comprehensive_test_ubl.xml,200,39.157808
+3,Java TCP_NODELAY,8,04.01a-INVOICE_ubl.xml,200,94.683356
+3,Java TCP_NODELAY,8,05.01a-INVOICE_ubl.xml,200,47.735868
+3,Java TCP_NODELAY,8,02.01a-cvd_INVOICE_uncefact.xml,200,70.544386
+3,Java TCP_NODELAY,8,01.19a-INVOICE_uncefact.xml,200,43.782040
+3,Java TCP_NODELAY,8,01.21a-INVOICE_ubl.xml,200,15.400745
+3,Java TCP_NODELAY,8,01.02a-INVOICE_uncefact.xml,200,14.746050
+3,Java TCP_NODELAY,8,04.02a-INVOICE_ubl.xml,200,18.613301
+3,Java TCP_NODELAY,8,02.01a-cvd_INVOICE_ubl.xml,200,33.577423
+3,Java TCP_NODELAY,8,01.06_minimal_test_ubl.xml,200,16.726217
+3,Java TCP_NODELAY,8,01.15a-INVOICE_uncefact.xml,200,39.247790
+3,Java TCP_NODELAY,8,04.05a-INVOICE_uncefact.xml,200,25.317564
+3,Java TCP_NODELAY,8,01.04a-INVOICE_ubl.xml,200,15.178038
+3,Java TCP_NODELAY,8,03.07a-INVOICE_uncefact.xml,200,163.626920
+3,Java TCP_NODELAY,8,01.17a-INVOICE_uncefact.xml,200,27.359162
+3,Java TCP_NODELAY,8,03.03a-INVOICE_ubl.xml,200,23.583960
+3,Java TCP_NODELAY,8,01.09a-INVOICE_uncefact.xml,200,40.186222
+3,Java TCP_NODELAY,8,02.05a-INVOICE_ubl.xml,200,51.829125
+3,Java TCP_NODELAY,8,01.06_minimal_test_uncefact.xml,200,18.111322
+3,Java TCP_NODELAY,8,01.02_comprehensive_test_ubl.xml,200,52.172441
+3,Java TCP_NODELAY,8,02.06a-INVOICE_ubl.xml,200,51.238854
+3,Java TCP_NODELAY,8,01.14a-INVOICE_ubl.xml,200,68.513126
+3,Java TCP_NODELAY,8,03.03a-INVOICE_uncefact.xml,200,42.311324
+3,Java TCP_NODELAY,8,01.05_minimal_test_ubl.xml,200,18.527384
+3,Java TCP_NODELAY,8,01.05_minimal_test_uncefact.xml,200,19.180049
+3,Java TCP_NODELAY,8,01.06a-INVOICE_uncefact.xml,200,32.835561
+3,Java TCP_NODELAY,8,03.05a-INVOICE_uncefact.xml,200,37.190159
+3,Java TCP_NODELAY,8,01.01_comprehensive_test_uncefact.xml,200,76.359739
+3,Java TCP_NODELAY,8,01.05a-INVOICE_uncefact.xml,200,22.854785
+3,Java TCP_NODELAY,8,01.10a-INVOICE_uncefact.xml,200,19.010323
+3,Java TCP_NODELAY,8,01.13a-INVOICE_ubl.xml,200,29.060518
+3,Java TCP_NODELAY,8,02.02a-INVOICE_ubl.xml,200,51.888328
+3,Java TCP_NODELAY,8,02.01a-INVOICE_uncefact.xml,200,57.752402
+3,Java TCP_NODELAY,8,02.03a-INVOICE_ubl.xml,200,105.324445
+3,Java TCP_NODELAY,8,01.08a-INVOICE_ubl.xml,200,21.572313
+3,Java TCP_NODELAY,8,01.18a-INVOICE_ubl.xml,200,23.496938
+3,Java TCP_NODELAY,8,01.01_comprehensive_test_ubl.xml,200,64.767175
+3,Java TCP_NODELAY,8,01.20a-INVOICE_uncefact.xml,200,41.693198
+3,Java TCP_NODELAY,8,01.10a-INVOICE_ubl.xml,200,16.782833
+3,Java TCP_NODELAY,8,02.02a-INVOICE_uncefact.xml,200,31.770290
+3,Java TCP_NODELAY,8,01.17a-INVOICE_ubl.xml,200,18.141242
+3,Java TCP_NODELAY,8,03.01a-INVOICE_uncefact.xml,200,47.543493
+3,Java TCP_NODELAY,8,02.03a-INVOICE_uncefact.xml,200,30.679587
+3,Java TCP_NODELAY,8,01.19a-INVOICE_ubl.xml,200,17.332489
+3,Java TCP_NODELAY,8,01.02a-INVOICE_ubl.xml,200,20.547556
+3,Java TCP_NODELAY,8,01.01a-INVOICE_ubl.xml,200,46.032668
+3,Java TCP_NODELAY,8,03.06a-INVOICE_ubl.xml,200,45.643832
+3,Java TCP_NODELAY,8,01.03a-INVOICE_ubl.xml,200,34.152616
+3,Java TCP_NODELAY,8,01.07a-INVOICE_uncefact.xml,200,26.206928
+3,Java TCP_NODELAY,8,03.07a-INVOICE_ubl.xml,200,93.716862
+3,Java TCP_NODELAY,8,01.11a-INVOICE_uncefact.xml,200,20.178189
+3,Java TCP_NODELAY,8,01.21a-INVOICE_uncefact.xml,200,17.909387
+3,Java TCP_NODELAY,8,02.04a-INVOICE_uncefact.xml,200,33.537126
+3,Java TCP_NODELAY,8,01.03_comprehensive_test_uncefact.xml,200,40.977516
+3,Java TCP_NODELAY,8,03.04a-INVOICE_uncefact.xml,200,41.549347
+3,Java TCP_NODELAY,8,01.14a-INVOICE_uncefact.xml,200,20.069091
+3,Java TCP_NODELAY,8,01.03a-INVOICE_uncefact.xml,200,21.612657
+3,Java TCP_NODELAY,8,01.01a-INVOICE_uncefact.xml,200,66.759694
+3,Java TCP_NODELAY,8,01.05a-INVOICE_ubl.xml,200,42.472701
+3,Java TCP_NODELAY,8,01.11a-INVOICE_ubl.xml,200,26.875908
+3,Java TCP_NODELAY,8,02.04a-INVOICE_ubl.xml,200,56.196030
+3,Java TCP_NODELAY,8,02.05a-INVOICE_uncefact.xml,200,110.885646
+3,Java TCP_NODELAY,8,01.06a-INVOICE_ubl.xml,200,34.575070
+3,Java TCP_NODELAY,8,04.04a-INVOICE_ubl.xml,200,28.711442
+3,Java TCP_NODELAY,8,03.05a-INVOICE_ubl.xml,200,29.122810
+3,Java TCP_NODELAY,8,01.12a-INVOICE_ubl.xml,200,20.202582
+3,Java TCP_NODELAY,8,01.09a-INVOICE_ubl.xml,200,23.286846
+3,Java TCP_NODELAY,1,01.01a-INVOICE_ubl.xml,200,34.233568
+3,Java TCP_NODELAY,1,04.01a-INVOICE_ubl.xml,200,98.529866
+3,Java TCP_NODELAY,1,01.14a-INVOICE_ubl.xml,200,35.319842
+3,Java TCP_NODELAY,1,03.07a-INVOICE_uncefact.xml,200,112.171818
+3,Java TCP_NODELAY,1,01.01a-INVOICE_uncefact.xml,200,24.596151
+3,Java TCP_NODELAY,1,02.03a-INVOICE_ubl.xml,200,65.372356
+3,Java TCP_NODELAY,1,01.20a-INVOICE_ubl.xml,200,35.409662
+3,Java TCP_NODELAY,1,04.03a-INVOICE_ubl.xml,200,111.907916
+3,Java TCP_NODELAY,1,03.06a-INVOICE_ubl.xml,200,39.577593
+3,Java TCP_NODELAY,1,01.07a-INVOICE_ubl.xml,200,26.739900
+3,Java TCP_NODELAY,1,01.05a-INVOICE_ubl.xml,200,30.259020
+3,Java TCP_NODELAY,1,03.03a-INVOICE_uncefact.xml,200,38.337963
+3,Java TCP_NODELAY,1,01.03a-INVOICE_ubl.xml,200,34.935056
+3,Java TCP_NODELAY,1,05.01a-INVOICE_ubl.xml,200,35.817604
+3,Java TCP_NODELAY,1,03.01a-INVOICE_ubl.xml,200,83.209959
+3,Java TCP_NODELAY,1,01.08a-INVOICE_ubl.xml,200,41.603878
+3,Java TCP_NODELAY,1,01.11a-INVOICE_ubl.xml,200,39.200052
+3,Java TCP_NODELAY,1,01.05_minimal_test_ubl.xml,200,34.943843
+3,Java TCP_NODELAY,1,01.07a-INVOICE_uncefact.xml,200,34.077049
+3,Java TCP_NODELAY,1,01.18a-INVOICE_ubl.xml,200,39.952766
+3,Java TCP_NODELAY,1,01.05_minimal_test_uncefact.xml,200,32.940117
+3,Java TCP_NODELAY,1,02.01a-INVOICE_ubl.xml,200,70.345526
+3,Java TCP_NODELAY,1,02.04a-INVOICE_ubl.xml,200,45.416433
+3,Java TCP_NODELAY,1,02.01a-cvd_INVOICE_uncefact.xml,200,42.777959
+3,Java TCP_NODELAY,1,01.06a-INVOICE_uncefact.xml,200,49.001024
+3,Java TCP_NODELAY,1,03.07a-INVOICE_ubl.xml,200,234.578596
+3,Java TCP_NODELAY,1,01.01_comprehensive_test_ubl.xml,200,212.672004
+3,Java TCP_NODELAY,1,01.17a-INVOICE_uncefact.xml,200,108.661297
+3,Java TCP_NODELAY,1,03.05a-INVOICE_uncefact.xml,200,113.827340
+3,Java TCP_NODELAY,1,01.04a-INVOICE_uncefact.xml,200,47.346021
+3,Java TCP_NODELAY,1,03.03a-INVOICE_ubl.xml,200,46.096832
+3,Java TCP_NODELAY,1,01.13a-INVOICE_uncefact.xml,200,55.459221
+3,Java TCP_NODELAY,1,02.05a-INVOICE_uncefact.xml,200,116.634682
+3,Java TCP_NODELAY,1,01.18a-INVOICE_uncefact.xml,200,49.986275
+3,Java TCP_NODELAY,1,01.19a-INVOICE_uncefact.xml,200,29.661067
+3,Java TCP_NODELAY,1,01.09a-INVOICE_uncefact.xml,200,30.791735
+3,Java TCP_NODELAY,1,01.20a-INVOICE_uncefact.xml,200,31.795560
+3,Java TCP_NODELAY,1,01.01_comprehensive_test_uncefact.xml,200,111.472999
+3,Java TCP_NODELAY,1,01.11a-INVOICE_uncefact.xml,200,69.600755
+3,Java TCP_NODELAY,1,01.12a-INVOICE_uncefact.xml,200,43.859532
+3,Java TCP_NODELAY,1,03.04a-INVOICE_ubl.xml,200,87.095038
+3,Java TCP_NODELAY,1,02.05a-INVOICE_ubl.xml,200,96.149322
+3,Java TCP_NODELAY,1,01.21a-INVOICE_ubl.xml,200,42.717267
+3,Java TCP_NODELAY,1,01.10a-INVOICE_ubl.xml,200,40.423253
+3,Java TCP_NODELAY,1,01.21a-INVOICE_uncefact.xml,200,33.236766
+3,Java TCP_NODELAY,1,01.04_comprehensive_test_uncefact.xml,200,51.747038
+3,Java TCP_NODELAY,1,01.02a-INVOICE_uncefact.xml,200,19.602903
+3,Java TCP_NODELAY,1,02.02a-INVOICE_uncefact.xml,200,38.721187
+3,Java TCP_NODELAY,1,03.02a-INVOICE_uncefact.xml,200,43.216716
+3,Java TCP_NODELAY,1,02.04a-INVOICE_uncefact.xml,200,38.087482
+3,Java TCP_NODELAY,1,04.02a-INVOICE_ubl.xml,200,21.374156
+3,Java TCP_NODELAY,1,01.05a-INVOICE_uncefact.xml,200,18.928647
+3,Java TCP_NODELAY,1,01.06a-INVOICE_ubl.xml,200,26.730083
+3,Java TCP_NODELAY,1,02.01a-cvd_INVOICE_ubl.xml,200,57.382051
+3,Java TCP_NODELAY,1,01.17a-INVOICE_ubl.xml,200,29.356920
+3,Java TCP_NODELAY,1,01.06_minimal_test_uncefact.xml,200,26.072227
+3,Java TCP_NODELAY,1,01.15a-INVOICE_ubl.xml,200,75.648324
+3,Java TCP_NODELAY,1,03.06a-INVOICE_uncefact.xml,200,50.115963
+3,Java TCP_NODELAY,1,01.03_comprehensive_test_uncefact.xml,200,177.547039
+3,Java TCP_NODELAY,1,01.10a-INVOICE_uncefact.xml,200,28.964648
+3,Java TCP_NODELAY,1,03.01a-INVOICE_uncefact.xml,200,66.896364
+3,Java TCP_NODELAY,1,01.02_comprehensive_test_ubl.xml,200,39.611338
+3,Java TCP_NODELAY,1,03.02a-INVOICE_ubl.xml,200,29.188250
+3,Java TCP_NODELAY,1,01.13a-INVOICE_ubl.xml,200,23.096808
+3,Java TCP_NODELAY,1,01.06_minimal_test_ubl.xml,200,26.550432
+3,Java TCP_NODELAY,1,04.04a-INVOICE_ubl.xml,200,25.490773
+3,Java TCP_NODELAY,1,01.03_comprehensive_test_ubl.xml,200,42.465746
+3,Java TCP_NODELAY,1,01.15a-INVOICE_uncefact.xml,200,35.146742
+3,Java TCP_NODELAY,1,03.04a-INVOICE_uncefact.xml,200,73.547903
+3,Java TCP_NODELAY,1,02.06a-INVOICE_uncefact.xml,200,60.626127
+3,Java TCP_NODELAY,1,02.02a-INVOICE_ubl.xml,200,102.504228
+3,Java TCP_NODELAY,1,03.05a-INVOICE_ubl.xml,200,61.675091
+3,Java TCP_NODELAY,1,02.03a-INVOICE_uncefact.xml,200,38.910933
+3,Java TCP_NODELAY,1,02.06a-INVOICE_ubl.xml,200,30.847032
+3,Java TCP_NODELAY,1,01.08a-INVOICE_uncefact.xml,200,17.118248
+3,Java TCP_NODELAY,1,01.02_comprehensive_test_uncefact.xml,200,39.929446
+3,Java TCP_NODELAY,1,04.05a-INVOICE_uncefact.xml,200,21.368971
+3,Java TCP_NODELAY,1,01.12a-INVOICE_ubl.xml,200,21.329466
+3,Java TCP_NODELAY,1,01.04_comprehensive_test_ubl.xml,200,39.923008
+3,Java TCP_NODELAY,1,01.14a-INVOICE_uncefact.xml,200,31.173375
+3,Java TCP_NODELAY,1,01.19a-INVOICE_ubl.xml,200,31.992908
+3,Java TCP_NODELAY,1,01.09a-INVOICE_ubl.xml,200,27.930631
+3,Java TCP_NODELAY,1,02.01a-INVOICE_uncefact.xml,200,89.269890
+3,Java TCP_NODELAY,1,01.03a-INVOICE_uncefact.xml,200,40.694851
+3,Java TCP_NODELAY,1,01.04a-INVOICE_ubl.xml,200,42.352784
+3,Java TCP_NODELAY,1,01.02a-INVOICE_ubl.xml,200,66.312879
+3,Java,2,04.01a-INVOICE_ubl.xml,200,101.136026
+3,Java,2,03.07a-INVOICE_uncefact.xml,200,153.041487
+3,Java,2,02.03a-INVOICE_ubl.xml,200,100.291251
+3,Java,2,04.03a-INVOICE_ubl.xml,200,214.661220
+3,Java,2,03.03a-INVOICE_uncefact.xml,200,100.795878
+3,Java,2,05.01a-INVOICE_ubl.xml,200,102.068849
+3,Java,2,01.08a-INVOICE_ubl.xml,200,99.933535
+3,Java,2,01.11a-INVOICE_ubl.xml,200,87.030247
+3,Java,2,01.07a-INVOICE_uncefact.xml,200,91.876954
+3,Java,2,01.05_minimal_test_uncefact.xml,200,85.904965
+3,Java,2,02.04a-INVOICE_ubl.xml,200,76.140753
+3,Java,2,01.06a-INVOICE_uncefact.xml,200,88.858439
+3,Java,2,01.01_comprehensive_test_ubl.xml,200,141.249634
+3,Java,2,03.05a-INVOICE_uncefact.xml,200,59.529485
+3,Java,2,03.03a-INVOICE_ubl.xml,200,70.201240
+3,Java,2,02.05a-INVOICE_uncefact.xml,200,168.148029
+3,Java,2,01.19a-INVOICE_uncefact.xml,200,84.870396
+3,Java,2,01.20a-INVOICE_uncefact.xml,200,83.915705
+3,Java,2,01.11a-INVOICE_uncefact.xml,200,85.910577
+3,Java,2,03.04a-INVOICE_ubl.xml,200,140.604851
+3,Java,2,01.21a-INVOICE_ubl.xml,200,80.287093
+3,Java,2,01.21a-INVOICE_uncefact.xml,200,80.969538
+3,Java,2,01.02a-INVOICE_uncefact.xml,200,82.030136
+3,Java,2,03.02a-INVOICE_uncefact.xml,200,71.298404
+3,Java,2,04.02a-INVOICE_ubl.xml,200,79.569372
+3,Java,2,01.06a-INVOICE_ubl.xml,200,87.930158
+3,Java,2,01.17a-INVOICE_ubl.xml,200,89.931057
+3,Java,2,01.15a-INVOICE_ubl.xml,200,75.693315
+3,Java,2,01.03_comprehensive_test_uncefact.xml,200,116.387447
+3,Java,2,01.02_comprehensive_test_ubl.xml,200,129.814144
+3,Java,2,01.13a-INVOICE_ubl.xml,200,96.003362
+3,Java,2,01.03_comprehensive_test_ubl.xml,200,124.940169
+3,Java,2,03.04a-INVOICE_uncefact.xml,200,88.458142
+3,Java,2,02.02a-INVOICE_ubl.xml,200,102.731335
+3,Java,2,02.06a-INVOICE_ubl.xml,200,58.521216
+3,Java,2,01.08a-INVOICE_uncefact.xml,200,74.249115
+3,Java,2,04.05a-INVOICE_uncefact.xml,200,79.967388
+3,Java,2,01.12a-INVOICE_ubl.xml,200,90.015745
+3,Java,2,01.14a-INVOICE_uncefact.xml,200,76.831712
+3,Java,2,01.09a-INVOICE_ubl.xml,200,79.996311
+3,Java,2,01.03a-INVOICE_uncefact.xml,200,78.955432
+3,Java,2,01.02a-INVOICE_ubl.xml,200,77.017318
+3,Java,2,01.01a-INVOICE_ubl.xml,200,59.435358
+3,Java,2,01.14a-INVOICE_ubl.xml,200,98.732414
+3,Java,2,01.01a-INVOICE_uncefact.xml,200,112.145110
+3,Java,2,01.20a-INVOICE_ubl.xml,200,93.856061
+3,Java,2,03.06a-INVOICE_ubl.xml,200,114.979208
+3,Java,2,01.07a-INVOICE_ubl.xml,200,87.017933
+3,Java,2,01.05a-INVOICE_ubl.xml,200,98.962953
+3,Java,2,01.03a-INVOICE_ubl.xml,200,92.039719
+3,Java,2,03.01a-INVOICE_ubl.xml,200,152.002771
+3,Java,2,01.05_minimal_test_ubl.xml,200,83.881504
+3,Java,2,01.18a-INVOICE_ubl.xml,200,98.359100
+3,Java,2,02.01a-INVOICE_ubl.xml,200,85.523368
+3,Java,2,02.01a-cvd_INVOICE_uncefact.xml,200,77.912110
+3,Java,2,03.07a-INVOICE_ubl.xml,200,107.527299
+3,Java,2,01.17a-INVOICE_uncefact.xml,200,82.471376
+3,Java,2,01.04a-INVOICE_uncefact.xml,200,75.931635
+3,Java,2,01.13a-INVOICE_uncefact.xml,200,125.203249
+3,Java,2,01.18a-INVOICE_uncefact.xml,200,119.922680
+3,Java,2,01.09a-INVOICE_uncefact.xml,200,75.289633
+3,Java,2,01.01_comprehensive_test_uncefact.xml,200,114.579800
+3,Java,2,01.12a-INVOICE_uncefact.xml,200,98.093019
+3,Java,2,02.05a-INVOICE_ubl.xml,200,87.566613
+3,Java,2,01.10a-INVOICE_ubl.xml,200,78.137931
+3,Java,2,01.04_comprehensive_test_uncefact.xml,200,124.239311
+3,Java,2,02.02a-INVOICE_uncefact.xml,200,90.935306
+3,Java,2,02.04a-INVOICE_uncefact.xml,200,73.565547
+3,Java,2,01.05a-INVOICE_uncefact.xml,200,83.212650
+3,Java,2,02.01a-cvd_INVOICE_ubl.xml,200,46.180086
+3,Java,2,01.06_minimal_test_uncefact.xml,200,72.764588
+3,Java,2,03.06a-INVOICE_uncefact.xml,200,86.978438
+3,Java,2,01.10a-INVOICE_uncefact.xml,200,72.921858
+3,Java,2,03.01a-INVOICE_uncefact.xml,200,112.921377
+3,Java,2,03.02a-INVOICE_ubl.xml,200,59.166891
+3,Java,2,01.06_minimal_test_ubl.xml,200,69.834143
+3,Java,2,04.04a-INVOICE_ubl.xml,200,87.018450
+3,Java,2,01.15a-INVOICE_uncefact.xml,200,82.266133
+3,Java,2,02.06a-INVOICE_uncefact.xml,200,70.522230
+3,Java,2,03.05a-INVOICE_ubl.xml,200,88.720949
+3,Java,2,02.03a-INVOICE_uncefact.xml,200,116.586811
+3,Java,2,01.02_comprehensive_test_uncefact.xml,200,115.892041
+3,Java,2,01.04_comprehensive_test_ubl.xml,200,75.174685
+3,Java,2,01.19a-INVOICE_ubl.xml,200,74.381432
+3,Java,2,02.01a-INVOICE_uncefact.xml,200,107.365123
+3,Java,2,01.04a-INVOICE_ubl.xml,200,70.685701
+3,Java,4,03.07a-INVOICE_uncefact.xml,200,109.098739
+3,Java,4,01.07a-INVOICE_ubl.xml,200,69.780457
+3,Java,4,03.03a-INVOICE_uncefact.xml,200,83.085740
+3,Java,4,01.11a-INVOICE_ubl.xml,200,73.867900
+3,Java,4,01.05_minimal_test_uncefact.xml,200,71.974413
+3,Java,4,02.01a-cvd_INVOICE_uncefact.xml,200,86.280380
+3,Java,4,01.01_comprehensive_test_ubl.xml,200,175.799614
+3,Java,4,01.18a-INVOICE_uncefact.xml,200,77.798561
+3,Java,4,01.20a-INVOICE_uncefact.xml,200,77.019063
+3,Java,4,03.04a-INVOICE_ubl.xml,200,79.699743
+3,Java,4,01.21a-INVOICE_uncefact.xml,200,75.253976
+3,Java,4,03.02a-INVOICE_uncefact.xml,200,60.204989
+3,Java,4,01.05a-INVOICE_uncefact.xml,200,77.695526
+3,Java,4,01.15a-INVOICE_ubl.xml,200,56.003986
+3,Java,4,01.10a-INVOICE_uncefact.xml,200,99.891928
+3,Java,4,01.13a-INVOICE_ubl.xml,200,87.984290
+3,Java,4,01.15a-INVOICE_uncefact.xml,200,56.698828
+3,Java,4,02.06a-INVOICE_uncefact.xml,200,57.091263
+3,Java,4,02.06a-INVOICE_ubl.xml,200,49.226421
+3,Java,4,04.05a-INVOICE_uncefact.xml,200,76.850181
+3,Java,4,01.19a-INVOICE_ubl.xml,200,82.980504
+3,Java,4,01.04a-INVOICE_ubl.xml,200,72.957994
+3,Java,4,04.01a-INVOICE_ubl.xml,200,48.795889
+3,Java,4,01.20a-INVOICE_ubl.xml,200,58.812839
+3,Java,4,03.06a-INVOICE_ubl.xml,200,73.975619
+3,Java,4,01.03a-INVOICE_ubl.xml,200,73.910665
+3,Java,4,01.08a-INVOICE_ubl.xml,200,73.923025
+3,Java,4,01.18a-INVOICE_ubl.xml,200,80.939528
+3,Java,4,01.06a-INVOICE_uncefact.xml,200,108.188813
+3,Java,4,01.17a-INVOICE_uncefact.xml,200,94.800655
+3,Java,4,03.03a-INVOICE_ubl.xml,200,76.996470
+3,Java,4,01.19a-INVOICE_uncefact.xml,200,72.908364
+3,Java,4,01.11a-INVOICE_uncefact.xml,200,79.042350
+3,Java,4,02.05a-INVOICE_ubl.xml,200,99.360273
+3,Java,4,01.02a-INVOICE_uncefact.xml,200,73.502765
+3,Java,4,04.02a-INVOICE_ubl.xml,200,74.182736
+3,Java,4,01.17a-INVOICE_ubl.xml,200,69.811531
+3,Java,4,01.03_comprehensive_test_uncefact.xml,200,84.810405
+3,Java,4,03.02a-INVOICE_ubl.xml,200,53.709638
+3,Java,4,01.06_minimal_test_ubl.xml,200,67.311108
+3,Java,4,03.04a-INVOICE_uncefact.xml,200,74.542156
+3,Java,4,02.03a-INVOICE_uncefact.xml,200,61.077902
+3,Java,4,01.02_comprehensive_test_uncefact.xml,200,71.488047
+3,Java,4,01.14a-INVOICE_uncefact.xml,200,78.782648
+3,Java,4,01.03a-INVOICE_uncefact.xml,200,75.853075
+3,Java,4,01.14a-INVOICE_ubl.xml,200,29.521261
+3,Java,4,02.03a-INVOICE_ubl.xml,200,100.852272
+3,Java,4,01.05a-INVOICE_ubl.xml,200,96.794349
+3,Java,4,03.01a-INVOICE_ubl.xml,200,86.872428
+3,Java,4,01.07a-INVOICE_uncefact.xml,200,82.173436
+3,Java,4,02.04a-INVOICE_ubl.xml,200,125.894866
+3,Java,4,03.05a-INVOICE_uncefact.xml,200,69.696370
+3,Java,4,01.04a-INVOICE_uncefact.xml,200,69.199343
+3,Java,4,02.05a-INVOICE_uncefact.xml,200,97.780275
+3,Java,4,01.01_comprehensive_test_uncefact.xml,200,101.090638
+3,Java,4,01.21a-INVOICE_ubl.xml,200,73.199632
+3,Java,4,01.04_comprehensive_test_uncefact.xml,200,114.034322
+3,Java,4,01.06a-INVOICE_ubl.xml,200,82.816433
+3,Java,4,03.06a-INVOICE_uncefact.xml,200,81.087801
+3,Java,4,01.02_comprehensive_test_ubl.xml,200,132.059422
+3,Java,4,04.04a-INVOICE_ubl.xml,200,84.092978
+3,Java,4,02.02a-INVOICE_ubl.xml,200,121.392679
+3,Java,4,01.12a-INVOICE_ubl.xml,200,78.099619
+3,Java,4,02.01a-INVOICE_uncefact.xml,200,68.843852
+3,Java,4,01.01a-INVOICE_ubl.xml,200,22.659253
+3,Java,4,01.01a-INVOICE_uncefact.xml,200,71.264666
+3,Java,4,04.03a-INVOICE_ubl.xml,200,118.536387
+3,Java,4,05.01a-INVOICE_ubl.xml,200,80.348543
+3,Java,4,01.05_minimal_test_ubl.xml,200,66.879055
+3,Java,4,02.01a-INVOICE_ubl.xml,200,66.768074
+3,Java,4,03.07a-INVOICE_ubl.xml,200,191.530086
+3,Java,4,01.13a-INVOICE_uncefact.xml,200,95.584577
+3,Java,4,01.09a-INVOICE_uncefact.xml,200,74.097034
+3,Java,4,01.12a-INVOICE_uncefact.xml,200,81.982480
+3,Java,4,01.10a-INVOICE_ubl.xml,200,73.770675
+3,Java,4,02.02a-INVOICE_uncefact.xml,200,51.308939
+3,Java,4,02.04a-INVOICE_uncefact.xml,200,60.032279
+3,Java,4,02.01a-cvd_INVOICE_ubl.xml,200,61.240085
+3,Java,4,01.06_minimal_test_uncefact.xml,200,71.454172
+3,Java,4,03.01a-INVOICE_uncefact.xml,200,171.327376
+3,Java,4,01.03_comprehensive_test_ubl.xml,200,70.026441
+3,Java,4,03.05a-INVOICE_ubl.xml,200,51.391254
+3,Java,4,01.08a-INVOICE_uncefact.xml,200,73.077727
+3,Java,4,01.04_comprehensive_test_ubl.xml,200,69.806210
+3,Java,4,01.09a-INVOICE_ubl.xml,200,70.191295
+3,Java,4,01.02a-INVOICE_ubl.xml,200,68.932021
+3,Java,8,03.07a-INVOICE_uncefact.xml,200,128.966355
+3,Java,8,03.01a-INVOICE_ubl.xml,200,81.483126
+3,Java,8,02.04a-INVOICE_ubl.xml,200,89.584015
+3,Java,8,03.03a-INVOICE_ubl.xml,200,97.081347
+3,Java,8,01.01_comprehensive_test_uncefact.xml,200,93.947843
+3,Java,8,01.04_comprehensive_test_uncefact.xml,200,83.321057
+3,Java,8,01.06_minimal_test_uncefact.xml,200,59.539333
+3,Java,8,01.13a-INVOICE_ubl.xml,200,111.068935
+3,Java,8,02.03a-INVOICE_uncefact.xml,200,59.879525
+3,Java,8,01.09a-INVOICE_ubl.xml,200,68.064606
+3,Java,8,01.20a-INVOICE_ubl.xml,200,37.323361
+3,Java,8,01.07a-INVOICE_ubl.xml,200,97.982830
+3,Java,8,01.08a-INVOICE_ubl.xml,200,75.132801
+3,Java,8,01.06a-INVOICE_uncefact.xml,200,102.676449
+3,Java,8,02.05a-INVOICE_uncefact.xml,200,166.242786
+3,Java,8,01.21a-INVOICE_uncefact.xml,200,83.620105
+3,Java,8,02.01a-cvd_INVOICE_ubl.xml,200,58.430190
+3,Java,8,01.10a-INVOICE_uncefact.xml,200,102.658889
+3,Java,8,02.06a-INVOICE_uncefact.xml,200,47.745239
+3,Java,8,04.05a-INVOICE_uncefact.xml,200,73.091876
+3,Java,8,01.02a-INVOICE_ubl.xml,200,68.999207
+3,Java,8,04.03a-INVOICE_ubl.xml,200,145.891098
+3,Java,8,01.07a-INVOICE_uncefact.xml,200,71.340054
+3,Java,8,03.07a-INVOICE_ubl.xml,200,191.974570
+3,Java,8,01.11a-INVOICE_uncefact.xml,200,90.019976
+3,Java,8,01.02a-INVOICE_uncefact.xml,200,70.794649
+3,Java,8,01.17a-INVOICE_ubl.xml,200,71.143286
+3,Java,8,01.06_minimal_test_ubl.xml,200,94.941877
+3,Java,8,03.05a-INVOICE_ubl.xml,200,53.262141
+3,Java,8,01.14a-INVOICE_uncefact.xml,200,74.675572
+3,Java,8,01.01a-INVOICE_uncefact.xml,200,39.325218
+3,Java,8,01.05a-INVOICE_ubl.xml,200,103.492272
+3,Java,8,01.05_minimal_test_ubl.xml,200,68.948485
+3,Java,8,02.01a-cvd_INVOICE_uncefact.xml,200,97.129068
+3,Java,8,01.13a-INVOICE_uncefact.xml,200,119.927711
+3,Java,8,01.21a-INVOICE_ubl.xml,200,96.858328
+3,Java,8,02.04a-INVOICE_uncefact.xml,200,64.840005
+3,Java,8,03.06a-INVOICE_uncefact.xml,200,75.412307
+3,Java,8,04.04a-INVOICE_ubl.xml,200,86.593902
+3,Java,8,02.06a-INVOICE_ubl.xml,200,50.016249
+3,Java,8,01.19a-INVOICE_ubl.xml,200,72.076480
+3,Java,8,04.01a-INVOICE_ubl.xml,200,97.618480
+3,Java,8,05.01a-INVOICE_ubl.xml,200,76.007069
+3,Java,8,01.05_minimal_test_uncefact.xml,200,69.062603
+3,Java,8,03.05a-INVOICE_uncefact.xml,200,89.460286
+3,Java,8,01.09a-INVOICE_uncefact.xml,200,82.346001
+3,Java,8,01.12a-INVOICE_uncefact.xml,200,93.872170
+3,Java,8,02.02a-INVOICE_uncefact.xml,200,73.579079
+3,Java,8,01.15a-INVOICE_ubl.xml,200,50.023811
+3,Java,8,03.02a-INVOICE_ubl.xml,200,75.828873
+3,Java,8,01.15a-INVOICE_uncefact.xml,200,56.273774
+3,Java,8,01.08a-INVOICE_uncefact.xml,200,71.196800
+3,Java,8,02.01a-INVOICE_uncefact.xml,200,60.105319
+3,Java,8,02.03a-INVOICE_ubl.xml,200,91.493165
+3,Java,8,01.03a-INVOICE_ubl.xml,200,82.278100
+3,Java,8,02.01a-INVOICE_ubl.xml,200,72.684443
+3,Java,8,01.04a-INVOICE_uncefact.xml,200,81.213752
+3,Java,8,01.19a-INVOICE_uncefact.xml,200,91.025625
+3,Java,8,02.05a-INVOICE_ubl.xml,200,127.810224
+3,Java,8,04.02a-INVOICE_ubl.xml,200,73.206167
+3,Java,8,01.03_comprehensive_test_uncefact.xml,200,71.882775
+3,Java,8,01.03_comprehensive_test_ubl.xml,200,74.790244
+3,Java,8,01.02_comprehensive_test_uncefact.xml,200,76.765206
+3,Java,8,01.03a-INVOICE_uncefact.xml,200,74.387520
+3,Java,8,01.14a-INVOICE_ubl.xml,200,39.258099
+3,Java,8,03.06a-INVOICE_ubl.xml,200,102.128043
+3,Java,8,01.11a-INVOICE_ubl.xml,200,85.967106
+3,Java,8,01.01_comprehensive_test_ubl.xml,200,144.862484
+3,Java,8,01.20a-INVOICE_uncefact.xml,200,91.115528
+3,Java,8,01.10a-INVOICE_ubl.xml,200,86.923938
+3,Java,8,01.05a-INVOICE_uncefact.xml,200,77.054199
+3,Java,8,01.02_comprehensive_test_ubl.xml,200,90.153963
+3,Java,8,03.04a-INVOICE_uncefact.xml,200,69.756222
+3,Java,8,01.12a-INVOICE_ubl.xml,200,78.012043
+3,Java,8,01.01a-INVOICE_ubl.xml,200,41.106244
+3,Java,8,03.03a-INVOICE_uncefact.xml,200,119.121988
+3,Java,8,01.18a-INVOICE_ubl.xml,200,78.947945
+3,Java,8,01.17a-INVOICE_uncefact.xml,200,86.964772
+3,Java,8,01.18a-INVOICE_uncefact.xml,200,92.919168
+3,Java,8,03.04a-INVOICE_ubl.xml,200,95.442655
+3,Java,8,03.02a-INVOICE_uncefact.xml,200,46.812910
+3,Java,8,01.06a-INVOICE_ubl.xml,200,64.644318
+3,Java,8,03.01a-INVOICE_uncefact.xml,200,111.329512
+3,Java,8,02.02a-INVOICE_ubl.xml,200,52.713336
+3,Java,8,01.04_comprehensive_test_ubl.xml,200,56.839811
+3,Java,8,01.04a-INVOICE_ubl.xml,200,70.289328
+3,Java,1,01.01a-INVOICE_ubl.xml,200,23.810022
+3,Java,1,04.01a-INVOICE_ubl.xml,200,92.211173
+3,Java,1,01.14a-INVOICE_ubl.xml,200,78.015421
+3,Java,1,03.07a-INVOICE_uncefact.xml,200,98.275526
+3,Java,1,01.01a-INVOICE_uncefact.xml,200,90.702807
+3,Java,1,02.03a-INVOICE_ubl.xml,200,67.696626
+3,Java,1,01.20a-INVOICE_ubl.xml,200,74.085645
+3,Java,1,04.03a-INVOICE_ubl.xml,200,114.845075
+3,Java,1,03.06a-INVOICE_ubl.xml,200,78.133519
+3,Java,1,01.07a-INVOICE_ubl.xml,200,71.893647
+3,Java,1,01.05a-INVOICE_ubl.xml,200,80.098930
+3,Java,1,03.03a-INVOICE_uncefact.xml,200,83.947735
+3,Java,1,01.03a-INVOICE_ubl.xml,200,78.023267
+3,Java,1,05.01a-INVOICE_ubl.xml,200,77.817118
+3,Java,1,03.01a-INVOICE_ubl.xml,200,75.047304
+3,Java,1,01.08a-INVOICE_ubl.xml,200,71.027944
+3,Java,1,01.11a-INVOICE_ubl.xml,200,75.889512
+3,Java,1,01.05_minimal_test_ubl.xml,200,71.029913
+3,Java,1,01.07a-INVOICE_uncefact.xml,200,86.971857
+3,Java,1,01.18a-INVOICE_ubl.xml,200,76.906995
+3,Java,1,01.05_minimal_test_uncefact.xml,200,71.000684
+3,Java,1,02.01a-INVOICE_ubl.xml,200,66.125664
+3,Java,1,02.04a-INVOICE_ubl.xml,200,64.376756
+3,Java,1,02.01a-cvd_INVOICE_uncefact.xml,200,67.863682
+3,Java,1,01.06a-INVOICE_uncefact.xml,200,83.550555
+3,Java,1,03.07a-INVOICE_ubl.xml,200,126.130966
+3,Java,1,01.01_comprehensive_test_ubl.xml,200,140.330200
+3,Java,1,01.17a-INVOICE_uncefact.xml,200,76.399164
+3,Java,1,03.05a-INVOICE_uncefact.xml,200,53.385134
+3,Java,1,01.04a-INVOICE_uncefact.xml,200,72.499960
+3,Java,1,03.03a-INVOICE_ubl.xml,200,64.869151
+3,Java,1,01.13a-INVOICE_uncefact.xml,200,93.275246
+3,Java,1,02.05a-INVOICE_uncefact.xml,200,118.258512
+3,Java,1,01.18a-INVOICE_uncefact.xml,200,79.488538
+3,Java,1,01.19a-INVOICE_uncefact.xml,200,81.147686
+3,Java,1,01.09a-INVOICE_uncefact.xml,200,74.852340
+3,Java,1,01.20a-INVOICE_uncefact.xml,200,77.962995
+3,Java,1,01.01_comprehensive_test_uncefact.xml,200,142.814843
+3,Java,1,01.11a-INVOICE_uncefact.xml,200,86.228527
+3,Java,1,01.12a-INVOICE_uncefact.xml,200,85.895010
+3,Java,1,03.04a-INVOICE_ubl.xml,200,71.098122
+3,Java,1,02.05a-INVOICE_ubl.xml,200,91.740231
+3,Java,1,01.21a-INVOICE_ubl.xml,200,77.929209
+3,Java,1,01.10a-INVOICE_ubl.xml,200,74.080709
+3,Java,1,01.21a-INVOICE_uncefact.xml,200,69.906219
+3,Java,1,01.04_comprehensive_test_uncefact.xml,200,67.830368
+3,Java,1,01.02a-INVOICE_uncefact.xml,200,72.235675
+3,Java,1,02.02a-INVOICE_uncefact.xml,200,85.293075
+3,Java,1,03.02a-INVOICE_uncefact.xml,200,60.006597
+3,Java,1,02.04a-INVOICE_uncefact.xml,200,63.753047
+3,Java,1,04.02a-INVOICE_ubl.xml,200,76.688248
+3,Java,1,01.05a-INVOICE_uncefact.xml,200,76.948255
+3,Java,1,01.06a-INVOICE_ubl.xml,200,79.970616
+3,Java,1,02.01a-cvd_INVOICE_ubl.xml,200,69.340253
+3,Java,1,01.17a-INVOICE_ubl.xml,200,73.600510
+3,Java,1,01.06_minimal_test_uncefact.xml,200,72.081912
+3,Java,1,01.15a-INVOICE_ubl.xml,200,56.946921
+3,Java,1,03.06a-INVOICE_uncefact.xml,200,79.782757
+3,Java,1,01.03_comprehensive_test_uncefact.xml,200,100.392200
+3,Java,1,01.10a-INVOICE_uncefact.xml,200,73.608679
+3,Java,1,03.01a-INVOICE_uncefact.xml,200,90.432757
+3,Java,1,01.02_comprehensive_test_ubl.xml,200,80.386324
+3,Java,1,03.02a-INVOICE_ubl.xml,200,55.182255
+3,Java,1,01.13a-INVOICE_ubl.xml,200,86.980327
+3,Java,1,01.06_minimal_test_ubl.xml,200,70.916134
+3,Java,1,04.04a-INVOICE_ubl.xml,200,83.026466
+3,Java,1,01.03_comprehensive_test_ubl.xml,200,77.950430
+3,Java,1,01.15a-INVOICE_uncefact.xml,200,58.903256
+3,Java,1,03.04a-INVOICE_uncefact.xml,200,72.971035
+3,Java,1,02.06a-INVOICE_uncefact.xml,200,55.652091
+3,Java,1,02.02a-INVOICE_ubl.xml,200,62.131293
+3,Java,1,03.05a-INVOICE_ubl.xml,200,83.742668
+3,Java,1,02.03a-INVOICE_uncefact.xml,200,90.994450
+3,Java,1,02.06a-INVOICE_ubl.xml,200,57.293317
+3,Java,1,01.08a-INVOICE_uncefact.xml,200,76.994128
+3,Java,1,01.02_comprehensive_test_uncefact.xml,200,74.298555
+3,Java,1,04.05a-INVOICE_uncefact.xml,200,74.538773
+3,Java,1,01.12a-INVOICE_ubl.xml,200,82.111414
+3,Java,1,01.04_comprehensive_test_ubl.xml,200,72.005109
+3,Java,1,01.14a-INVOICE_uncefact.xml,200,74.829077
+3,Java,1,01.19a-INVOICE_ubl.xml,200,76.004707
+3,Java,1,01.09a-INVOICE_ubl.xml,200,72.984670
+3,Java,1,02.01a-INVOICE_uncefact.xml,200,68.069127
+3,Java,1,01.03a-INVOICE_uncefact.xml,200,74.894129
+3,Java,1,01.04a-INVOICE_ubl.xml,200,69.033243
+3,Java,1,01.02a-INVOICE_ubl.xml,200,69.910852
+3,Go,2,04.01a-INVOICE_ubl.xml,200,196.011516
+3,Go,2,01.01a-INVOICE_uncefact.xml,200,92.320601
+3,Go,2,02.03a-INVOICE_ubl.xml,200,150.572640
+3,Go,2,01.20a-INVOICE_ubl.xml,200,97.840705
+3,Go,2,03.06a-INVOICE_ubl.xml,200,113.520925
+3,Go,2,01.07a-INVOICE_ubl.xml,200,65.252120
+3,Go,2,01.05a-INVOICE_ubl.xml,200,90.795556
+3,Go,2,03.03a-INVOICE_uncefact.xml,200,112.141133
+3,Go,2,01.03a-INVOICE_ubl.xml,200,76.803757
+3,Go,2,03.01a-INVOICE_ubl.xml,200,208.805734
+3,Go,2,01.07a-INVOICE_uncefact.xml,200,67.692825
+3,Go,2,01.05_minimal_test_uncefact.xml,200,74.082894
+3,Go,2,02.01a-INVOICE_ubl.xml,200,149.322491
+3,Go,2,02.01a-cvd_INVOICE_uncefact.xml,200,236.637958
+3,Go,2,01.01_comprehensive_test_ubl.xml,200,239.898582
+3,Go,2,01.04a-INVOICE_uncefact.xml,200,63.674334
+3,Go,2,03.03a-INVOICE_ubl.xml,200,98.677911
+3,Go,2,02.05a-INVOICE_uncefact.xml,200,330.380219
+3,Go,2,01.20a-INVOICE_uncefact.xml,200,92.939652
+3,Go,2,01.11a-INVOICE_uncefact.xml,200,107.067183
+3,Go,2,01.12a-INVOICE_uncefact.xml,200,131.069131
+3,Go,2,02.05a-INVOICE_ubl.xml,200,294.634274
+3,Go,2,01.04_comprehensive_test_uncefact.xml,200,191.874340
+3,Go,2,03.02a-INVOICE_uncefact.xml,200,123.108657
+3,Go,2,04.02a-INVOICE_ubl.xml,200,92.198631
+3,Go,2,01.06a-INVOICE_ubl.xml,200,124.282720
+3,Go,2,01.17a-INVOICE_ubl.xml,200,76.826335
+3,Go,2,01.06_minimal_test_uncefact.xml,200,71.493525
+3,Go,2,01.15a-INVOICE_ubl.xml,200,113.034136
+3,Go,2,01.03_comprehensive_test_uncefact.xml,200,204.032163
+3,Go,2,01.02_comprehensive_test_ubl.xml,200,184.946592
+3,Go,2,03.02a-INVOICE_ubl.xml,200,119.775060
+3,Go,2,01.06_minimal_test_ubl.xml,200,70.467885
+3,Go,2,04.04a-INVOICE_ubl.xml,200,128.963078
+3,Go,2,01.15a-INVOICE_uncefact.xml,200,123.709233
+3,Go,2,02.06a-INVOICE_uncefact.xml,200,101.835616
+3,Go,2,02.02a-INVOICE_ubl.xml,200,145.061823
+3,Go,2,02.06a-INVOICE_ubl.xml,200,102.479791
+3,Go,2,01.08a-INVOICE_uncefact.xml,200,76.850016
+3,Go,2,04.05a-INVOICE_uncefact.xml,200,78.372890
+3,Go,2,01.12a-INVOICE_ubl.xml,200,105.844970
+3,Go,2,01.14a-INVOICE_uncefact.xml,200,100.596510
+3,Go,2,01.19a-INVOICE_ubl.xml,200,88.916699
+3,Go,2,02.01a-INVOICE_uncefact.xml,200,145.052327
+3,Go,2,01.02a-INVOICE_ubl.xml,200,78.867802
+3,Go,2,01.01a-INVOICE_ubl.xml,200,89.983541
+3,Go,2,01.14a-INVOICE_ubl.xml,200,104.562604
+3,Go,2,03.07a-INVOICE_uncefact.xml,200,260.585908
+3,Go,2,04.03a-INVOICE_ubl.xml,200,494.748804
+3,Go,2,05.01a-INVOICE_ubl.xml,200,84.301099
+3,Go,2,01.08a-INVOICE_ubl.xml,200,75.120168
+3,Go,2,01.11a-INVOICE_ubl.xml,200,82.987695
+3,Go,2,01.05_minimal_test_ubl.xml,200,56.608336
+3,Go,2,01.18a-INVOICE_ubl.xml,200,106.031722
+3,Go,2,02.04a-INVOICE_ubl.xml,200,145.629899
+3,Go,2,01.06a-INVOICE_uncefact.xml,200,136.071846
+3,Go,2,03.07a-INVOICE_ubl.xml,200,239.649781
+3,Go,2,01.17a-INVOICE_uncefact.xml,200,92.457794
+3,Go,2,03.05a-INVOICE_uncefact.xml,200,114.280683
+3,Go,2,01.13a-INVOICE_uncefact.xml,200,165.212919
+3,Go,2,01.18a-INVOICE_uncefact.xml,200,56.719985
+3,Go,2,01.19a-INVOICE_uncefact.xml,200,94.701531
+3,Go,2,01.09a-INVOICE_uncefact.xml,200,74.591823
+3,Go,2,01.01_comprehensive_test_uncefact.xml,200,253.489500
+3,Go,2,03.04a-INVOICE_ubl.xml,200,167.722063
+3,Go,2,01.21a-INVOICE_ubl.xml,200,76.747189
+3,Go,2,01.10a-INVOICE_ubl.xml,200,82.648601
+3,Go,2,01.21a-INVOICE_uncefact.xml,200,81.955516
+3,Go,2,01.02a-INVOICE_uncefact.xml,200,65.172389
+3,Go,2,02.02a-INVOICE_uncefact.xml,200,140.456486
+3,Go,2,02.04a-INVOICE_uncefact.xml,200,153.231564
+3,Go,2,01.05a-INVOICE_uncefact.xml,200,114.430392
+3,Go,2,02.01a-cvd_INVOICE_ubl.xml,200,219.877318
+3,Go,2,03.06a-INVOICE_uncefact.xml,200,122.720192
+3,Go,2,01.10a-INVOICE_uncefact.xml,200,70.601724
+3,Go,2,03.01a-INVOICE_uncefact.xml,200,288.855004
+3,Go,2,01.13a-INVOICE_ubl.xml,200,164.139596
+3,Go,2,01.03_comprehensive_test_ubl.xml,200,174.284377
+3,Go,2,03.04a-INVOICE_uncefact.xml,200,204.135869
+3,Go,2,03.05a-INVOICE_ubl.xml,200,105.830079
+3,Go,2,02.03a-INVOICE_uncefact.xml,200,150.392293
+3,Go,2,01.02_comprehensive_test_uncefact.xml,200,201.009543
+3,Go,2,01.04_comprehensive_test_ubl.xml,200,190.976864
+3,Go,2,01.09a-INVOICE_ubl.xml,200,66.633791
+3,Go,2,01.03a-INVOICE_uncefact.xml,200,89.547960
+3,Go,2,01.04a-INVOICE_ubl.xml,200,65.102525
+3,Go,4,04.01a-INVOICE_ubl.xml,200,195.241413
+3,Go,4,04.03a-INVOICE_ubl.xml,200,527.341762
+3,Go,4,02.01a-cvd_INVOICE_uncefact.xml,200,252.867501
+3,Go,4,03.05a-INVOICE_uncefact.xml,200,130.654557
+3,Go,4,02.05a-INVOICE_uncefact.xml,200,368.426637
+3,Go,4,02.05a-INVOICE_ubl.xml,200,343.933942
+3,Go,4,02.04a-INVOICE_uncefact.xml,200,155.046905
+3,Go,4,01.17a-INVOICE_ubl.xml,200,90.517277
+3,Go,4,01.03_comprehensive_test_uncefact.xml,200,220.993411
+3,Go,4,01.13a-INVOICE_ubl.xml,200,167.043648
+3,Go,4,03.04a-INVOICE_uncefact.xml,200,222.507056
+3,Go,4,02.06a-INVOICE_ubl.xml,200,117.750130
+3,Go,4,04.05a-INVOICE_uncefact.xml,200,93.433572
+3,Go,4,01.14a-INVOICE_uncefact.xml,200,113.239571
+3,Go,4,01.09a-INVOICE_ubl.xml,200,80.594768
+3,Go,4,01.02a-INVOICE_ubl.xml,200,73.396354
+3,Go,4,01.14a-INVOICE_ubl.xml,200,95.088858
+3,Go,4,01.01a-INVOICE_uncefact.xml,200,96.888537
+3,Go,4,01.20a-INVOICE_ubl.xml,200,108.562337
+3,Go,4,01.05a-INVOICE_ubl.xml,200,94.760079
+3,Go,4,05.01a-INVOICE_ubl.xml,200,100.136835
+3,Go,4,01.11a-INVOICE_ubl.xml,200,87.725488
+3,Go,4,01.07a-INVOICE_uncefact.xml,200,63.436792
+3,Go,4,01.05_minimal_test_uncefact.xml,200,67.403421
+3,Go,4,02.01a-INVOICE_ubl.xml,200,165.397089
+3,Go,4,01.01_comprehensive_test_ubl.xml,200,260.475338
+3,Go,4,01.18a-INVOICE_uncefact.xml,200,109.871417
+3,Go,4,01.09a-INVOICE_uncefact.xml,200,77.911786
+3,Go,4,01.11a-INVOICE_uncefact.xml,200,107.306202
+3,Go,4,03.04a-INVOICE_ubl.xml,200,182.457374
+3,Go,4,01.04_comprehensive_test_uncefact.xml,200,232.880242
+3,Go,4,04.02a-INVOICE_ubl.xml,200,88.664824
+3,Go,4,02.01a-cvd_INVOICE_ubl.xml,200,210.873452
+3,Go,4,03.01a-INVOICE_uncefact.xml,200,300.890955
+3,Go,4,01.15a-INVOICE_uncefact.xml,200,141.660675
+3,Go,4,02.02a-INVOICE_ubl.xml,200,166.516055
+3,Go,4,01.02_comprehensive_test_uncefact.xml,200,253.665612
+3,Go,4,02.01a-INVOICE_uncefact.xml,200,152.681713
+3,Go,4,01.01a-INVOICE_ubl.xml,200,98.438076
+3,Go,4,02.03a-INVOICE_ubl.xml,200,161.727885
+3,Go,4,03.06a-INVOICE_ubl.xml,200,120.172789
+3,Go,4,01.03a-INVOICE_ubl.xml,200,81.087979
+3,Go,4,03.01a-INVOICE_ubl.xml,200,254.185786
+3,Go,4,02.04a-INVOICE_ubl.xml,200,154.006713
+3,Go,4,03.07a-INVOICE_ubl.xml,200,235.644788
+3,Go,4,01.13a-INVOICE_uncefact.xml,200,195.187962
+3,Go,4,01.01_comprehensive_test_uncefact.xml,200,260.316714
+3,Go,4,01.10a-INVOICE_ubl.xml,200,93.573983
+3,Go,4,01.02a-INVOICE_uncefact.xml,200,83.454259
+3,Go,4,03.02a-INVOICE_uncefact.xml,200,135.603887
+3,Go,4,01.06a-INVOICE_ubl.xml,200,139.447060
+3,Go,4,01.15a-INVOICE_ubl.xml,200,123.812867
+3,Go,4,01.10a-INVOICE_uncefact.xml,200,83.065368
+3,Go,4,03.02a-INVOICE_ubl.xml,200,118.003356
+3,Go,4,01.06_minimal_test_ubl.xml,200,62.915333
+3,Go,4,01.03_comprehensive_test_ubl.xml,200,204.663260
+3,Go,4,03.05a-INVOICE_ubl.xml,200,128.311223
+3,Go,4,01.08a-INVOICE_uncefact.xml,200,84.611120
+3,Go,4,01.12a-INVOICE_ubl.xml,200,129.386401
+3,Go,4,01.19a-INVOICE_ubl.xml,200,106.020240
+3,Go,4,01.04a-INVOICE_ubl.xml,200,67.448609
+3,Go,4,03.07a-INVOICE_uncefact.xml,200,288.059930
+3,Go,4,01.07a-INVOICE_ubl.xml,200,77.790981
+3,Go,4,03.03a-INVOICE_uncefact.xml,200,118.810723
+3,Go,4,01.08a-INVOICE_ubl.xml,200,88.934796
+3,Go,4,01.05_minimal_test_ubl.xml,200,63.979231
+3,Go,4,01.18a-INVOICE_ubl.xml,200,102.068160
+3,Go,4,01.06a-INVOICE_uncefact.xml,200,149.766159
+3,Go,4,01.17a-INVOICE_uncefact.xml,200,89.633714
+3,Go,4,01.04a-INVOICE_uncefact.xml,200,85.487064
+3,Go,4,03.03a-INVOICE_ubl.xml,200,111.848982
+3,Go,4,01.19a-INVOICE_uncefact.xml,200,111.806847
+3,Go,4,01.20a-INVOICE_uncefact.xml,200,97.405778
+3,Go,4,01.12a-INVOICE_uncefact.xml,200,127.830405
+3,Go,4,01.21a-INVOICE_ubl.xml,200,89.706678
+3,Go,4,01.21a-INVOICE_uncefact.xml,200,96.155179
+3,Go,4,02.02a-INVOICE_uncefact.xml,200,167.083430
+3,Go,4,01.05a-INVOICE_uncefact.xml,200,110.984197
+3,Go,4,01.06_minimal_test_uncefact.xml,200,75.317822
+3,Go,4,03.06a-INVOICE_uncefact.xml,200,132.449674
+3,Go,4,01.02_comprehensive_test_ubl.xml,200,201.743388
+3,Go,4,04.04a-INVOICE_ubl.xml,200,145.277186
+3,Go,4,02.06a-INVOICE_uncefact.xml,200,119.203097
+3,Go,4,02.03a-INVOICE_uncefact.xml,200,173.751836
+3,Go,4,01.04_comprehensive_test_ubl.xml,200,203.147105
+3,Go,4,01.03a-INVOICE_uncefact.xml,200,90.785631
+3,Go,8,01.01a-INVOICE_ubl.xml,200,119.395778
+3,Go,8,01.07a-INVOICE_ubl.xml,200,96.096982
+3,Go,8,01.03a-INVOICE_ubl.xml,200,137.728823
+3,Go,8,01.07a-INVOICE_uncefact.xml,200,102.863116
+3,Go,8,01.06a-INVOICE_uncefact.xml,200,193.973788
+3,Go,8,03.03a-INVOICE_ubl.xml,200,132.852128
+3,Go,8,01.20a-INVOICE_uncefact.xml,200,96.715922
+3,Go,8,01.21a-INVOICE_ubl.xml,200,126.619707
+3,Go,8,01.04_comprehensive_test_uncefact.xml,200,244.197136
+3,Go,8,01.17a-INVOICE_ubl.xml,200,119.150279
+3,Go,8,01.10a-INVOICE_uncefact.xml,200,132.749807
+3,Go,8,04.04a-INVOICE_ubl.xml,200,137.157740
+3,Go,8,02.03a-INVOICE_uncefact.xml,200,207.430610
+3,Go,8,02.01a-INVOICE_uncefact.xml,200,185.309415
+3,Go,8,02.03a-INVOICE_ubl.xml,200,216.035057
+3,Go,8,05.01a-INVOICE_ubl.xml,200,176.774554
+3,Go,8,01.05_minimal_test_uncefact.xml,200,110.767297
+3,Go,8,03.07a-INVOICE_ubl.xml,200,282.723529
+3,Go,8,01.01_comprehensive_test_uncefact.xml,200,296.415420
+3,Go,8,03.02a-INVOICE_uncefact.xml,200,214.788953
+3,Go,8,01.15a-INVOICE_ubl.xml,200,133.505047
+3,Go,8,01.13a-INVOICE_ubl.xml,200,169.068392
+3,Go,8,02.02a-INVOICE_ubl.xml,200,176.440033
+3,Go,8,01.12a-INVOICE_ubl.xml,200,145.554501
+3,Go,8,01.02a-INVOICE_ubl.xml,200,89.413488
+3,Go,8,01.14a-INVOICE_ubl.xml,200,105.672097
+3,Go,8,03.06a-INVOICE_ubl.xml,200,152.437788
+3,Go,8,03.01a-INVOICE_ubl.xml,200,357.175972
+3,Go,8,01.04a-INVOICE_uncefact.xml,200,128.655507
+3,Go,8,02.05a-INVOICE_uncefact.xml,200,438.564649
+3,Go,8,01.06a-INVOICE_ubl.xml,200,217.523477
+3,Go,8,03.02a-INVOICE_ubl.xml,200,152.609176
+3,Go,8,01.15a-INVOICE_uncefact.xml,200,105.736792
+3,Go,8,02.06a-INVOICE_ubl.xml,200,163.493781
+3,Go,8,01.09a-INVOICE_ubl.xml,200,97.154087
+3,Go,8,01.04a-INVOICE_ubl.xml,200,75.249878
+3,Go,8,01.20a-INVOICE_ubl.xml,200,130.728725
+3,Go,8,03.03a-INVOICE_uncefact.xml,200,191.075333
+3,Go,8,01.05_minimal_test_ubl.xml,200,84.158406
+3,Go,8,02.01a-cvd_INVOICE_uncefact.xml,200,373.107088
+3,Go,8,01.09a-INVOICE_uncefact.xml,200,87.698317
+3,Go,8,02.05a-INVOICE_ubl.xml,200,434.949756
+3,Go,8,03.06a-INVOICE_uncefact.xml,200,150.034539
+3,Go,8,01.06_minimal_test_ubl.xml,200,73.241741
+3,Go,8,01.03_comprehensive_test_ubl.xml,200,260.892729
+3,Go,8,01.04_comprehensive_test_ubl.xml,200,243.719442
+3,Go,8,01.01a-INVOICE_uncefact.xml,200,123.330624
+3,Go,8,01.05a-INVOICE_ubl.xml,200,152.890341
+3,Go,8,01.11a-INVOICE_ubl.xml,200,125.234213
+3,Go,8,02.01a-INVOICE_ubl.xml,200,203.607408
+3,Go,8,01.17a-INVOICE_uncefact.xml,200,109.554753
+3,Go,8,01.13a-INVOICE_uncefact.xml,200,203.415765
+3,Go,8,01.10a-INVOICE_ubl.xml,200,140.522564
+3,Go,8,02.02a-INVOICE_uncefact.xml,200,247.654890
+3,Go,8,01.03_comprehensive_test_uncefact.xml,200,266.853006
+3,Go,8,02.06a-INVOICE_uncefact.xml,200,162.966417
+3,Go,8,01.02_comprehensive_test_uncefact.xml,200,260.465296
+3,Go,8,03.07a-INVOICE_uncefact.xml,200,373.026349
+3,Go,8,01.18a-INVOICE_ubl.xml,200,145.185683
+3,Go,8,01.01_comprehensive_test_ubl.xml,200,318.223842
+3,Go,8,01.11a-INVOICE_uncefact.xml,200,101.446395
+3,Go,8,01.21a-INVOICE_uncefact.xml,200,152.924123
+3,Go,8,04.02a-INVOICE_ubl.xml,200,149.282629
+3,Go,8,02.01a-cvd_INVOICE_ubl.xml,200,320.781097
+3,Go,8,03.04a-INVOICE_uncefact.xml,200,247.420681
+3,Go,8,01.14a-INVOICE_uncefact.xml,200,166.931333
+3,Go,8,04.01a-INVOICE_ubl.xml,200,272.384477
+3,Go,8,01.08a-INVOICE_ubl.xml,200,130.994950
+3,Go,8,02.04a-INVOICE_ubl.xml,200,211.274883
+3,Go,8,03.05a-INVOICE_uncefact.xml,200,147.599472
+3,Go,8,01.19a-INVOICE_uncefact.xml,200,100.275970
+3,Go,8,01.12a-INVOICE_uncefact.xml,200,164.016409
+3,Go,8,01.02a-INVOICE_uncefact.xml,200,107.911821
+3,Go,8,01.05a-INVOICE_uncefact.xml,200,153.608111
+3,Go,8,01.06_minimal_test_uncefact.xml,200,99.344333
+3,Go,8,03.01a-INVOICE_uncefact.xml,200,296.932825
+3,Go,8,01.08a-INVOICE_uncefact.xml,200,129.003238
+3,Go,8,01.19a-INVOICE_ubl.xml,200,111.840718
+3,Go,8,04.03a-INVOICE_ubl.xml,200,756.754021
+3,Go,8,01.18a-INVOICE_uncefact.xml,200,104.353228
+3,Go,8,03.04a-INVOICE_ubl.xml,200,226.444850
+3,Go,8,02.04a-INVOICE_uncefact.xml,200,306.139885
+3,Go,8,01.02_comprehensive_test_ubl.xml,200,210.802876
+3,Go,8,03.05a-INVOICE_ubl.xml,200,134.978941
+3,Go,8,04.05a-INVOICE_uncefact.xml,200,164.738917
+3,Go,8,01.03a-INVOICE_uncefact.xml,200,104.174290
+3,Go,1,01.01a-INVOICE_ubl.xml,200,76.033033
+3,Go,1,04.01a-INVOICE_ubl.xml,200,191.918700
+3,Go,1,01.14a-INVOICE_ubl.xml,200,93.846268
+3,Go,1,03.07a-INVOICE_uncefact.xml,200,266.195940
+3,Go,1,01.01a-INVOICE_uncefact.xml,200,91.662489
+3,Go,1,02.03a-INVOICE_ubl.xml,200,148.646085
+3,Go,1,01.20a-INVOICE_ubl.xml,200,62.435502
+3,Go,1,04.03a-INVOICE_ubl.xml,200,418.501831
+3,Go,1,03.06a-INVOICE_ubl.xml,200,108.416110
+3,Go,1,01.07a-INVOICE_ubl.xml,200,60.439955
+3,Go,1,01.05a-INVOICE_ubl.xml,200,178.083193
+3,Go,1,03.03a-INVOICE_uncefact.xml,200,301.457874
+3,Go,1,01.03a-INVOICE_ubl.xml,200,125.941980
+3,Go,1,05.01a-INVOICE_ubl.xml,200,175.467014
+3,Go,1,03.01a-INVOICE_ubl.xml,200,215.348702
+3,Go,1,01.08a-INVOICE_ubl.xml,200,98.491332
+3,Go,1,01.11a-INVOICE_ubl.xml,200,85.324155
+3,Go,1,01.05_minimal_test_ubl.xml,200,56.087059
+3,Go,1,01.07a-INVOICE_uncefact.xml,200,69.341237
+3,Go,1,01.18a-INVOICE_ubl.xml,200,106.301183
+3,Go,1,01.05_minimal_test_uncefact.xml,200,48.428729
+3,Go,1,02.01a-INVOICE_ubl.xml,200,149.591255
+3,Go,1,02.04a-INVOICE_ubl.xml,200,139.045897
+3,Go,1,02.01a-cvd_INVOICE_uncefact.xml,200,227.875929
+3,Go,1,01.06a-INVOICE_uncefact.xml,200,115.381718
+3,Go,1,03.07a-INVOICE_ubl.xml,200,221.725371
+3,Go,1,01.01_comprehensive_test_ubl.xml,200,227.342750
+3,Go,1,01.17a-INVOICE_uncefact.xml,200,69.102311
+3,Go,1,03.05a-INVOICE_uncefact.xml,200,73.593832
+3,Go,1,01.04a-INVOICE_uncefact.xml,200,60.907139
+3,Go,1,03.03a-INVOICE_ubl.xml,200,95.289900
+3,Go,1,01.13a-INVOICE_uncefact.xml,200,169.871252
+3,Go,1,02.05a-INVOICE_uncefact.xml,200,332.877567
+3,Go,1,01.18a-INVOICE_uncefact.xml,200,94.595161
+3,Go,1,01.19a-INVOICE_uncefact.xml,200,90.593178
+3,Go,1,01.09a-INVOICE_uncefact.xml,200,86.244479
+3,Go,1,01.20a-INVOICE_uncefact.xml,200,93.625639
+3,Go,1,01.01_comprehensive_test_uncefact.xml,200,239.031472
+3,Go,1,01.11a-INVOICE_uncefact.xml,200,80.756033
+3,Go,1,01.12a-INVOICE_uncefact.xml,200,140.054697
+3,Go,1,03.04a-INVOICE_ubl.xml,200,204.933072
+3,Go,1,02.05a-INVOICE_ubl.xml,200,188.819736
+3,Go,1,01.21a-INVOICE_ubl.xml,200,61.000759
+3,Go,1,01.10a-INVOICE_ubl.xml,200,71.234525
+3,Go,1,01.21a-INVOICE_uncefact.xml,200,85.579470
+3,Go,1,01.04_comprehensive_test_uncefact.xml,200,195.616876
+3,Go,1,01.02a-INVOICE_uncefact.xml,200,79.943855
+3,Go,1,02.02a-INVOICE_uncefact.xml,200,127.549329
+3,Go,1,03.02a-INVOICE_uncefact.xml,200,115.199517
+3,Go,1,02.04a-INVOICE_uncefact.xml,200,147.974731
+3,Go,1,04.02a-INVOICE_ubl.xml,200,93.267219
+3,Go,1,01.05a-INVOICE_uncefact.xml,200,108.060557
+3,Go,1,01.06a-INVOICE_ubl.xml,200,147.365970
+3,Go,1,02.01a-cvd_INVOICE_ubl.xml,200,215.341050
+3,Go,1,01.17a-INVOICE_ubl.xml,200,76.258708
+3,Go,1,01.06_minimal_test_uncefact.xml,200,61.948192
+3,Go,1,01.15a-INVOICE_ubl.xml,200,111.489118
+3,Go,1,03.06a-INVOICE_uncefact.xml,200,104.964235
+3,Go,1,01.03_comprehensive_test_uncefact.xml,200,194.280184
+3,Go,1,01.10a-INVOICE_uncefact.xml,200,69.873619
+3,Go,1,03.01a-INVOICE_uncefact.xml,200,270.238582
+3,Go,1,01.02_comprehensive_test_ubl.xml,200,144.954713
+3,Go,1,03.02a-INVOICE_ubl.xml,200,107.135661
+3,Go,1,01.13a-INVOICE_ubl.xml,200,180.211145
+3,Go,1,01.06_minimal_test_ubl.xml,200,72.628758
+3,Go,1,04.04a-INVOICE_ubl.xml,200,119.541708
+3,Go,1,01.03_comprehensive_test_ubl.xml,200,175.917503
+3,Go,1,01.15a-INVOICE_uncefact.xml,200,86.540620
+3,Go,1,03.04a-INVOICE_uncefact.xml,200,182.568448
+3,Go,1,02.06a-INVOICE_uncefact.xml,200,110.827786
+3,Go,1,02.02a-INVOICE_ubl.xml,200,133.982747
+3,Go,1,03.05a-INVOICE_ubl.xml,200,102.342125
+3,Go,1,02.03a-INVOICE_uncefact.xml,200,139.817366
+3,Go,1,02.06a-INVOICE_ubl.xml,200,92.781952
+3,Go,1,01.08a-INVOICE_uncefact.xml,200,70.520856
+3,Go,1,01.02_comprehensive_test_uncefact.xml,200,189.947672
+3,Go,1,04.05a-INVOICE_uncefact.xml,200,79.678674
+3,Go,1,01.12a-INVOICE_ubl.xml,200,143.245111
+3,Go,1,01.04_comprehensive_test_ubl.xml,200,180.708523
+3,Go,1,01.14a-INVOICE_uncefact.xml,200,83.563937
+3,Go,1,01.19a-INVOICE_ubl.xml,200,81.466994
+3,Go,1,01.09a-INVOICE_ubl.xml,200,73.578986
+3,Go,1,02.01a-INVOICE_uncefact.xml,200,133.925274
+3,Go,1,01.03a-INVOICE_uncefact.xml,200,88.291658
+3,Go,1,01.04a-INVOICE_ubl.xml,200,58.308650
+3,Go,1,01.02a-INVOICE_ubl.xml,200,64.387481
