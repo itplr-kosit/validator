@@ -1,8 +1,13 @@
 # Comparison with Java 1.6.3
 
-The [16-client follow-up](concurrency/README.md) covers the latest Go
-optimizations, fresh and persistent HTTP connections, and an expanded
-comparison against the official Java reports.
+Start with the [Go, Rust and Java comparison](three-way/README.md) for the
+final measurements, the 298-input correctness audit and the scripts to
+repeat both checks. The earlier experiments below used different workloads
+and warm-up schedules. Compare implementations within the same experiment.
+
+The [16-client follow-up](concurrency/README.md) compares the Go optimizations
+with earlier Go and Rust builds on fresh and persistent HTTP connections.
+It also checks the five corrected schema diagnostics against Java.
 
 The [mixed invoice comparison](results/README.md) measures cold startup,
 throughput and P95 latency at 1, 2, 4 and 8 concurrent requests, and idle

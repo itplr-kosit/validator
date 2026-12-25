@@ -1,1 +1,5 @@
 * text eol=lf
+
+# Keep recorded samples available while folding generated data in code review.
+benchmarks/**/*.csv linguist-generated=true
+benchmarks/**/*.json linguist-generated=true

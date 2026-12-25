@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "Java": {
+      "n": 298,
+      "decisions": {
+        "reject": 149,
+        "accept": 149
+      },
+      "total_messages": 578,
+      "fired": 27443,
+      "findings": 404,
+      "distinct_rule_ids": 67,
+      "xsd": 172,
+      "xml": 2,
+      "raw": {
+        "error": 367,
+        "information": 148,
+        "warning": 63
+      },
+      "effective": {
+        "error": 331,
+        "information": 165,
+        "warning": 82
+      },
+      "overrides": 52
+    },
+    "Go": {
+      "n": 298,
+      "decisions": {
+        "reject": 149,
+        "accept": 149
+      },
+      "total_messages": 578,
+      "fired": 27443,
+      "findings": 404,
+      "distinct_rule_ids": 67,
+      "xsd": 172,
+      "xml": 2,
+      "raw": {
+        "error": 367,
+        "information": 148,
+        "warning": 63
+      },
+      "effective": {
+        "error": 331,
+        "information": 165,
+        "warning": 82
+      },
+      "overrides": 52
+    },
+    "Rust": {
+      "n": 298,
+      "decisions": {
+        "reject": 149,
+        "accept": 149
+      },
+      "total_messages": 578,
+      "fired": 27443,
+      "findings": 404,
+      "distinct_rule_ids": 67,
+      "xsd": 172,
+      "xml": 2,
+      "raw": {
+        "error": 367,
+        "information": 148,
+        "warning": 63
+      },
+      "effective": {
+        "error": 331,
+        "information": 165,
+        "warning": 82
+      },
+      "overrides": 52
+    }
+  },
+  "matches": {
+    "Go": {
+      "decision": 298,
+      "valid": 298,
+      "svrl": 298,
+      "locations": 298,
+      "fired": 298,
+      "schematron": 298,
+      "xsd": 298,
+      "malformed": 298,
+      "messages": 298,
+      "schema_diagnostics": 298
+    },
+    "Rust": {
+      "decision": 298,
+      "valid": 298,
+      "svrl": 298,
+      "locations": 298,
+      "fired": 298,
+      "schematron": 298,
+      "xsd": 298,
+      "malformed": 298,
+      "messages": 298,
+      "schema_diagnostics": 298
+    }
+  },
+  "differences": {
+    "Go": {},
+    "Rust": {}
+  }
+}
