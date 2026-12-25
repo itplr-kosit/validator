@@ -15,6 +15,19 @@ cache:
   paths:
     - .m2/repository
 
+go-validator:
+  stage: build
+  image: golang:1.27
+  cache: []
+  script:
+    - go vet ./...
+    - go test -race ./...
+    - CGO_ENABLED=0 go build -trimpath -o validator ./cmd/validator
+  artifacts:
+    name: validator-linux
+    paths:
+      - validator
+
 # Basic Java build steps
 .java:
   stage: build
