@@ -1,5 +1,8 @@
 # Log file
 *.log
+/validator
+/validator.exe
+__pycache__/
 #*.iml
 
 **/generated
