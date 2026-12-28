@@ -142,4 +142,26 @@ public class ContentRepositoryTest {
     public void loadSchematronXsltIsoSch() {
         assertThat(repository.loadSchematronXslt(IsoSchematronCompiler.COMPILER_ID, URI.create("simple.sch"))).isNotNull();
     }
+
+    @Test
+    public void anXsltScriptIsCompiledOnceAndThenServedFromTheCache() {
+        final XsltExecutable first = this.repository.loadXsltScript(TestResources.Simple.REPORT_XSL);
+        assertThat(this.repository.loadXsltScript(TestResources.Simple.REPORT_XSL)).isSameAs(first);
+    }
+
+    @Test
+    public void aFailedXsltCompilationIsNotRemembered() {
+        assertThrows(IllegalStateException.class, () -> this.repository.loadXsltScript(TestResources.Simple.NOT_EXISTING));
+        assertThrows(IllegalStateException.class, () -> this.repository.loadXsltScript(TestResources.Simple.NOT_EXISTING));
+    }
+
+    @Test
+    public void aSchematronIsCompiledOncePerCompilerAndThenServedFromTheCache() {
+        final URI sch = URI.create("simple.sch");
+        final XsltExecutable schxslt = this.repository.loadSchematronXslt(SchXsltCompiler.COMPILER_ID, sch);
+
+        assertThat(this.repository.loadSchematronXslt(SchXsltCompiler.COMPILER_ID, sch)).isSameAs(schxslt);
+        // another processor transpiles to another stylesheet, so it must not be served the same executable
+        assertThat(this.repository.loadSchematronXslt(IsoSchematronCompiler.COMPILER_ID, sch)).isNotSameAs(schxslt);
+    }
 }
