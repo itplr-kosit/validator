@@ -57,7 +57,10 @@ public class ContentRepository {
 
     private final ResolvingConfigurationStrategy resolvingConfigurationStrategy;
 
-    private final Map<CacheKey, Source> schematronXsltCache = new ConcurrentHashMap<>();
+    // an XsltExecutable is immutable and thread-safe: compiled once, each run loads its own transformer
+    private final Map<CacheKey, XsltExecutable> schematronXsltCache = new ConcurrentHashMap<>();
+
+    private final Map<URI, XsltExecutable> xsltScriptCache = new ConcurrentHashMap<>();
 
     /**
      * Compiled XML Schemas of this repository, by the artifact URIs they were built from.
@@ -143,12 +146,16 @@ public class ContentRepository {
     }
 
     /**
-     * Loads an XSL from the given URI.
+     * Loads an XSL from the given URI. Compiled once and then served from the cache.
      *
      * @param uri the URI of the XSL definition
      * @return an XSLT executable
      */
     public XsltExecutable loadXsltScript(final URI uri) {
+        return this.xsltScriptCache.computeIfAbsent(uri, this::compileXsltScript);
+    }
+
+    private XsltExecutable compileXsltScript(final URI uri) {
         LOGGER.info("  Loading XSLT script from  {}", uri);
         final XsltCompiler xsltCompiler = processor.newXsltCompiler();
         final CollectingErrorEventHandler listener = new CollectingErrorEventHandler();
@@ -171,20 +178,19 @@ public class ContentRepository {
     }
 
     public XsltExecutable loadSchematronXslt(final String compilerId, final URI schUri) {
-        LOGGER.info("Loading or compiling Schematron " + schUri + " using compiler " + compilerId);
-
         final SchematronCompiler compiler = compilerRegistry.get(compilerId);
         if (compiler == null)
             throw new IllegalStateException("Failed to resolve Schematron compiler with ID '" + compilerId + "'");
 
-        final CacheKey key = new CacheKey(compilerId, schUri);
-        final Source xsltSource = schematronXsltCache.computeIfAbsent(key, _ -> compiler.compileToXslt(schUri, this::resolveInRepository));
-        final XsltCompiler xsltCompiler = processor.newXsltCompiler();
-        try {
-            return xsltCompiler.compile(xsltSource);
-        } catch (final SaxonApiException e) {
-            throw new IllegalStateException("Can not compile xslt executable for uri " + schUri, e);
-        }
+        // a failure throws out of computeIfAbsent and is not cached
+        return this.schematronXsltCache.computeIfAbsent(new CacheKey(compilerId, schUri), _ -> {
+            LOGGER.info("Compiling Schematron " + schUri + " using compiler " + compilerId);
+            try {
+                return processor.newXsltCompiler().compile(compiler.compileToXslt(schUri, this::resolveInRepository));
+            } catch (final SaxonApiException e) {
+                throw new IllegalStateException("Can not compile xslt executable for uri " + schUri, e);
+            }
+        });
     }
 
     /**
